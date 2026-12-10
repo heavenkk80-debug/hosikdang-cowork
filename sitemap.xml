@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.hosikdang.co.kr/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.hosikdang.co.kr/img/og-image.jpg</image:loc>
+      <image:title>호식당 전수창업 — 6~10평 소형 매장·업종변경</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hosikdang.co.kr/img/store-exterior.jpg</image:loc>
+      <image:title>호식당 아주대점 외부</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hosikdang.co.kr/img/omelette-curry.jpg</image:loc>
+      <image:title>오믈렛카레</image:title>
+    </image:image>
+  </url>
+</urlset>
