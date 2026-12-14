@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E2A22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1117" media="(prefers-color-scheme: dark)">
+<title>건강한 교회 성장 점검</title>
+<style>
+:root{
+  --paper:#F6F1E6; --paper-2:#EDE6D6; --card:#FFFCF5; --card-2:#F6F1E4;
+  --ink:#20241F; --ink-2:#4E554C; --ink-3:#858C80;
+  --line:#E1D9C7; --line-2:#CBC1AA;
+  --grn:#1E6B52; --grn-2:#15513E; --grn-soft:#E3EFE8;
+  --gold:#C48A2A; --gold-2:#A4721C; --gold-soft:#F7EBD4;
+  --clay:#8C6444; --clay-soft:#EFE4D6;
+  --cover-1:#0E2A22; --cover-2:#1B4132; --cover-ink:#F4EEDF;
+  --shadow:0 1px 0 rgba(60,50,30,.04), 0 14px 28px -22px rgba(40,50,40,.55);
+  --sans:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --disp:Hahmlet,'Nanum Myeongjo',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --paper:#0E141A; --paper-2:#121A21; --card:#16202A; --card-2:#1B262F;
+    --ink:#E7EADF; --ink-2:#AFB7B2; --ink-3:#7E8885;
+    --line:#25323B; --line-2:#37474F;
+    --grn:#59B08F; --grn-2:#7CC6A9; --grn-soft:#152B26;
+    --gold:#E0B063; --gold-2:#F0C67F; --gold-soft:#2C2314;
+    --clay:#C79C79; --clay-soft:#2A2119;
+    --cover-1:#0B1117; --cover-2:#122530; --cover-ink:#EFF2E9;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 18px 32px -24px #000;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; overflow-x:clip; background:var(--paper); scroll-behavior:smooth}
+body{
+  margin:0; overflow-x:clip; color:var(--ink);
+  background:var(--paper);
+  font-family:var(--sans); font-size:15px; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,h4,p,ul,ol,li,figure,blockquote{margin:0}
+ul,ol{list-style:none; padding:0}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:inherit}
+input{font:inherit; color:inherit}
+svg{display:block}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px}
+[hidden]{display:none !important}
+.muted{color:var(--ink-3); font-size:12px; letter-spacing:.01em}
+
+/* ---------- cover ---------- */
+.cover{
+  position:relative; overflow:hidden; color:var(--cover-ink);
+  background:linear-gradient(152deg,var(--cover-1) 0%,var(--cover-2) 78%,var(--cover-1) 100%);
+  border-radius:0 0 24px 24px;
+  padding:calc(18px + env(safe-area-inset-top)) 0 18px;
+}
+.cover::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 90% at 92% -20%, rgba(228,186,110,.18), transparent 60%);
+}
+.cover::after{
+  content:""; position:absolute; left:18px; right:18px; bottom:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(228,186,110,.55),transparent);
+}
+.cover-inner{position:relative; z-index:2; max-width:1040px; margin:0 auto; padding:0 16px}
+.cover-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.eyebrow{
+  font-size:10.5px; letter-spacing:.13em; color:rgba(244,238,223,.6);
+  font-variant-numeric:tabular-nums;
+}
+.cover h1{
+  font-family:var(--disp); font-weight:700; letter-spacing:-.015em; line-height:1.22;
+  font-size:clamp(25px,7.2vw,33px); margin:8px 0 0;
+}
+.cover .lede{
+  margin-top:8px; max-width:30ch; font-size:12.5px; line-height:1.65;
+  color:rgba(244,238,223,.72);
+}
+.ringwrap{flex:0 0 auto; text-align:center; padding-top:2px}
+.ring{position:relative; width:96px; height:96px}
+.ring svg{width:96px; height:96px}
+#ringFg{transition:stroke-dashoffset .55s cubic-bezier(.4,.1,.2,1)}
+#ticks .tick{stroke:rgba(244,238,223,.2); stroke-width:2; stroke-linecap:round; transition:stroke .35s}
+#ticks .tick.on{stroke:rgba(230,188,114,.95)}
+.ring-c{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--disp); color:var(--cover-ink);
+}
+.ring-c b{font-size:26px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.ring-c i{font-style:normal; font-size:12px; opacity:.7; margin-left:1px; transform:translateY(3px)}
+.ring-l{margin-top:2px; font-size:9.5px; letter-spacing:.1em; color:rgba(244,238,223,.55)}
+.cover-meta{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px;
+  font-size:11px; color:rgba(244,238,223,.62); letter-spacing:.02em;
+}
+.cover-meta .dot{width:3px; height:3px; border-radius:50%; background:rgba(228,186,110,.6)}
+.cover-meta b{font-weight:500; color:rgba(244,238,223,.85); font-variant-numeric:tabular-nums}
+
+/* ---------- tab nav ---------- */
+.tabnav{
+  position:sticky; top:env(safe-area-inset-top); z-index:40;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.tabnav::before{
+  content:""; position:absolute; left:0; right:0; bottom:100%;
+  height:env(safe-area-inset-top); background:var(--paper);
+  opacity:0; transition:opacity .18s; pointer-events:none;
+}
+.tabnav.stuck{background:var(--paper)}
+.tabnav.stuck::before{opacity:1}
+.tabs{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  max-width:1040px; margin:0 auto; padding:0 10px;
+}
+.tab{
+  position:relative; padding:12px 4px 11px; text-align:center;
+  font-size:13.5px; color:var(--ink-3); letter-spacing:.02em;
+}
+.tab.on{color:var(--grn); font-weight:600}
+.tab.on::after{
+  content:""; position:absolute; left:50%; bottom:-1px; transform:translateX(-50%);
+  width:34px; height:2px; border-radius:2px;
+  background:linear-gradient(90deg,var(--grn),var(--gold));
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1040px; margin:0 auto; padding:16px 14px calc(26px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.wrap{padding:24px 26px 44px}}
+.vhead{margin:4px 2px 16px}
+.vhead h2{font-family:var(--disp); font-size:20px; font-weight:700; letter-spacing:-.01em}
+.vhead p{margin-top:4px; font-size:12.5px; color:var(--ink-3); line-height:1.55}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:15px 14px; box-shadow:var(--shadow); min-width:0;
+}
+.card-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px}
+.card-h h3{font-family:var(--disp); font-size:15px; font-weight:700; letter-spacing:-.01em}
+
+/* ---------- index card ---------- */
+.idx .legend{
+  display:flex; flex-wrap:wrap; gap:12px; margin-top:13px; padding-top:11px;
+  border-top:1px dashed var(--line);
+  font-size:11px; color:var(--ink-3);
+}
+.idx .legend span{display:flex; align-items:center; gap:5px}
+.idx .legend i{width:7px; height:7px; border-radius:50%; display:inline-block}
+.idx .legend b{font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.d.low{background:var(--clay)} .d.mid{background:var(--gold)} .d.good{background:var(--grn)}
+.gauges{display:flex; flex-direction:column; gap:2px}
+.grow{
+  display:grid; grid-template-columns:20px auto minmax(34px,1fr) 32px;
+  align-items:center; gap:7px; width:100%; padding:6px 2px; border-radius:8px;
+}
+.grow:hover{background:var(--card-2)}
+.g-ico{color:var(--grn); opacity:.85; display:flex; align-items:center; justify-content:center}
+.g-ico svg{width:16px; height:16px}
+.g-name{
+  font-size:12px; color:var(--ink-2); letter-spacing:-.02em;
+  white-space:nowrap;
+}
+.g-track{
+  position:relative; height:7px; border-radius:4px; background:var(--paper-2);
+  overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.02);
+}
+.g-track i{
+  position:absolute; left:0; top:0; bottom:0; width:0; border-radius:4px;
+  background:linear-gradient(90deg,var(--grn),var(--gold));
+  transition:width .45s cubic-bezier(.4,.1,.2,1);
+}
+.g-track b{position:absolute; top:0; bottom:0; width:1px; background:var(--paper-2); opacity:1}
+.g-track.big{height:9px; border-radius:5px; margin-top:12px}
+.g-pct{
+  font-size:11.5px; color:var(--ink-3); text-align:right;
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+}
+.grow.has .g-pct{color:var(--ink-2); font-weight:600}
+
+/* ---------- check grid ---------- */
+.check-grid{display:flex; flex-direction:column; gap:16px}
+.check-side{display:contents}
+.check-side > .idx{order:1}
+.check-main{order:2; display:flex; flex-direction:column; gap:16px; min-width:0}
+.check-side > .sum{order:3}
+@media (min-width:840px){
+  .check-grid{display:grid; grid-template-columns:minmax(290px,342px) minmax(0,1fr); gap:22px; align-items:start}
+  .check-side{display:flex; flex-direction:column; gap:16px; position:sticky; top:calc(56px + env(safe-area-inset-top))}
+  .check-side > .idx,.check-side > .sum{order:0}
+  .check-main{order:0}
+}
+
+/* ---------- area ---------- */
+.area{scroll-margin-top:calc(60px + env(safe-area-inset-top))}
+.area-h{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.seal{
+  flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--disp); font-size:14px; font-weight:700; color:var(--grn);
+  border:1px solid color-mix(in srgb,var(--grn) 45%, var(--line));
+  background:var(--grn-soft);
+  box-shadow:inset 0 0 0 2px var(--card);
+}
+.ah-t{min-width:0; flex:1}
+.ah-t h2{font-family:var(--disp); font-size:16px; font-weight:700; letter-spacing:-.01em; line-height:1.35}
+.ah-t p{font-size:10.5px; color:var(--ink-3); letter-spacing:.02em; margin-top:1px}
+.apct{
+  flex:0 0 auto; font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums;
+  padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--card);
+}
+.apct.has{color:var(--grn); border-color:color-mix(in srgb,var(--grn) 35%, var(--line)); font-weight:600}
+.area-line{font-size:11.5px; color:var(--ink-3); margin:0 0 10px 2px; line-height:1.5}
+.items{display:flex; flex-direction:column; gap:9px}
+.item{
+  position:relative; background:var(--card); border:1px solid var(--line);
+  border-radius:13px; padding:12px 12px 11px 14px; box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+.item::before{
+  content:""; position:absolute; left:0; top:12px; bottom:12px; width:2px;
+  border-radius:2px; background:transparent; transition:background .25s;
+}
+.item[data-state="low"]::before{background:var(--clay)}
+.item[data-state="mid"]::before{background:var(--gold)}
+.item[data-state="good"]::before{background:var(--grn)}
+.item[data-state="good"]{border-color:color-mix(in srgb,var(--grn) 22%, var(--line))}
+.ihead{display:flex; gap:8px; align-items:baseline}
+.ino{
+  flex:0 0 auto; font-family:var(--disp); font-size:11px; color:var(--gold);
+  font-variant-numeric:tabular-nums; letter-spacing:.03em; padding-top:1px;
+}
+.q{font-size:13.5px; line-height:1.62; letter-spacing:-.01em; color:var(--ink); word-break:keep-all}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px}
+.opt{
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  border:1px solid var(--line); border-radius:9px; background:var(--card-2);
+  padding:7px 2px; font-size:11.5px; color:var(--ink-2); letter-spacing:-.02em;
+  white-space:nowrap; transition:background .15s,border-color .15s,color .15s;
+}
+.opt::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.3; flex:0 0 auto}
+.opt:active{transform:scale(.985)}
+.opt[aria-pressed="true"]{font-weight:600}
+.opt[aria-pressed="true"]::before{opacity:1}
+.opt[aria-pressed="true"][data-v="low"]{background:var(--clay-soft); border-color:var(--clay); color:var(--clay)}
+.opt[aria-pressed="true"][data-v="mid"]{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-2)}
+.opt[aria-pressed="true"][data-v="good"]{background:var(--grn-soft); border-color:var(--grn); color:var(--grn)}
+.nrow{display:flex; align-items:center; gap:8px; margin-top:9px; padding-top:1px}
+.nlab{
+  flex:0 0 auto; font-size:10px; letter-spacing:.08em; color:var(--ink-3); padding-top:2px;
+}
+.note{
+  flex:1; min-width:0; width:100%; border:0; border-bottom:1px dashed var(--line-2);
+  background:transparent; padding:3px 1px 4px; font-size:16px; line-height:1.4;
+  color:var(--ink); border-radius:0; appearance:none;
+}
+.note::placeholder{font-size:12px; color:var(--ink-3); opacity:.85}
+.note:focus{border-bottom:1px solid var(--grn)}
+
+/* ---------- summary ---------- */
+.sum{
+  background:linear-gradient(155deg,#123F30,#1E6B52);
+  border:0; color:#F3EEE0; padding:16px 15px;
+}
+.sum .sum-h{
+  font-size:10.5px; letter-spacing:.14em; color:rgba(243,238,224,.6); margin-bottom:7px;
+}
+.sum h3{font-family:var(--disp); font-size:17px; font-weight:700; line-height:1.4; letter-spacing:-.01em}
+.sum .sum-p{
+  margin-top:6px; font-size:12px; line-height:1.6; color:rgba(243,238,224,.78);
+}
+.sum .sum-step{
+  margin-top:11px; padding:10px 11px; border-radius:10px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(243,238,224,.16);
+  font-size:12px; line-height:1.55; color:#F7F2E6;
+}
+.sum .sum-step span{display:block; font-size:9.5px; letter-spacing:.1em; color:rgba(230,188,114,.9); margin-bottom:3px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  border-radius:10px; padding:9px 13px; font-size:12.5px; font-weight:600;
+  border:1px solid var(--line-2); background:var(--card-2); color:var(--ink);
+  transition:background .15s, transform .1s;
+}
+.btn:active{transform:scale(.99)}
+.btn.gold{border-color:rgba(230,188,114,.55); background:rgba(230,188,114,.14); color:#F4E4C4}
+.sum .btn{margin-top:12px; width:100%}
+.btn.ghost{background:transparent; border-color:var(--line); color:var(--grn); font-weight:500}
+
+/* ---------- practice ---------- */
+.act-grid{display:flex; flex-direction:column; gap:16px}
+.act-side{display:contents}
+.act-side > .prog{order:1}
+.act-side > .reco{order:2}
+.board{order:3; min-width:0}
+@media (min-width:840px){
+  .act-grid{display:grid; grid-template-columns:minmax(290px,350px) minmax(0,1fr); gap:20px; align-items:start}
+  .act-side{display:flex; flex-direction:column; gap:16px}
+  .act-side > .prog,.act-side > .reco,.board{order:0}
+}
+.prog-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.prog-lab{font-size:11px; letter-spacing:.08em; color:var(--ink-3)}
+.prog-num{font-variant-numeric:tabular-nums; color:var(--ink-3); font-size:12px}
+.prog-num b{font-family:var(--disp); font-size:24px; color:var(--grn); font-weight:700; letter-spacing:-.02em}
+.prog-note{margin-top:8px; font-size:11.5px; color:var(--ink-3)}
+.reco .card-h{margin-bottom:6px}
+.reco-row{padding:11px 0; border-top:1px dashed var(--line)}
+.reco-row:first-child{border-top:0; padding-top:2px}
+.rr-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.rr-name{font-size:13px; font-weight:600; color:var(--ink); letter-spacing:-.01em}
+.rr-pct{font-size:11px; color:var(--clay); font-variant-numeric:tabular-nums; font-weight:600}
+.rr-step{margin-top:5px; font-size:12px; line-height:1.55; color:var(--ink-2); word-break:keep-all}
+.addpick{
+  margin-top:8px; font-size:11.5px; font-weight:600; color:var(--grn);
+  border:1px solid color-mix(in srgb,var(--grn) 32%, var(--line));
+  background:var(--grn-soft); border-radius:8px; padding:5px 10px;
+}
+.addpick.added{color:var(--ink-3); border-color:var(--line); background:var(--card-2); font-weight:500}
+.reco-hint{font-size:12.5px; line-height:1.6; color:var(--ink-2)}
+.reco .btn{margin-top:10px; width:100%}
+.actlist{display:flex; flex-direction:column}
+.act{
+  display:flex; align-items:flex-start; gap:10px; padding:11px 0;
+  border-top:1px solid var(--line);
+}
+.act:first-child{border-top:0; padding-top:2px}
+.stamp{
+  flex:0 0 auto; width:22px; height:22px; margin-top:1px; border-radius:6px;
+  border:1.5px solid var(--line-2); background:var(--card-2);
+  display:flex; align-items:center; justify-content:center; color:transparent;
+  transition:background .15s,border-color .15s,color .15s, transform .15s;
+}
+.stamp svg{width:13px; height:13px}
+.act.done .stamp{
+  background:linear-gradient(150deg,var(--gold),var(--gold-2)); border-color:var(--gold); color:#FFF9EC;
+  transform:rotate(-3deg);
+}
+.atext{flex:1; min-width:0; font-size:13px; line-height:1.6; letter-spacing:-.01em; word-break:keep-all; padding-top:1px}
+.act.done .atxt{color:var(--ink-3); text-decoration:line-through; text-decoration-color:color-mix(in srgb,var(--gold) 70%, transparent)}
+.act .area-tag{
+  display:block; margin-top:3px; font-size:10px; color:var(--ink-3); letter-spacing:.02em;
+  text-decoration:none;
+}
+.del{
+  flex:0 0 auto; width:24px; height:24px; border-radius:6px; color:var(--ink-3);
+  display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1;
+}
+.del:hover{background:var(--card-2); color:var(--clay)}
+.delq{
+  flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  font-size:12px; color:var(--ink-2);
+}
+.delq .mini{
+  border:1px solid var(--line-2); border-radius:7px; padding:4px 9px; font-size:11.5px;
+  background:var(--card-2);
+}
+.delq .mini.yes{color:#FFF9EC; background:var(--clay); border-color:var(--clay); font-weight:600}
+.empty{padding:16px 2px; font-size:12.5px; color:var(--ink-3); line-height:1.6}
+.addform{display:flex; gap:8px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line)}
+#newAct{
+  flex:1; min-width:0; border:1px solid var(--line); background:var(--card-2);
+  border-radius:10px; padding:9px 11px; font-size:16px; color:var(--ink);
+}
+#newAct::placeholder{font-size:12.5px; color:var(--ink-3); opacity:.9}
+#newAct:focus{border-color:var(--grn); background:var(--card)}
+.btn.add{flex:0 0 auto; background:var(--grn); border-color:var(--grn); color:#F4F1E6; padding:9px 14px}
+.formmsg{min-height:16px; margin-top:6px; font-size:11.5px; color:var(--clay)}
+.formmsg.ok{color:var(--grn)}
+
+/* ---------- words ---------- */
+.words{display:flex; flex-direction:column; gap:14px}
+@media (min-width:840px){
+  .words{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+}
+.word-card{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:16px 15px; box-shadow:var(--shadow); min-width:0;
+}
+.wc-h{display:flex; gap:10px; align-items:flex-start; padding-bottom:11px; border-bottom:1px solid var(--line)}
+.wc-num{
+  flex:0 0 auto; font-family:var(--disp); font-size:12px; color:var(--gold);
+  letter-spacing:.06em; padding-top:4px; font-variant-numeric:tabular-nums;
+}
+.wc-h h3{font-family:var(--disp); font-size:16.5px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
+.wc-ref{margin-top:2px; font-size:11px; color:var(--ink-3); letter-spacing:.02em}
+.wc-list{margin-top:11px; display:flex; flex-direction:column; gap:9px}
+.wc-list li{
+  position:relative; padding-left:12px; font-size:12.5px; line-height:1.68;
+  color:var(--ink-2); word-break:keep-all;
+}
+.wc-list li::before{
+  content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%;
+  background:color-mix(in srgb,var(--gold) 70%, var(--line-2));
+}
+blockquote{
+  margin-top:12px; padding:10px 12px; border-radius:10px;
+  background:var(--gold-soft); border-left:2px solid var(--gold);
+}
+blockquote p{font-family:var(--disp); font-size:12.5px; line-height:1.7; color:var(--ink); letter-spacing:-.01em}
+blockquote cite{display:block; margin-top:4px; font-style:normal; font-size:10.5px; color:var(--ink-3); letter-spacing:.06em}
+.foot{margin:18px 4px 0; font-size:11px; line-height:1.7; color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div>
+        <p class="eyebrow">삼일교회 교회론 · 1·2·3·4·12강</p>
+        <h1>건강한 교회<br>성장 점검</h1>
+        <p class="lede">건물이 아니라 몸으로 — 그리스도가 머리 되시고 성령이 이끄시는 공동체. 이번 주 내 자리를 봅니다.</p>
+      </div>
+      <div class="ringwrap">
+        <div class="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#EBD098"/>
+                <stop offset="1" stop-color="#C48A2A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(244,238,223,.15)" stroke-width="5"/>
+            <circle id="ringFg" cx="50" cy="50" r="38" fill="none" stroke="url(#rg)" stroke-width="5"
+              stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"
+              transform="rotate(-90 50 50)"/>
+            <g id="ticks"></g>
+          </svg>
+          <span class="ring-c"><b id="overallPct">0</b><i>%</i></span>
+        </div>
+        <p class="ring-l">전체 달성률</p>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <span>12문항</span><span class="dot"></span><span>4영역 + 실천</span><span class="dot"></span>
+      <span><b id="covMeta">0</b>개 점검</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabnav" id="tabnav" aria-label="앱 탭">
+  <div class="tabs" role="tablist">
+    <button class="tab on" role="tab" data-tab="check" aria-selected="true" aria-controls="view-check">점검</button>
+    <button class="tab" role="tab" data-tab="act" aria-selected="false" aria-controls="view-act">실천</button>
+    <button class="tab" role="tab" data-tab="word" aria-selected="false" aria-controls="view-word">말씀</button>
+  </div>
+</nav>
+
+<main>
+  <section class="view" id="view-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="wrap">
+      <div class="vhead">
+        <h2>성장 진단</h2>
+        <p>문항마다 지금의 상태를 고르고, 한 줄 성찰을 남깁니다. 고른 만큼 위의 지수가 바로 바뀝니다.</p>
+      </div>
+      <div class="check-grid">
+        <div class="check-side">
+          <section class="card idx" aria-labelledby="idxH">
+            <header class="card-h">
+              <h3 id="idxH">5대 영역 건강 지수</h3>
+              <span class="muted" id="idxMeta">12문항 중 0개 점검</span>
+            </header>
+            <div class="gauges" id="gauges"></div>
+            <div class="legend">
+              <span><i class="d low"></i>돌아볼 점 <b id="cLow">0</b></span>
+              <span><i class="d mid"></i>노력 중 <b id="cMid">0</b></span>
+              <span><i class="d good"></i>건강함 <b id="cGood">0</b></span>
+            </div>
+          </section>
+          <section class="card sum" id="sumCard" aria-live="polite">
+            <p class="sum-h">지금 먼저 돌아볼 곳</p>
+            <h3 id="sumTitle">아직 점검 전입니다</h3>
+            <p class="sum-p" id="sumText">12문항을 하나씩 표시하면 약한 영역부터 이번 주 걸음을 추천해 드립니다.</p>
+            <div class="sum-step" id="sumStep" hidden><span>이번 주 한 걸음</span><b id="sumStepText"></b></div>
+            <button type="button" class="btn gold" data-tab-go="act">이번 주 실천 정하러 가기</button>
+          </section>
+        </div>
+        <div class="check-main" id="areas"></div>
+      </div>
+      <p class="foot">삼일교회 교회론 1·2·3·4·12강을 듣고 개인 점검용으로 정리했습니다. 3단계는 1·2·3점으로 계산해 영역별 지수와 전체 달성률을 냅니다.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-act" role="tabpanel" aria-labelledby="tab-act" hidden>
+    <div class="wrap">
+      <div class="vhead">
+        <h2>이번 주 실천</h2>
+        <p id="weekLabel">이번 주</p>
+      </div>
+      <div class="act-grid">
+        <div class="act-side">
+          <section class="card prog">
+            <div class="prog-top">
+              <span class="prog-lab">이번 주 걸음</span>
+              <span class="prog-num"><b id="actDone">0</b>/<span id="actTotal">0</span></span>
+            </div>
+            <div class="g-track big"><i id="actBar"></i></div>
+            <p class="prog-note" id="progNote">작은 걸음 하나부터 시작해 보세요.</p>
+          </section>
+          <section class="card reco">
+            <header class="card-h"><h3>먼저 돌아볼 영역</h3></header>
+            <div id="recoList"></div>
+          </section>
+        </div>
+        <section class="card board">
+          <header class="card-h">
+            <h3>실천 보드</h3>
+            <span class="muted" id="boardCount">0개</span>
+          </header>
+          <ul class="actlist" id="actList"></ul>
+          <form class="addform" id="addForm" autocomplete="off">
+            <input id="newAct" type="text" maxlength="90" placeholder="이번 주에 할 한 걸음" aria-label="실천 추가">
+            <button type="submit" class="btn add">추가</button>
+          </form>
+          <p class="formmsg" id="addMsg" role="status"></p>
+        </section>
+      </div>
+      <p class="foot">부서·셀·가정에서 실제로 해볼 수 있는 크기로 적어 두세요. 되면 눌러서 도장을 찍습니다.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+    <div class="wrap">
+      <div class="vhead">
+        <h2>강의 핵심</h2>
+        <p>다섯 편의 제목과 본문, 핵심 세 줄을 한 장씩 모았습니다.</p>
+      </div>
+      <div class="words">
+        <article class="word-card">
+          <div class="wc-h">
+            <span class="wc-num">01</span>
+            <div><h3>교회 성장을 넘어서</h3><p class="wc-ref">교회론 01 · 요한복음 2:19</p></div>
+          </div>
+          <ul class="wc-list">
+            <li>‘에클레시아’는 세상과 죄에서 불러내신 사람들의 모임입니다. 교회는 건물·제도·프로그램이 아니라 예수 생명을 나누는 유기적 공동체입니다.</li>
+            <li>예수님은 종교 권력이 둥지를 튼 성전에서 “이 성전을 헐라” 하셨습니다. 형식으로 굳은 예배와 기득권의 둥지는 헐려야 새 공동체가 태어납니다.</li>
+            <li>사흘 만에 다시 일으키시겠다는 약속은 주님의 죽으심과 부활 위에 세워질 새 공동체, 곧 교회를 가리킵니다.</li>
+          </ul>
+          <blockquote><p>“너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라”</p><cite>요한복음 2:19</cite></blockquote>
+        </article>
+        <article class="word-card">
+          <div class="wc-h">
+            <span class="wc-num">02</span>
+            <div><h3>첫 교회</h3><p class="wc-ref">교회론 02 · 사도행전 2:1-4</p></div>
+          </div>
+          <ul class="wc-list">
+            <li>교회의 설계도는 베드로의 신앙 고백 위에, 사람이 아니라 예수님이 친히 세우시는 교회입니다(마 16:18).</li>
+            <li>오순절, 120명이 다락방에 모여 기도할 때 성령이 임하셨습니다. 교회의 시작도 주체도 성령이십니다.</li>
+            <li>성령이 임하자 각 사람이 자기 언어로 말씀을 알아듣는 소통이 일어났고, 그날 3천 명이 회개하고 돌아왔습니다(행 2:41).</li>
+          </ul>
+          <blockquote><p>“오순절 날이 이미 이르매 그들이 다같이 한 곳에 모였더니 … 성령의 충만함을 받고”</p><cite>사도행전 2:1-4</cite></blockquote>
+        </article>
+        <article class="word-card">
+          <div class="wc-h">
+            <span class="wc-num">03</span>
+            <div><h3>첫 교회의 인상</h3><p class="wc-ref">교회론 03 · 사도행전 2:42-47</p></div>
+          </div>
+          <ul class="wc-list">
+            <li>첫 인상은 ‘사도의 가르침을 잘 받는’ 것이었습니다. 전하는 이의 조건이 아니라 십자가 복음 앞에 겸손히 회개하며 반응했습니다.</li>
+            <li>떡을 떼는 교제는 유대인과 이방인, 주인과 종, 남자와 여자의 벽을 그리스도의 피로 무너뜨린 하나 됨이었습니다. 교회는 새로운 사회, 새로운 질서입니다.</li>
+            <li>오로지 기도에 힘썼습니다. 합심 기도는 공익을 구하고 약한 지체에게 힘을 줍니다. 사도로 말미암은 표적 앞에 성도들은 거룩한 경외를 가졌습니다.</li>
+          </ul>
+          <blockquote><p>“그들이 사도의 가르침을 받아 서로 교제하고 떡을 떼며 오로지 기도하기를 힘쓰니라”</p><cite>사도행전 2:42</cite></blockquote>
+        </article>
+        <article class="word-card">
+          <div class="wc-h">
+            <span class="wc-num">04</span>
+            <div><h3>교회는 그리스도의 몸</h3><p class="wc-ref">교회론 04 · 고린도전서 12:27</p></div>
+          </div>
+          <ul class="wc-list">
+            <li>교회는 그리스도의 몸이고 그리스도는 머리입니다. 건강한 몸은 머리의 뜻대로 움직이는 몸입니다(골 1:18).</li>
+            <li>몸은 하나, 지체는 여럿입니다. 통일성과 다양성이 함께 있고, 은사로 우월과 열등을 나누는 순간 분쟁과 분파가 생깁니다(고전 12:14-27).</li>
+            <li>약한 지체일수록 더 귀히 여기고 서로 돌봐야 합니다. 교회 속에 그리스도의 DNA가 있으면 반드시 자랍니다.</li>
+          </ul>
+          <blockquote><p>“너희는 그리스도의 몸이요 지체의 각 부분이라”</p><cite>고린도전서 12:27</cite></blockquote>
+        </article>
+        <article class="word-card">
+          <div class="wc-h">
+            <span class="wc-num">12</span>
+            <div><h3>하나님의 전신갑주를 입으라 03</h3><p class="wc-ref">교회론 12 · 에베소서 6:10-17</p></div>
+          </div>
+          <ul class="wc-list">
+            <li>목표는 ‘서기 위함’입니다. 진형을 짜서 끝까지 버티는 삶, 모든 무장의 이유가 여기 있습니다.</li>
+            <li>믿음의 방패가 내려가면 낙심입니다. 내 확신이 아니라 하나님의 약속에 근거를 두고 다시 듭니다.</li>
+            <li>구원의 투구는 이미 얻은 신분과 지금 다듬어지는 과정, 장차 완성될 소망을 붙드는 것입니다. 평안의 복음의 신이 순례의 발을 지킵니다.</li>
+          </ul>
+          <blockquote><p>“모든 것 위에 믿음의 방패를 가지고 … 구원의 투구와 성령의 검 곧 하나님의 말씀을 가지라”</p><cite>에베소서 6:16-17</cite></blockquote>
+        </article>
+      </div>
+      <p class="foot">강의 요점을 개인 점검용으로 짧게 요약한 노트입니다. 전문은 삼일교회 교회론 강의에서 다시 들을 수 있습니다.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(s,r){return (r||document).querySelector(s);};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var NS = 'http://www.w3.org/2000/svg';
+
+var W = {low:1, mid:2, good:3};
+var OPT = [{v:'low',t:'돌아볼 점'},{v:'mid',t:'노력 중'},{v:'good',t:'건강함'}];
+
+var ICON = {
+  temple:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8h18L12 3Z"/><path d="M5 8v9M9.5 8v9M14.5 8v9M19 8v9"/><path d="M3 20h18"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a5 5 0 0 0 5-5c0-3-2.4-4.6-3.4-7.6-.4-1.4-.6-2.9-.6-4.4-2.4 1.6-4 4-4 6.4 0 .9.2 1.7.6 2.4C8.4 12.3 7 13.9 7 16a5 5 0 0 0 5 5Z"/></svg>',
+  table:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18"/><path d="M5 9v11M19 9v11"/><path d="M9 9v4M15 9v4"/><path d="M7.5 5.5h9"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.6 7 9.5 4.2-1.9 7-5.3 7-9.5V6l-7-3Z"/><path d="m9.2 12 2 2 3.6-3.6"/></svg>',
+  step:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 12h6M12.6 9.2l2.8 2.8-2.8 2.8"/></svg>'
+};
+
+var AREAS = [
+  {
+    n:'Ⅰ', name:'주인 되심과 본질', meta:'1·4강 · 요 2:19, 고전 12:27', icon:'temple',
+    line:'이 모임의 머리가 누구인지, 내가 무엇을 붙들고 있는지 봅니다.',
+    step:'내 방식·내 둥지 하나를 이번 주 내려놓고, 시작 전에 주님이 원하시는지 먼저 물어보기',
+    items:[
+      '교회와 사역을 건물·제도·프로그램이 아니라 ‘예수 생명을 나누는 유기적 공동체’로 바라보고 있는가?',
+      '내 경험·재정·발언권이 아니라 ‘그리스도’가 이 모임의 머리(지배자) 되시도록 내려놓고 있는가?',
+      '익숙해진 내 둥지·기득권·형식주의(‘이 성전’)를 주님 뜻 앞에서 기꺼이 허물 준비가 되어 있는가?'
+    ]
+  },
+  {
+    n:'Ⅱ', name:'성령·말씀·합심기도', meta:'2·3강 · 행 2:1-4, 2:42-47', icon:'flame',
+    line:'내 열심이 앞서는지, 성령과 말씀과 기도가 먼저인지 봅니다.',
+    step:'공동체를 위한 기도 제목 1개를 정해 매일 1분씩 합심 기도로 품기',
+    items:[
+      '내 계획과 열심보다 ‘성령의 주도하심’을 구하며 기도 자리에서 먼저 시작하고 있는가?',
+      '말씀이 선포될 때 전하는 이의 조건이 아니라 ‘십자가 복음’ 앞에 겸손히 회개하며 반응하는가?',
+      '내 필요만 구하는 개인 기도를 넘어, 공동체와 공익을 위한 ‘합심 기도의 호흡’을 놓치지 않고 있는가?'
+    ]
+  },
+  {
+    n:'Ⅲ', name:'벽이 무너진 몸의 교제', meta:'3·4강 · 행 2:42, 고전 12:14-27', icon:'table',
+    line:'사이에 세운 벽과, 아직 식탁에 초대하지 못한 지체를 봅니다.',
+    step:'이번 주 예배 후 혼자 서 있는 지체에게 먼저 다가가 이름 부르고 인사하기',
+    items:[
+      '직분·경제력·친분으로 울타리를 치지 않고, 소외되거나 약한 지체와 식탁의 교제(떡을 뗌)를 나누고 있는가?',
+      '서로 다른 은사와 역할을 우월감·열등감·비교 없이 ‘그리스도의 한 몸’으로 귀히 여기고 있는가?',
+      '교회 공동체를 가볍게 여기거나 함부로 말하지 않고, 거룩한 경외함으로 대하고 있는가?'
+    ]
+  },
+  {
+    n:'Ⅳ', name:'영적 전신갑주와 버팀', meta:'12강 · 엡 6:10-17', icon:'shield',
+    line:'낙심과 흔들림 앞에서 무엇을 들고 서 있는지 봅니다.',
+    step:'낙심이 올 때 하나님의 약속 구절 하나를 소리 내어 읽고 붙들기',
+    items:[
+      '진리의 말씀으로 산만함과 욕망을 절제하고(허리띠), 감정 흔들림을 십자가의 의로 지켜내고 있는가(흉배)?',
+      '현실과 과거를 비교하며 낙심(가드가 내려감)할 때, 내 확신이 아닌 ‘하나님의 약속(믿음의 방패)’을 들고 있는가?',
+      '이미·지금·장차 완성될 ‘구원의 소망(투구)’을 붙들고 공동체와 진형을 짜서 끝까지 서 있는가?'
+    ]
+  }
+];
+
+var SEEDS = [
+  {t:'합심 기도 자리 1회 이상 함께하기 (공동체를 위한 기도 제목 1개 품기)', a:1},
+  {t:'평소 말 걸기 어려웠던 지체 한 분께 먼저 안부·식사/차 건네기', a:2},
+  {t:'공동체·사람에 대한 뒤엣말 멈추고 직접 격려 한마디 전하기', a:2},
+  {t:'내 사역·봉사가 내 방법(‘내 힘’)인지 성령 의지인지 시작 전 1분 점검하기', a:1}
+];
+
+/* ---------- storage ---------- */
+var LS = {
+  get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+var IK = function(id){ return 'hcc_item_'+id; };
+var NK = function(id){ return 'hcc_note_'+id; };
+var AK = function(i){ return 'hcc_action_'+i; };
+
+var S = { items:{}, notes:{}, actions:[] };
+
+/* ---------- state load ---------- */
+var n = 0;
+AREAS.forEach(function(a){ a.ids = a.items.map(function(){ n += 1; return n; }); });
+var TOTAL = n;               // 12
+var MAX = TOTAL * 3;         // 36
+
+/* seed once */
+(function seed(){
+  if (LS.get('hcc_seeded') === '1') return;
+  SEEDS.forEach(function(s,i){
+    LS.set(AK(i), JSON.stringify({t:s.t, d:false, a:s.a}));
+  });
+  LS.set('hcc_action_seq','4');
+  LS.set('hcc_seeded','1');
+})();
+
+/* load items + notes */
+AREAS.forEach(function(a){
+  a.ids.forEach(function(id){
+    var v = LS.get(IK(id));
+    if (v === 'low' || v === 'mid' || v === 'good') S.items[id] = v;
+    var nt = LS.get(NK(id));
+    if (nt) S.notes[id] = nt;
+  });
+});
+
+/* load actions */
+(function loadActions(){
+  var seq = parseInt(LS.get('hcc_action_seq') || '0', 10);
+  if (!isFinite(seq) || seq < 0) seq = 0;
+  for (var i=0; i<seq; i++){
+    var raw = LS.get(AK(i));
+    if (!raw) continue;
+    try{
+      var o = JSON.parse(raw);
+      if (o && typeof o.t === 'string' && o.t){
+        S.actions.push({i:i, t:o.t, d:!!o.d, a:(typeof o.a === 'number' ? o.a : null)});
+      }
+    }catch(e){}
+  }
+})();
+
+/* ---------- build ---------- */
+function buildGauges(){
+  var box = $('#gauges');
+  var html = AREAS.map(function(a,i){
+    return '<button type="button" class="grow" data-goto="'+i+'">' +
+      '<span class="g-ico">'+ICON[a.icon]+'</span>' +
+      '<span class="g-name">'+a.n+' '+a.name+'</span>' +
+      '<span class="g-track"><i data-bar="'+i+'"></i><b style="left:33.333%"></b><b style="left:66.666%"></b></span>' +
+      '<span class="g-pct" data-pct="'+i+'">—</span></button>';
+  }).join('');
+  html += '<button type="button" class="grow" data-goto="act">' +
+    '<span class="g-ico">'+ICON.step+'</span>' +
+    '<span class="g-name">Ⅴ 이번 주 실천</span>' +
+    '<span class="g-track"><i data-bar="act"></i><b style="left:33.333%"></b><b style="left:66.666%"></b></span>' +
+    '<span class="g-pct" data-pct="act">—</span></button>';
+  box.innerHTML = html;
+}
+
+function buildAreas(){
+  var box = $('#areas');
+  box.innerHTML = AREAS.map(function(a,i){
+    var items = a.items.map(function(q,k){
+      var id = a.ids[k];
+      var opts = OPT.map(function(o){
+        return '<button type="button" class="opt" data-v="'+o.v+'" data-for="'+id+'" aria-pressed="false">'+o.t+'</button>';
+      }).join('');
+      return '<article class="item" data-id="'+id+'" data-state="none">' +
+        '<div class="ihead"><span class="ino">'+String(id).padStart(2,'0')+'</span><p class="q">'+q+'</p></div>' +
+        '<div class="seg" role="group" aria-label="문항 '+id+' 점검">'+opts+'</div>' +
+        '<label class="nrow"><span class="nlab">성찰</span>' +
+        '<input class="note" type="text" data-note="'+id+'" maxlength="140" placeholder="한 줄 메모 (선택)" autocomplete="off"></label>' +
+        '</article>';
+    }).join('');
+    return '<section class="area" id="area-'+i+'" aria-labelledby="ah-'+i+'">' +
+      '<header class="area-h"><span class="seal">'+a.n+'</span>' +
+      '<div class="ah-t"><h2 id="ah-'+i+'">'+a.name+'</h2><p>'+a.meta+'</p></div>' +
+      '<span class="apct" id="apct-'+i+'">점검 전</span></header>' +
+      '<p class="area-line">'+a.line+'</p>' +
+      '<div class="items">'+items+'</div></section>';
+  }).join('');
+}
+
+function buildTicks(){
+  var g = $('#ticks');
+  for (var i=0;i<12;i++){
+    var ang = (i*30 - 90) * Math.PI / 180;
+    var ln = document.createElementNS(NS,'line');
+    ln.setAttribute('x1', (50 + 45*Math.cos(ang)).toFixed(2));
+    ln.setAttribute('y1', (50 + 45*Math.sin(ang)).toFixed(2));
+    ln.setAttribute('x2', (50 + 50*Math.cos(ang)).toFixed(2));
+    ln.setAttribute('y2', (50 + 50*Math.sin(ang)).toFixed(2));
+    ln.setAttribute('class','tick');
+    ln.setAttribute('data-tick', String(i));
+    g.appendChild(ln);
+  }
+}
+
+/* ---------- rendering state ---------- */
+function hydrateNotes(){
+  $$('[data-note]').forEach(function(inp){
+    var v = S.notes[inp.getAttribute('data-note')];
+    if (v) inp.value = v;
+  });
+}
+
+function paintItems(){
+  $$('.opt').forEach(function(b){
+    var on = S.items[b.getAttribute('data-for')] === b.getAttribute('data-v');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('.item').forEach(function(it){
+    var v = S.items[it.getAttribute('data-id')] || 'none';
+    it.setAttribute('data-state', v);
+  });
+}
+
+function areaStat(a){
+  var s = 0, ans = 0;
+  a.ids.forEach(function(id){
+    var v = S.items[id];
+    if (v){ ans += 1; s += W[v]; }
+  });
+  return { s:s, ans:ans, pct: Math.round(s / (a.ids.length*3) * 100) };
+}
+
+function actionStat(){
+  var total = S.actions.length, done = 0;
+  S.actions.forEach(function(a){ if (a.d) done += 1; });
+  return { total:total, done:done, pct: total ? Math.round(done/total*100) : 0 };
+}
+
+function paintScores(){
+  var total = 0, answered = 0, counts = {low:0, mid:0, good:0};
+  var stats = [];
+
+  AREAS.forEach(function(a,i){
+    var st = areaStat(a);
+    st.i = i; st.area = a;
+    stats.push(st);
+    answered += st.ans;
+    total += st.s;
+    if (st.ans){
+      var bar = $('[data-bar="'+i+'"]'); if (bar) bar.style.width = st.pct + '%';
+      var pe = $('[data-pct="'+i+'"]'); if (pe) pe.textContent = st.pct + '%';
+      var ap = $('#apct-'+i);
+      if (ap){ ap.textContent = st.ans + '/' + a.ids.length + ' · ' + st.pct + '%'; ap.classList.add('has'); }
+    } else {
+      var bar0 = $('[data-bar="'+i+'"]'); if (bar0) bar0.style.width = '0%';
+      var pe0 = $('[data-pct="'+i+'"]'); if (pe0) pe0.textContent = '—';
+      var ap0 = $('#apct-'+i); if (ap0){ ap0.textContent = '점검 전'; ap0.classList.remove('has'); }
+    }
+    a.ids.forEach(function(id){ var v = S.items[id]; if (v) counts[v] += 1; });
+  });
+
+  Object.keys(counts).forEach(function(k){ var e = $('#c'+k.charAt(0).toUpperCase()+k.slice(1)); if (e) e.textContent = counts[k]; });
+
+  var overall = Math.round(total / MAX * 100);
+  var ok = $('#overallPct'); if (ok) ok.textContent = overall;
+  var ring = $('#ringFg'); if (ring) ring.setAttribute('stroke-dashoffset', String(100 - overall));
+  var cm = $('#covMeta'); if (cm) cm.textContent = String(answered);
+  var im = $('#idxMeta'); if (im) im.textContent = TOTAL + '문항 중 ' + answered + '개 점검';
+  $$('#ticks .tick').forEach(function(t){
+    t.classList.toggle('on', parseInt(t.getAttribute('data-tick'),10) < answered);
+  });
+
+  var ast = actionStat();
+  var abar = $('[data-bar="act"]'); if (abar) abar.style.width = ast.pct + '%';
+  var ape = $('[data-pct="act"]'); if (ape) ape.textContent = ast.total ? ast.pct + '%' : '—';
+  var ad = $('#actDone'); if (ad) ad.textContent = ast.done;
+  var at = $('#actTotal'); if (at) at.textContent = ast.total;
+  var ab2 = $('#actBar'); if (ab2) ab2.style.width = ast.pct + '%';
+  var bc = $('#boardCount'); if (bc) bc.textContent = S.actions.length + '개';
+  var pn = $('#progNote');
+  if (pn){
+    if (!ast.total) pn.textContent = '아래에 이번 주 걸음을 하나 적어 보세요.';
+    else if (ast.done === ast.total) pn.textContent = '이번 주 걸음을 모두 채웠습니다. 감사로 마무리해 보세요.';
+    else pn.textContent = (ast.total - ast.done) + '개 남았습니다. 하나씩 해 보세요.';
+  }
+
+  paintSummary(stats, answered);
+  renderReco(stats, answered);
+}
+
+function lowestAnswered(stats){
+  var arr = stats.filter(function(s){ return s.ans > 0; });
+  arr.sort(function(x,y){ return (x.pct - y.pct) || (y.ans - x.ans) || (x.i - y.i); });
+  return arr[0] || null;
+}
+
+function paintSummary(stats, answered){
+  var title = $('#sumTitle'), text = $('#sumText'), step = $('#sumStep'), stepT = $('#sumStepText');
+  if (!title) return;
+
+  if (!answered){
+    title.textContent = '아직 점검 전입니다';
+    text.textContent = '12문항을 하나씩 표시하면 약한 영역부터 이번 주 걸음을 추천해 드립니다.';
+    if (step) step.hidden = true;
+    return;
+  }
+
+  var low = lowestAnswered(stats);
+  if (!low){ return; }
+
+  if (answered === TOTAL && low.pct >= 100){
+    title.textContent = '12문항 모두 건강함';
+    text.textContent = '지금의 자리를 지키는 일이 다음 걸음입니다. 이번 주는 실천으로 이어가 보세요.';
+    if (step){ step.hidden = false; stepT.textContent = low.area.step; }
+    return;
+  }
+
+  title.textContent = low.area.n + ' ' + low.area.name + ' · ' + low.pct + '%';
+  text.textContent = answered === TOTAL
+    ? '12문항을 모두 봤습니다. 가장 낮은 영역부터 한 걸음 세워 보세요.'
+    : (TOTAL - answered) + '문항이 남았습니다. 지금까지는 이 영역이 가장 낮습니다.';
+  if (step){ step.hidden = false; stepT.textContent = low.area.step; }
+}
+
+/* ---------- practice ---------- */
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function hasAction(text){
+  return S.actions.some(function(a){ return a.t === text; });
+}
+
+function addAction(text, area){
+  var seq = parseInt(LS.get('hcc_action_seq') || '0', 10);
+  if (!isFinite(seq) || seq < 0) seq = 0;
+  var idx = seq;
+  var obj = {t:text, d:false};
+  if (typeof area === 'number') obj.a = area;
+  LS.set(AK(idx), JSON.stringify(obj));
+  LS.set('hcc_action_seq', String(idx + 1));
+  S.actions.push({i:idx, t:text, d:false, a:(typeof area === 'number' ? area : null)});
+  renderActions();
+  paintScores();
+  var msg = $('#addMsg');
+  if (msg){ msg.className = 'formmsg ok'; msg.textContent = '실천 보드에 담았습니다.'; }
+}
+
+var confirmIdx = null;
+
+function renderActions(){
+  var list = $('#actList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  if (!S.actions.length){
+    var li = el('li','empty','아직 담은 걸음이 없습니다. 아래에 이번 주 걸음을 하나 적어 보세요.');
+    list.appendChild(li);
+    return;
+  }
+
+  S.actions.forEach(function(a){
+    var li = el('li','act' + (a.d ? ' done' : ''));
+    li.setAttribute('data-idx', String(a.i));
+
+    if (confirmIdx === a.i){
+      var q = el('div','delq','이 걸음을 지울까요?');
+      var yes = el('button','mini yes','지우기'); yes.type = 'button'; yes.setAttribute('data-act','del-yes'); yes.setAttribute('data-idx', String(a.i));
+      var no = el('button','mini','취소'); no.type = 'button'; no.setAttribute('data-act','del-no');
+      q.appendChild(yes); q.appendChild(no);
+      li.appendChild(q);
+      list.appendChild(li);
+      return;
+    }
+
+    var st = el('button','stamp');
+    st.type = 'button';
+    st.setAttribute('data-act','toggle');
+    st.setAttribute('data-idx', String(a.i));
+    st.setAttribute('aria-pressed', a.d ? 'true' : 'false');
+    st.setAttribute('aria-label', a.d ? '완료 취소' : '완료 표시');
+    st.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+
+    var tx = el('div','atext');
+    var t1 = el('span','atxt', a.t);
+    tx.appendChild(t1);
+    if (typeof a.a === 'number' && AREAS[a.a]){
+      tx.appendChild(el('span','area-tag','연결 · '+AREAS[a.a].n+' '+AREAS[a.a].name));
+    }
+
+    var del = el('button','del','✕');
+    del.type = 'button';
+    del.setAttribute('data-act','del');
+    del.setAttribute('data-idx', String(a.i));
+    del.setAttribute('aria-label','실천 삭제');
+
+    li.appendChild(st); li.appendChild(tx); li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+
+function renderReco(stats, answered){
+  var box = $('#recoList');
+  if (!box) return;
+  box.innerHTML = '';
+
+  if (!answered){
+    box.appendChild(el('p','reco-hint','점검을 먼저 하면 약한 영역부터 이번 주 걸음을 추천해 드립니다.'));
+    var go = el('button','btn ghost','성장 진단 하러 가기');
+    go.type = 'button';
+    go.setAttribute('data-tab-go','check');
+    box.appendChild(go);
+    return;
+  }
+
+  var picks = stats.filter(function(s){ return s.ans > 0; })
+    .sort(function(x,y){ return (x.pct - y.pct) || (y.ans - x.ans) || (x.i - y.i); })
+    .slice(0,2);
+
+  picks.forEach(function(s){
+    var row = el('div','reco-row');
+    var top = el('div','rr-top');
+    top.appendChild(el('span','rr-name', s.area.n + ' ' + s.area.name));
+    top.appendChild(el('span','rr-pct', s.pct + '%'));
+    row.appendChild(top);
+    row.appendChild(el('p','rr-step', s.area.step));
+
+    var b = el('button','addpick');
+    b.type = 'button';
+    if (hasAction(s.area.step)){
+      b.textContent = '담김 ✓';
+      b.classList.add('added');
+      b.disabled = true;
+    } else {
+      b.textContent = '+ 이번 주 걸음으로 담기';
+      b.setAttribute('data-act','pick');
+      b.setAttribute('data-idx', String(s.i));
+    }
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+
+  if (picks.length === 0){
+    box.appendChild(el('p','reco-hint','아직 점검한 문항이 없습니다.'));
+  }
+}
+
+/* ---------- notes ---------- */
+var noteTimers = {};
+var pendingNotes = {};
+
+function saveNote(inp){
+  var id = inp.getAttribute('data-note');
+  if (noteTimers[id]){ clearTimeout(noteTimers[id]); delete noteTimers[id]; }
+  delete pendingNotes[id];
+  var v = inp.value.trim();
+  if (v){ LS.set(NK(id), v); S.notes[id] = v; }
+  else { LS.del(NK(id)); delete S.notes[id]; }
+}
+
+function flushNotes(){
+  Object.keys(pendingNotes).forEach(function(id){ saveNote(pendingNotes[id]); });
+}
+
+window.addEventListener('pagehide', flushNotes);
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'hidden') flushNotes();
+});
+
+/* ---------- tabs ---------- */
+var VIEW = {check:'#view-check', act:'#view-act', word:'#view-word'};
+
+function showTab(t, scroll){
+  if (!VIEW[t]) t = 'check';
+  $$('.tab').forEach(function(b){
+    var on = b.getAttribute('data-tab') === t;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  Object.keys(VIEW).forEach(function(k){
+    var v = $(VIEW[k]);
+    if (v) v.hidden = (k !== t);
+  });
+  try{ sessionStorage.setItem('hcc_tab', t); }catch(e){}
+  if (scroll){
+    var cover = document.querySelector('.cover');
+    var y = cover ? cover.offsetHeight : 0;
+    window.scrollTo({top: Math.max(0, y), behavior:'smooth'});
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', function(e){
+  var tab = e.target.closest ? e.target.closest('[data-tab], [data-tab-go]') : null;
+  if (tab){
+    var t = tab.getAttribute('data-tab') || tab.getAttribute('data-tab-go');
+    showTab(t, true);
+    return;
+  }
+
+  var opt = e.target.closest ? e.target.closest('.opt') : null;
+  if (opt){
+    var id = opt.getAttribute('data-for');
+    var v = opt.getAttribute('data-v');
+    if (S.items[id] === v){
+      delete S.items[id]; LS.del(IK(id));
+    } else {
+      S.items[id] = v; LS.set(IK(id), v);
+    }
+    paintItems();
+    paintScores();
+    return;
+  }
+
+  var goto = e.target.closest ? e.target.closest('[data-goto]') : null;
+  if (goto){
+    var g = goto.getAttribute('data-goto');
+    if (g === 'act'){ showTab('act', true); return; }
+    showTab('check', false);
+    var area = document.getElementById('area-'+g);
+    if (area){
+      area.scrollIntoView({block:'start', behavior:'smooth'});
+    }
+    return;
+  }
+
+  var act = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (act){
+    var kind = act.getAttribute('data-act');
+    if (kind === 'toggle'){
+      var i = parseInt(act.getAttribute('data-idx'),10);
+      var a = S.actions.filter(function(x){ return x.i === i; })[0];
+      if (a){
+        a.d = !a.d;
+        var o = {t:a.t, d:a.d}; if (typeof a.a === 'number') o.a = a.a;
+        LS.set(AK(i), JSON.stringify(o));
+        renderActions();
+        paintScores();
+      }
+    } else if (kind === 'del'){
+      confirmIdx = parseInt(act.getAttribute('data-idx'),10);
+      renderActions();
+      paintScores();
+    } else if (kind === 'del-yes'){
+      var di = parseInt(act.getAttribute('data-idx'),10);
+      LS.del(AK(di));
+      S.actions = S.actions.filter(function(x){ return x.i !== di; });
+      confirmIdx = null;
+      renderActions();
+      paintScores();
+      var m = $('#addMsg'); if (m){ m.className='formmsg'; m.textContent='지웠습니다.'; }
+    } else if (kind === 'del-no'){
+      confirmIdx = null;
+      renderActions();
+      paintScores();
+    } else if (kind === 'pick'){
+      var pi = parseInt(act.getAttribute('data-idx'),10);
+      var pa = AREAS[pi];
+      if (pa){
+        addAction(pa.step, pi);
+      }
+    }
+    return;
+  }
+});
+
+document.addEventListener('input', function(e){
+  var inp = e.target;
+  if (!inp || !inp.getAttribute || !inp.getAttribute('data-note')) return;
+  var id = inp.getAttribute('data-note');
+  if (noteTimers[id]) clearTimeout(noteTimers[id]);
+  pendingNotes[id] = inp;
+  noteTimers[id] = setTimeout(function(){ saveNote(inp); }, 420);
+});
+
+document.addEventListener('change', function(e){
+  var inp = e.target;
+  if (inp && inp.getAttribute && inp.getAttribute('data-note')) saveNote(inp);
+});
+
+document.addEventListener('blur', function(e){
+  var inp = e.target;
+  if (inp && inp.getAttribute && inp.getAttribute('data-note')) saveNote(inp);
+}, true);
+
+var addForm = $('#addForm');
+if (addForm){
+  addForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var inp = $('#newAct');
+    var msg = $('#addMsg');
+    var t = inp ? inp.value.trim() : '';
+    if (!t){
+      if (msg){ msg.className = 'formmsg'; msg.textContent = '할 걸음을 한 줄 적어 주세요.'; }
+      if (inp) inp.focus();
+      return;
+    }
+    if (hasAction(t)){
+      if (msg){ msg.className = 'formmsg'; msg.textContent = '이미 담은 걸음입니다.'; }
+      if (inp) inp.select();
+      return;
+    }
+    addAction(t, null);
+    inp.value = '';
+    inp.focus();
+  });
+}
+
+/* ---------- sticky nav state ---------- */
+(function navWatch(){
+  var nav = $('#tabnav');
+  if (!nav) return;
+  var ticking = false;
+  function paint(){
+    ticking = false;
+    var top = parseFloat(window.getComputedStyle(nav).top) || 0;
+    var stuck = nav.getBoundingClientRect().top <= top + 0.5;
+    nav.classList.toggle('stuck', stuck);
+  }
+  function queue(){ if (!ticking){ ticking = true; requestAnimationFrame(paint); } }
+  window.addEventListener('scroll', queue, {passive:true});
+  window.addEventListener('resize', queue);
+  paint();
+})();
+
+/* week label */
+(function week(){
+  var e = $('#weekLabel');
+  if (!e) return;
+  var d = new Date();
+  var back = (d.getDay() + 6) % 7;
+  var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - back);
+  var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+  e.textContent = (mon.getMonth()+1) + '월 ' + mon.getDate() + '일 – ' + (sun.getMonth()+1) + '월 ' + sun.getDate() + '일';
+})();
+
+/* ---------- init ---------- */
+buildGauges();
+buildAreas();
+buildTicks();
+hydrateNotes();
+paintItems();
+renderActions();
+paintScores();
+
+var startTab = 'check';
+try{ startTab = sessionStorage.getItem('hcc_tab') || 'check'; }catch(e){}
+showTab(startTab, false);
+
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /wilderness/
+Disallow: /gold/
+Disallow: /church/
 
 User-agent: Yeti
 Allow: /
+Disallow: /wilderness/
+Disallow: /gold/
+Disallow: /church/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml

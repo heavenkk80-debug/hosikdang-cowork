@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#33352A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101208" media="(prefers-color-scheme: dark)">
+<title>한 주간 광야 점검</title>
+<style>
+:root{
+  --paper:#F6EEDD; --paper-2:#EDE1C7; --card:#FFFBF2; --card-2:#FBF2DF;
+  --ink:#2A2620; --ink-2:#5A5142; --ink-3:#8B7F69;
+  --line:#E3D5B9; --line-2:#CFBB96;
+  --terra:#B1572F; --terra-2:#8E4425; --terra-soft:#F6E2D5;
+  --olive:#6C7A49; --olive-soft:#E9EBD8;
+  --cover-a:#33352A; --cover-b:#4A3B2A; --cream:#F5EBD8;
+  --shadow:0 1px 0 rgba(90,70,40,.05), 0 14px 30px -24px rgba(70,50,20,.6);
+  --r:16px;
+  --sans:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --disp:Hahmlet,'Nanum Myeongjo',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --paper:#131510; --paper-2:#1B1E17; --card:#1C1F19; --card-2:#22261E;
+    --ink:#EDE6D6; --ink-2:#B6AC97; --ink-3:#8B8371;
+    --line:#2E332A; --line-2:#464D3C;
+    --terra:#E08A63; --terra-2:#F0A379; --terra-soft:#39271F;
+    --olive:#A8B985; --olive-soft:#252B1E;
+    --cover-a:#101208; --cover-b:#1E2116; --cream:#EFE7D4;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 16px 34px -24px #000;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; overflow-x:clip; background:var(--paper)}
+body{
+  margin:0; overflow-x:clip; color:var(--ink); background:var(--paper);
+  font-family:var(--sans); font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
+ol,ul{list-style:none; padding:0}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--terra); outline-offset:2px; border-radius:6px}
+svg{display:block}
+
+/* ---------- cover ---------- */
+.cover{
+  position:relative; overflow:hidden; color:var(--cream);
+  background:linear-gradient(158deg,var(--cover-a) 0%,var(--cover-b) 100%);
+  border-radius:0 0 22px 22px;
+  padding:calc(16px + env(safe-area-inset-top)) 0 20px;
+}
+.cover::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:radial-gradient(120% 80% at 88% -10%, rgba(255,236,200,.16), transparent 62%);
+}
+.cover-inner{position:relative; z-index:2; max-width:1000px; margin:0 auto; padding:0 14px}
+.cover-eyebrow{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  font-size:10.5px; letter-spacing:.14em; color:rgba(245,235,216,.62);
+}
+.cover-eyebrow b{font-weight:500; letter-spacing:.06em; font-variant-numeric:tabular-nums}
+.cover h1{
+  font-family:var(--disp); font-weight:700; letter-spacing:-.02em; line-height:1.24;
+  font-size:clamp(25px,7.4vw,34px); margin:9px 0 0;
+}
+.cover .cref{
+  margin-top:7px; font-size:12.5px; letter-spacing:.02em; color:rgba(245,235,216,.74);
+}
+.cover .cref i{font-style:normal; opacity:.5; margin:0 5px}
+.stats{display:flex; align-items:flex-start; gap:22px; margin-top:18px; max-width:340px}
+.stat{flex:1 1 0; min-width:0}
+.stat .k{display:block; font-size:10.5px; letter-spacing:.1em; color:rgba(245,235,216,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stat .v{display:block; margin-top:2px; font-family:var(--disp); font-size:15.5px; font-variant-numeric:tabular-nums; color:var(--cream)}
+.stat .v b{font-size:21px; font-weight:700; letter-spacing:-.01em}
+.stat .v span{opacity:.55; font-size:13px}
+.pbar{display:block; height:3px; border-radius:2px; margin-top:6px; background:rgba(245,235,216,.17); overflow:hidden}
+.pbar i{display:block; height:100%; width:0; border-radius:2px; background:linear-gradient(90deg,#D4855E,#E7B393); transition:width .35s ease}
+.hills{position:absolute; left:0; right:0; bottom:0; width:100%; height:64px; color:var(--cream); z-index:1; pointer-events:none}
+
+/* ---------- page ---------- */
+.page{max-width:1000px; margin:0 auto; padding:0 14px}
+
+/* day chips */
+.daybar{margin-top:14px}
+.chips{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.chip{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:7px 0 6px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink-2); transition:background .18s, border-color .18s, color .18s;
+  min-width:0;
+}
+.chip .cd{font-size:10px; letter-spacing:.06em; color:var(--ink-3)}
+.chip .cm{font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.chip .cbar{display:block; width:60%; height:3px; border-radius:2px; margin-top:4px; background:var(--line); overflow:hidden}
+.chip .cbar i{display:block; height:100%; width:0; border-radius:2px; background:var(--terra); transition:width .3s ease}
+.chip.is-today{border-color:var(--terra); box-shadow:inset 0 0 0 1px var(--terra)}
+.chip.is-today .cd{color:var(--terra); font-weight:600}
+.chip.is-today::after{content:""; position:absolute; top:5px; right:5px; width:4px; height:4px; border-radius:50%; background:var(--terra)}
+.chip.is-sel{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.chip.is-sel .cd{color:rgba(246,238,221,.66)}
+.chip.is-sel .cbar{background:rgba(246,238,221,.22)}
+.chip.is-sel .cbar i{background:var(--cream)}
+@media (prefers-color-scheme:dark){
+  .chip.is-sel{background:#2C3126; border-color:#4C5440; color:#F3EBD9}
+  .chip.is-sel .cd{color:rgba(243,235,217,.64)}
+  .chip.is-sel .cbar{background:rgba(243,235,217,.18)}
+  .chip.is-sel .cbar i{background:var(--terra)}
+}
+
+/* tabs */
+.tabs{display:flex; gap:4px; margin:14px 0 2px; padding:3px; border-radius:12px; border:1px solid var(--line); background:var(--paper-2)}
+.tabs button{flex:1 1 0; padding:8px 4px; border-radius:9px; font-size:13px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em; transition:background .18s,color .18s}
+.tabs button[aria-selected="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 0 rgba(90,70,40,.06), 0 3px 8px -6px rgba(70,50,20,.6)}
+@media (prefers-color-scheme:dark){
+  .tabs{background:#181B14; border-color:#2B3026}
+  .tabs button[aria-selected="true"]{background:#2C3126; color:#F3EBD9; box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 0 0 1px #3A4033}
+  .mark svg{stroke:#221510}
+}
+
+/* focus */
+.focus{margin-top:14px}
+.focus-day{display:flex; align-items:baseline; gap:8px; padding:0 2px}
+.focus-day b{font-family:var(--disp); font-size:16px; font-weight:700; letter-spacing:-.01em}
+.focus-day span{margin-left:auto; font-size:11.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.verse-slip{
+  position:relative; margin-top:9px; padding:13px 15px 12px 17px;
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--olive);
+  border-radius:4px 12px 12px 4px; box-shadow:var(--shadow);
+}
+.verse-slip p{font-family:var(--disp); font-size:14.5px; line-height:1.72; letter-spacing:-.01em; color:var(--ink)}
+.verse-slip cite{display:block; margin-top:6px; font-style:normal; font-size:11px; letter-spacing:.08em; color:var(--olive); font-weight:600}
+
+/* areas + items */
+.areas{margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:2px 14px 8px; overflow:hidden}
+.area{padding:14px 0 4px}
+.area + .area{border-top:1px solid var(--line)}
+.area-head{display:flex; align-items:baseline; gap:8px; padding:0 2px 2px}
+.anum{font-family:var(--disp); font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--terra); flex:none}
+.area-head h2{font-family:var(--disp); font-size:15.5px; font-weight:700; letter-spacing:-.015em; line-height:1.35}
+.acount{margin-left:auto; flex:none; font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.area.done .acount{color:var(--olive); font-weight:600}
+.area.done .anum{color:var(--olive)}
+.items{margin-top:4px}
+.item{
+  display:grid; grid-template-columns:24px minmax(0,1fr) 12px; gap:11px; align-items:start;
+  width:100%; padding:9px 2px 9px 0; border-radius:10px;
+  transition:background .16s ease;
+}
+.item + .item{border-top:1px dashed var(--line)}
+.item:active{background:var(--card-2)}
+.mark{
+  width:23px; height:23px; margin-top:1px; border-radius:7px;
+  border:1.5px solid var(--line-2); background:var(--card);
+  display:grid; place-items:center; transition:background .18s, border-color .18s;
+}
+.mark svg{width:15px; height:15px; fill:none; stroke:#FFF9EE; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:23; stroke-dashoffset:23; transition:stroke-dashoffset .26s ease .04s}
+.item.on .mark{background:var(--terra); border-color:var(--terra)}
+.item.on .mark svg{stroke-dashoffset:0}
+.item .t{display:block; font-size:14.4px; font-weight:600; line-height:1.5; letter-spacing:-.015em; color:var(--ink)}
+.item.on .t{color:var(--ink-2)}
+.item .s{display:block; margin-top:3px; font-size:12.5px; line-height:1.55; color:var(--ink-3)}
+.item .ino{font-size:9.5px; color:var(--ink-3); text-align:right; padding-top:3px; font-variant-numeric:tabular-nums; opacity:.75}
+
+/* note */
+.note{margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:13px 14px 12px}
+.note-head{display:flex; align-items:center; gap:8px}
+.note-head h2{font-family:var(--disp); font-size:14.5px; font-weight:700; letter-spacing:-.015em}
+.note-head .saved{margin-left:auto; font-size:10.5px; letter-spacing:.06em; color:var(--olive); opacity:0; transition:opacity .25s ease}
+.note-head .saved.show{opacity:1}
+.note textarea{
+  display:block; width:100%; min-height:78px; margin-top:8px; padding:0 2px;
+  border:0; border-radius:0; background:transparent; resize:vertical;
+  font-size:14.5px; line-height:30px; letter-spacing:-.01em; color:var(--ink);
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--line) 29px, var(--line) 30px);
+  background-position:0 2px;
+}
+.note textarea::placeholder{color:var(--ink-3); opacity:.8}
+.note-foot{margin-top:6px; font-size:11px; color:var(--ink-3); letter-spacing:.01em}
+
+/* week map */
+.side{margin-top:16px}
+.weekmap{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:13px 14px 11px}
+.wm-head{display:flex; align-items:baseline; gap:8px}
+.wm-head h2{font-family:var(--disp); font-size:14.5px; font-weight:700; letter-spacing:-.015em}
+.wm-legend{margin-left:auto; display:flex; align-items:center; gap:5px; font-size:10px; color:var(--ink-3); letter-spacing:.04em}
+.wm-legend i{width:9px; height:9px; border-radius:3px; background:var(--terra)}
+.hm{display:grid; grid-template-columns:15px repeat(7,minmax(0,1fr)); gap:5px 5px; align-items:center; margin-top:10px}
+.hd{font-size:10px; color:var(--ink-3); text-align:center; letter-spacing:.02em}
+.hd.today{color:var(--terra); font-weight:700}
+.rl{font-size:9px; color:var(--ink-3); text-align:right; padding-right:2px; font-variant-numeric:tabular-nums; opacity:.8}
+.cell{height:26px; border-radius:7px; border:1px solid var(--line); background:var(--card-2); transition:background .16s, border-color .16s, transform .12s}
+.cell:active{transform:scale(.94)}
+.cell.on{background:var(--terra); border-color:var(--terra-2)}
+.cell.today{box-shadow:inset 0 0 0 1px var(--line-2)}
+.wm-foot{margin-top:9px; font-size:10.5px; color:var(--ink-3); line-height:1.5}
+.areamap{margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:12px 14px 10px}
+.areamap h2{font-family:var(--disp); font-size:13px; font-weight:700; letter-spacing:-.01em; color:var(--ink-2)}
+.arows{margin-top:7px; display:grid; gap:6px}
+.arow{display:grid; grid-template-columns:14px minmax(0,1fr) auto; gap:7px; align-items:baseline}
+.arow .an{font-family:var(--disp); font-size:10.5px; font-weight:700; color:var(--terra)}
+.arow .at{font-size:11.8px; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.arow .av{font-size:10.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.arow.done .av{color:var(--olive); font-weight:600}
+.side-note{margin:12px 4px 0; font-size:11.5px; line-height:1.65; color:var(--ink-3)}
+.side-note b{color:var(--olive); font-weight:600}
+
+/* word view */
+.word-head{margin:18px 2px 10px}
+.word-head h2{font-family:var(--disp); font-size:17px; font-weight:700; letter-spacing:-.02em}
+.word-head .kicker{font-size:10.5px; letter-spacing:.12em; color:var(--terra); margin-bottom:4px}
+.flow{display:grid; gap:9px}
+.fstep{position:relative; padding:13px 15px 13px 48px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.fstep .fn{position:absolute; left:13px; top:13px; width:23px; height:23px; border-radius:50%; background:var(--terra-soft); color:var(--terra-2); font-family:var(--disp); font-size:12px; font-weight:700; display:grid; place-items:center}
+.fstep h3{font-size:14px; font-weight:700; line-height:1.45; letter-spacing:-.02em}
+.fstep p{margin-top:5px; font-size:12.8px; line-height:1.65; color:var(--ink-2)}
+.fstep .src{display:inline-block; margin-left:3px; font-size:10.5px; letter-spacing:.04em; color:var(--olive); white-space:nowrap}
+.verses{display:grid; gap:9px}
+.verse{padding:13px 15px; background:var(--card-2); border:1px solid var(--line); border-left:3px solid var(--olive); border-radius:4px 12px 12px 4px}
+.verse blockquote{font-family:var(--disp); font-size:13.8px; line-height:1.78; letter-spacing:-.01em; color:var(--ink)}
+.verse figcaption{margin-top:7px; font-size:10.5px; letter-spacing:.08em; color:var(--olive); font-weight:600}
+.word-foot{margin:18px 2px 6px; padding:13px 15px; border-radius:var(--r); border:1px dashed var(--line-2); font-family:var(--disp); font-size:13.5px; line-height:1.7; color:var(--ink-2); text-align:center}
+
+/* wide */
+@media (min-width:860px){
+  body{font-size:15.5px}
+  .cover{border-radius:0 0 26px 26px; padding:30px 0 26px}
+  .cover-inner{padding:0 24px}
+  .cover h1{font-size:36px; margin-top:10px}
+  .cover .cref{font-size:13px}
+  .stats{margin-top:20px; max-width:420px; gap:28px}
+  .hills{height:96px}
+  .page{padding:0 24px calc(20px + env(safe-area-inset-bottom))}
+  .daybar{margin-top:18px; max-width:780px}
+  .tabs{max-width:444px}
+  .chips{gap:8px}
+  .chip{padding:9px 0 8px}
+  .chip .cd{font-size:10.5px}
+  .chip .cm{font-size:13px}
+  .cols{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr); gap:24px; align-items:start; margin-top:0}
+  .side{position:sticky; top:16px; margin-top:0}
+  .weekmap{padding:15px 16px 13px}
+  .cell{height:30px}
+  .note{margin-top:16px}
+  .areas{padding:2px 18px 10px}
+  .item{padding:11px 4px 11px 0}
+  .item .t{font-size:15px}
+  .item .s{font-size:12.8px}
+  .verse-slip p{font-size:15.5px}
+  .fstep{padding:15px 18px 15px 52px}
+  .fstep h3{font-size:14.5px}
+  .fstep p{font-size:13px}
+  .verse blockquote{font-size:14.5px}
+  #pane-word{max-width:760px}
+}
+@media (min-width:1100px){
+  .cover h1{font-size:40px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important; animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">
+      <span>분당우리교회 · 주일설교 묵상</span>
+      <b>2026. 12. 13 – 12. 19</b>
+    </div>
+    <h1>민낯을 드러내는 광야</h1>
+    <p class="cref">사무엘상 21:1–9<i>·</i>이찬수 목사</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="k" id="st1k">오늘</span>
+        <span class="v"><b id="st1v">0</b><span>/ 8</span></span>
+        <span class="pbar"><i id="st1b"></i></span>
+      </div>
+      <div class="stat">
+        <span class="k">이번 주</span>
+        <span class="v"><b id="st2v">0</b><span>/ 56</span></span>
+        <span class="pbar"><i id="st2b"></i></span>
+      </div>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 76 C34 62 58 70 88 58 C120 45 146 66 178 55 C210 44 240 62 274 48 C292 41 308 46 320 40 L320 100 L0 100Z" fill="currentColor" opacity=".10"/>
+    <path d="M0 88 C40 78 66 86 100 75 C136 63 164 82 198 72 C234 61 262 78 294 66 C306 62 314 65 320 61 L320 100 L0 100Z" fill="currentColor" opacity=".07"/>
+  </svg>
+</header>
+
+<main class="page">
+  <nav class="daybar" aria-label="요일 선택">
+    <div class="chips" id="chips"></div>
+  </nav>
+
+  <div class="tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" id="tab-check" role="tab" aria-selected="true" aria-controls="pane-check">점검</button>
+    <button type="button" id="tab-word" role="tab" aria-selected="false" aria-controls="pane-word">말씀 요약</button>
+  </div>
+
+  <section id="pane-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="focus">
+      <p class="focus-day"><b id="fday">12/13 (일)</b><span id="fsub">0/8 완료</span></p>
+      <div class="verse-slip">
+        <p id="vtext"></p>
+        <cite id="vref"></cite>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="main">
+        <div class="areas" id="areas"></div>
+
+        <div class="note">
+          <div class="note-head">
+            <h2>오늘의 한 줄 점검</h2>
+            <span class="saved" id="saved" role="status" aria-live="polite"></span>
+          </div>
+          <textarea id="noteArea" maxlength="300" rows="3" placeholder="오늘 드러난 민낯과, 주님께 물은 한 가지를 적어 둡니다." aria-label="오늘의 한 줄 점검 메모"></textarea>
+          <p class="note-foot">적는 대로 저장됩니다. 내일 다시 열어도 그대로 남아 있습니다.</p>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="weekmap" aria-labelledby="wm-h">
+          <div class="wm-head">
+            <h2 id="wm-h">이번 주 한눈에</h2>
+            <span class="wm-legend"><i></i>체크</span>
+          </div>
+          <div class="hm" id="hm" role="group" aria-label="이번 주 항목별 체크 현황"></div>
+          <p class="wm-foot">칸을 눌러 그날 항목을 바로 표시할 수 있습니다.</p>
+        </section>
+        <section class="areamap" aria-labelledby="am-h">
+          <h2 id="am-h">영역별 이번 주</h2>
+          <div class="arows" id="arows"></div>
+        </section>
+        <p class="side-note">매일 밤 <b>8가지</b>를 펴 놓고, 오늘 하루를 그 앞에 세워 봅니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="pane-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+    <div class="word-head">
+      <p class="kicker">사무엘상 21:1–9</p>
+      <h2>설교의 흐름</h2>
+    </div>
+    <ol class="flow">
+      <li class="fstep">
+        <span class="fn">1</span>
+        <h3>광야는 내면의 약함을 드러내는 거울</h3>
+        <p>사울을 피해 놉으로 간 다윗은, 쫓기는 자리에서 두려움 앞에 거짓말을 합니다. 편안할 때가 아니라 광야에서 그의 민낯이 드러났습니다. <span class="src">삼상 21:1–5</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">2</span>
+        <h3>‘골리앗의 칼’을 의지하던 민낯</h3>
+        <p>놉에 남아 있던 골리앗의 칼을 가져오라 합니다. 하나님이 아니라 과거의 승리와 익숙한 무기를 다시 붙드는 모습입니다. <span class="src">삼상 21:8–9</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">3</span>
+        <h3>자격 없는 자에게 주신 진설병과 은혜</h3>
+        <p>아히멜렉은 여호와 앞에서 물린 거룩한 떡, 곧 진설병을 다윗에게 줍니다. 자격이 아니라 은혜로 주어진 떡입니다. <span class="src">삼상 21:6</span></p>
+      </li>
+    </ol>
+
+    <div class="word-head">
+      <h2>붙들 성구</h2>
+    </div>
+    <div class="verses">
+      <figure class="verse">
+        <blockquote>네가 먹어서 배부르고 아름다운 집을 짓고 거주하게 되며 또 네 소와 양이 번성하며 네 은금이 증식되며 네 소유가 다 풍부하게 될 때에 네 마음이 교만하여 네 하나님 여호와를 잊어버릴까 염려하노라</blockquote>
+        <figcaption>신명기 8:12–14</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>하나님이여 내 속에 정한 마음을 창조하시고 내 안에 정직한 영을 새롭게 하소서</blockquote>
+        <figcaption>시편 51:10</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>하나님이 구하시는 제사는 상한 심령이라 하나님이여 상하고 통회하는 마음을 주께서 멸시하지 아니하시리이다</blockquote>
+        <figcaption>시편 51:17</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>여호와께서 사람의 걸음을 정하시고 그의 길을 기뻐하시나니 그는 넘어지나 아주 엎드러지지 아니함은 여호와께서 그의 손으로 붙드심이로다</blockquote>
+        <figcaption>시편 37:23–24</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>내게 이르시기를 내 은혜가 네게 족하도다 이는 내 능력이 약한 데서 온전하여짐이라 하신지라</blockquote>
+        <figcaption>고린도후서 12:9</figcaption>
+      </figure>
+    </div>
+
+    <p class="word-foot">자격이 아니라 은혜로 주어진 진설병 —<br>오늘도 그 떡 앞에 상한 심령 그대로 나아갑니다.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var DAYS = [
+    { d: '2026-12-13', w: '일', md: '12/13', v: { t: '하나님이 구하시는 제사는 상한 심령이라', r: '시편 51:17' } },
+    { d: '2026-12-14', w: '월', md: '12/14', v: { t: '하나님이여 내 속에 정한 마음을 창조하시고', r: '시편 51:10' } },
+    { d: '2026-12-15', w: '화', md: '12/15', v: { t: '내 은혜가 네게 족하도다 · 내 능력이 약한 데서 온전하여짐이라', r: '고린도후서 12:9' } },
+    { d: '2026-12-16', w: '수', md: '12/16', v: { t: '네 마음이 교만하여 네 하나님 여호와를 잊어버릴까 염려하노라', r: '신명기 8:14' } },
+    { d: '2026-12-17', w: '목', md: '12/17', v: { t: '여호와께서 사람의 걸음을 정하시고', r: '시편 37:23' } },
+    { d: '2026-12-18', w: '금', md: '12/18', v: { t: '여호와께서 그의 손으로 붙드심이로다', r: '시편 37:24' } },
+    { d: '2026-12-19', w: '토', md: '12/19', v: { t: '제사장이 그 거룩한 떡 곧 여호와 앞에서 물린 진설병을 주었더라', r: '사무엘상 21:6' } }
+  ];
+
+  var AREAS = [
+    { n: 'Ⅰ', name: '광야를 대하는 기도' },
+    { n: 'Ⅱ', name: '정직의 민낯 점검' },
+    { n: 'Ⅲ', name: '‘골리앗의 칼’ 내려놓기' },
+    { n: 'Ⅳ', name: '자격 없는 자의 은혜 붙들기' }
+  ];
+
+  var ITEMS = [
+    { id: 1, a: 0,
+      t: '“빨리 벗어나게 해 달라”보다 “이 광야에서 배울 교훈이 무엇입니까?” 묻기',
+      s: '고난과 불편을 피하려 하기 전에, 이 자리에서 배울 것을 주님께 묻고 내면을 비추어 달라고 기도합니다.' },
+    { id: 2, a: 1,
+      t: '뒷담화 끊기',
+      s: '남이 없는 자리에서 남 얘기하지 않기. 꼭 해야 한다면 칭찬만, 조언과 직언은 직접 만나서 합니다.' },
+    { id: 3, a: 1,
+      t: '하나님·가족·공동체 앞에서의 정직',
+      s: '아내와 자녀, 부모, 함께하는 이들 앞에 숨기거나 부끄러운 것이 없는지 돌아봅니다.' },
+    { id: 4, a: 1,
+      t: '작은 생활 경건 훈련',
+      s: '스마트폰과 검색, 말 한마디까지 “가족이 봐도 부끄럽지 않은가” 기준으로 점검합니다.' },
+    { id: 5, a: 2,
+      t: '의지하는 대상 점검',
+      s: '하나님 대신 내 경험과 방법, 재주, 물질, 사람 — ‘골리앗의 칼’을 붙들고 있지 않은지 확인하고 내려놓습니다.' },
+    { id: 6, a: 2,
+      t: '‘손의 능숙함’보다 ‘마음의 완전함’',
+      s: '일과 사역, 봉사가 익숙한 기술과 습관이 아니라 진실한 중심에서 나오고 있는지 확인합니다.' },
+    { id: 7, a: 3,
+      t: '자책 대신 십자가 앞으로',
+      s: '약함과 수치가 드러날 때 우울과 포기에 머물지 않고, 진설병을 주신 주님의 긍휼과 십자가 앞에 상한 심령 그대로 나아갑니다.' },
+    { id: 8, a: 3,
+      t: '시편 37:23–24 붙들기',
+      s: '“그는 넘어지나 아주 엎드러지지 아니함은 여호와께서 그의 손으로 붙드심이로다”를 기억하며 오늘 하루를 버텨냅니다.' }
+  ];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var TODAY = ymd(new Date());
+
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+  function chkKey(date, id) { return 'wsc_chk_' + date + '_' + id; }
+  function noteKey(date) { return 'wsc_note_' + date; }
+
+  var checks = {};
+  DAYS.forEach(function (day) {
+    var m = {};
+    ITEMS.forEach(function (it) {
+      if (store.get(chkKey(day.d, it.id)) === '1') { m[it.id] = true; }
+    });
+    checks[day.d] = m;
+  });
+
+  var sel = 0;
+  for (var i = 0; i < DAYS.length; i++) { if (DAYS[i].d === TODAY) { sel = i; break; } }
+  if (TODAY < DAYS[0].d) { sel = 0; }
+  if (TODAY > DAYS[DAYS.length - 1].d) { sel = DAYS.length - 1; }
+
+  function count(date) {
+    var m = checks[date], n = 0;
+    for (var k in m) { if (m[k]) { n++; } }
+    return n;
+  }
+  function weekCount() {
+    var n = 0;
+    DAYS.forEach(function (day) { n += count(day.d); });
+    return n;
+  }
+
+  /* ---------- build day chips ---------- */
+  var chipsEl = document.getElementById('chips');
+  var chips = [], barFills = [];
+  DAYS.forEach(function (day, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = '<span class="cd">' + day.w + '</span><span class="cm">' + day.md + '</span><span class="cbar"><i></i></span>';
+    b.setAttribute('aria-label', day.md + ' (' + day.w + ') 점검 보기');
+    b.addEventListener('click', function () { selectDay(idx); });
+    chipsEl.appendChild(b);
+    chips.push(b);
+    barFills.push(b.querySelector('.cbar i'));
+  });
+
+  /* ---------- build items ---------- */
+  var areasEl = document.getElementById('areas');
+  var itemEls = {}, areaEls = [], areaCounts = [];
+  AREAS.forEach(function (area, ai) {
+    var sec = document.createElement('section');
+    sec.className = 'area';
+    var head = document.createElement('div');
+    head.className = 'area-head';
+    head.innerHTML = '<span class="anum">' + area.n + '</span><h2>' + area.name + '</h2><span class="acount">0/2</span>';
+    sec.appendChild(head);
+
+    var list = document.createElement('div');
+    list.className = 'items';
+    ITEMS.filter(function (it) { return it.a === ai; }).forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'item';
+      b.setAttribute('role', 'checkbox');
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', it.id + '. ' + it.t);
+      b.innerHTML =
+        '<span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.8 L9.6 17.4 L19 6.6"/></svg></span>' +
+        '<span class="body"><span class="t">' + it.t + '</span><span class="s">' + it.s + '</span></span>' +
+        '<span class="ino" aria-hidden="true">' + it.id + '</span>';
+      b.addEventListener('click', function () { toggle(DAYS[sel].d, it.id); });
+      list.appendChild(b);
+      itemEls[it.id] = b;
+    });
+    sec.appendChild(list);
+    areasEl.appendChild(sec);
+    areaEls.push(sec);
+    areaCounts.push(head.querySelector('.acount'));
+  });
+
+  /* ---------- build week map ---------- */
+  var hmEl = document.getElementById('hm');
+  var hmCells = {};
+  DAYS.forEach(function (day) { hmCells[day.d] = {}; });
+
+  var corner = document.createElement('span');
+  corner.className = 'rl';
+  corner.setAttribute('aria-hidden', 'true');
+  corner.textContent = '';
+  hmEl.appendChild(corner);
+  DAYS.forEach(function (day) {
+    var h = document.createElement('span');
+    h.className = 'hd' + (day.d === TODAY ? ' today' : '');
+    h.textContent = day.w;
+    hmEl.appendChild(h);
+  });
+  ITEMS.forEach(function (it) {
+    var rl = document.createElement('span');
+    rl.className = 'rl';
+    rl.setAttribute('aria-hidden', 'true');
+    rl.textContent = it.id;
+    hmEl.appendChild(rl);
+    DAYS.forEach(function (day, di) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'cell' + (day.d === TODAY ? ' today' : '');
+      c.setAttribute('aria-label', day.md + ' (' + day.w + ') · ' + it.id + '번 ' + it.t);
+      c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', function () {
+        var was = DAYS[sel].d;
+        toggle(day.d, it.id);
+        if (was !== day.d) { selectDay(di); }
+      });
+      hmEl.appendChild(c);
+      hmCells[day.d][it.id] = c;
+    });
+  });
+
+  /* ---------- build area week summary ---------- */
+  var arowsEl = document.getElementById('arows');
+  var arowEls = [], arowVals = [];
+  AREAS.forEach(function (area) {
+    var row = document.createElement('div');
+    row.className = 'arow';
+    row.innerHTML = '<span class="an">' + area.n + '</span><span class="at">' + area.name + '</span><span class="av">0/0</span>';
+    arowsEl.appendChild(row);
+    arowEls.push(row);
+    arowVals.push(row.querySelector('.av'));
+  });
+
+  /* ---------- toggle + sync ---------- */
+  function toggle(date, id) {
+    if (checks[date][id]) {
+      delete checks[date][id];
+      store.del(chkKey(date, id));
+    } else {
+      checks[date][id] = true;
+      store.set(chkKey(date, id), '1');
+    }
+    syncAll();
+  }
+
+  var st1k = document.getElementById('st1k');
+  var st1v = document.getElementById('st1v');
+  var st1b = document.getElementById('st1b');
+  var st2v = document.getElementById('st2v');
+  var st2b = document.getElementById('st2b');
+  var fday = document.getElementById('fday');
+  var fsub = document.getElementById('fsub');
+  var vtext = document.getElementById('vtext');
+  var vref = document.getElementById('vref');
+
+  function syncAll() {
+    var day = DAYS[sel];
+    var d = day.d;
+
+    ITEMS.forEach(function (it) {
+      var el = itemEls[it.id];
+      var on = !!checks[d][it.id];
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    AREAS.forEach(function (area, ai) {
+      var ids = ITEMS.filter(function (it) { return it.a === ai; });
+      var n = ids.filter(function (it) { return !!checks[d][it.id]; }).length;
+      areaCounts[ai].textContent = n + '/' + ids.length;
+      areaEls[ai].classList.toggle('done', n === ids.length);
+    });
+
+    DAYS.forEach(function (dy, idx) {
+      var n = count(dy.d);
+      barFills[idx].style.width = (n / ITEMS.length * 100) + '%';
+      chips[idx].classList.toggle('is-sel', idx === sel);
+      chips[idx].classList.toggle('is-today', dy.d === TODAY);
+      chips[idx].setAttribute('aria-current', idx === sel ? 'true' : 'false');
+    });
+
+    AREAS.forEach(function (area, ai) {
+      var ids = ITEMS.filter(function (it) { return it.a === ai; });
+      var n = 0;
+      DAYS.forEach(function (dy) {
+        ids.forEach(function (it) { if (checks[dy.d][it.id]) { n++; } });
+      });
+      var total = ids.length * DAYS.length;
+      arowVals[ai].textContent = n + '/' + total;
+      arowEls[ai].classList.toggle('done', n === total);
+    });
+
+    var selN = count(d);
+    var selIsToday = d === TODAY;
+    st1k.textContent = selIsToday ? '오늘' : day.md + ' (' + day.w + ')';
+    st1v.textContent = selN;
+    st1b.style.width = (selN / ITEMS.length * 100) + '%';
+    st2v.textContent = weekCount();
+    st2b.style.width = (weekCount() / (ITEMS.length * DAYS.length) * 100) + '%';
+
+    DAYS.forEach(function (dy) {
+      ITEMS.forEach(function (it) {
+        var on = !!checks[dy.d][it.id];
+        var c = hmCells[dy.d][it.id];
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+
+    fday.textContent = day.md + ' (' + day.w + ')' + (selIsToday ? ' · 오늘' : '');
+    fsub.textContent = selN + '/' + ITEMS.length + ' 완료';
+    vtext.textContent = '“' + day.v.t + '”';
+    vref.textContent = day.v.r;
+  }
+
+  /* ---------- note ---------- */
+  var noteEl = document.getElementById('noteArea');
+  var savedEl = document.getElementById('saved');
+  var noteDate = DAYS[sel].d;
+  var noteTimer = null, pending = null, savedTimer = null;
+
+  function showSaved() {
+    savedEl.textContent = '저장됨';
+    savedEl.classList.add('show');
+    if (savedTimer) { clearTimeout(savedTimer); }
+    savedTimer = setTimeout(function () {
+      savedEl.classList.remove('show');
+      savedTimer = setTimeout(function () { savedEl.textContent = ''; }, 300);
+    }, 1300);
+  }
+
+  function flushNote() {
+    if (!pending) { return; }
+    var date = pending.date, value = pending.value;
+    pending = null;
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+    if (value.trim() === '') { store.del(noteKey(date)); }
+    else { store.set(noteKey(date), value); }
+    showSaved();
+  }
+
+  function loadNote() {
+    var d = DAYS[sel].d;
+    noteDate = d;
+    noteEl.value = store.get(noteKey(d)) || '';
+  }
+
+  noteEl.addEventListener('input', function () {
+    pending = { date: noteDate, value: noteEl.value };
+    if (noteTimer) { clearTimeout(noteTimer); }
+    noteTimer = setTimeout(flushNote, 500);
+  });
+  noteEl.addEventListener('blur', flushNote);
+
+  /* ---------- day switching ---------- */
+  function selectDay(idx) {
+    if (idx === sel) { return; }
+    flushNote();
+    sel = idx;
+    loadNote();
+    syncAll();
+  }
+
+  /* ---------- tabs ---------- */
+  var tabCheck = document.getElementById('tab-check');
+  var tabWord = document.getElementById('tab-word');
+  var paneCheck = document.getElementById('pane-check');
+  var paneWord = document.getElementById('pane-word');
+
+  function setTab(t) {
+    var isCheck = t !== 'word';
+    paneCheck.hidden = !isCheck;
+    paneWord.hidden = isCheck;
+    tabCheck.setAttribute('aria-selected', isCheck ? 'true' : 'false');
+    tabWord.setAttribute('aria-selected', isCheck ? 'false' : 'true');
+    try { window.sessionStorage.setItem('wsc_tab', t); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  tabCheck.addEventListener('click', function () { setTab('check'); });
+  tabWord.addEventListener('click', function () { setTab('word'); });
+
+  /* ---------- init ---------- */
+  loadNote();
+  syncAll();
+  var startTab = 'check';
+  try { startTab = window.sessionStorage.getItem('wsc_tab') === 'word' ? 'word' : 'check'; } catch (e) {}
+  setTab(startTab);
+  window.addEventListener('pagehide', flushNote);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushNote(); }
+  });
+})();
+</script>
+</body>
+</html>
