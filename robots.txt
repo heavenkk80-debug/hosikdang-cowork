@@ -3,11 +3,13 @@ Allow: /
 Disallow: /wilderness/
 Disallow: /gold/
 Disallow: /church/
+Disallow: /fear/
 
 User-agent: Yeti
 Allow: /
 Disallow: /wilderness/
 Disallow: /gold/
 Disallow: /church/
+Disallow: /fear/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml

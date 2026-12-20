@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#33352A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101208" media="(prefers-color-scheme: dark)">
+<title>한 주간 두려움 점검</title>
+<style>
+:root{
+  --paper:#F6EEDD; --paper-2:#EDE1C7; --card:#FFFBF2; --card-2:#FBF2DF;
+  --ink:#2A2620; --ink-2:#5A5142; --ink-3:#8B7F69;
+  --line:#E3D5B9; --line-2:#CFBB96;
+  --terra:#B1572F; --terra-2:#8E4425; --terra-soft:#F6E2D5;
+  --olive:#6C7A49; --olive-soft:#E9EBD8;
+  --cover-a:#33352A; --cover-b:#4A3B2A; --cream:#F5EBD8;
+  --shadow:0 1px 0 rgba(90,70,40,.05), 0 14px 30px -24px rgba(70,50,20,.6);
+  --r:16px;
+  --sans:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --disp:Hahmlet,'Nanum Myeongjo',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --paper:#131510; --paper-2:#1B1E17; --card:#1C1F19; --card-2:#22261E;
+    --ink:#EDE6D6; --ink-2:#B6AC97; --ink-3:#8B8371;
+    --line:#2E332A; --line-2:#464D3C;
+    --terra:#E08A63; --terra-2:#F0A379; --terra-soft:#39271F;
+    --olive:#A8B985; --olive-soft:#252B1E;
+    --cover-a:#101208; --cover-b:#1E2116; --cream:#EFE7D4;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 16px 34px -24px #000;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; overflow-x:clip; background:var(--paper)}
+body{
+  margin:0; overflow-x:clip; color:var(--ink); background:var(--paper);
+  font-family:var(--sans); font-size:17px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
+ol,ul{list-style:none; padding:0}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--terra); outline-offset:2px; border-radius:6px}
+svg{display:block}
+
+/* ---------- cover ---------- */
+.cover{
+  position:relative; overflow:hidden; color:var(--cream);
+  background:linear-gradient(158deg,var(--cover-a) 0%,var(--cover-b) 100%);
+  border-radius:0 0 22px 22px;
+  padding:calc(16px + env(safe-area-inset-top)) 0 20px;
+}
+.cover::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:radial-gradient(120% 80% at 88% -10%, rgba(255,236,200,.16), transparent 62%);
+}
+.cover-inner{position:relative; z-index:2; max-width:1000px; margin:0 auto; padding:0 14px}
+.cover-eyebrow{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  font-size:12.5px; letter-spacing:.1em; color:rgba(245,235,216,.7);
+}
+.cover-eyebrow b{font-weight:500; letter-spacing:.04em; font-variant-numeric:tabular-nums}
+.cover h1{
+  font-family:var(--disp); font-weight:700; letter-spacing:-.02em; line-height:1.24;
+  font-size:clamp(28px,8vw,38px); margin:9px 0 0;
+}
+.cover .cref{
+  margin-top:7px; font-size:15px; letter-spacing:.02em; color:rgba(245,235,216,.8);
+}
+.cover .cref i{font-style:normal; opacity:.5; margin:0 5px}
+.stats{display:flex; align-items:flex-start; gap:22px; margin-top:18px; max-width:340px}
+.stat{flex:1 1 0; min-width:0}
+.stat .k{display:block; font-size:12.5px; letter-spacing:.08em; color:rgba(245,235,216,.68); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stat .v{display:block; margin-top:2px; font-family:var(--disp); font-size:18px; font-variant-numeric:tabular-nums; color:var(--cream)}
+.stat .v b{font-size:24px; font-weight:700; letter-spacing:-.01em}
+.stat .v span{opacity:.6; font-size:15px}
+.pbar{display:block; height:3px; border-radius:2px; margin-top:6px; background:rgba(245,235,216,.17); overflow:hidden}
+.pbar i{display:block; height:100%; width:0; border-radius:2px; background:linear-gradient(90deg,#D4855E,#E7B393); transition:width .35s ease}
+.hills{position:absolute; left:0; right:0; bottom:0; width:100%; height:64px; color:var(--cream); z-index:1; pointer-events:none}
+
+/* ---------- page ---------- */
+.page{max-width:1000px; margin:0 auto; padding:0 14px}
+
+/* day chips */
+.daybar{margin-top:14px}
+.chips{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.chip{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:7px 0 6px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink-2); transition:background .18s, border-color .18s, color .18s;
+  min-width:0;
+}
+.chip .cd{font-size:12px; letter-spacing:.04em; color:var(--ink-3)}
+.chip .cm{font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.chip .cbar{display:block; width:60%; height:3px; border-radius:2px; margin-top:4px; background:var(--line); overflow:hidden}
+.chip .cbar i{display:block; height:100%; width:0; border-radius:2px; background:var(--terra); transition:width .3s ease}
+.chip.is-today{border-color:var(--terra); box-shadow:inset 0 0 0 1px var(--terra)}
+.chip.is-today .cd{color:var(--terra); font-weight:600}
+.chip.is-today::after{content:""; position:absolute; top:5px; right:5px; width:4px; height:4px; border-radius:50%; background:var(--terra)}
+.chip.is-sel{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.chip.is-sel .cd{color:rgba(246,238,221,.66)}
+.chip.is-sel .cbar{background:rgba(246,238,221,.22)}
+.chip.is-sel .cbar i{background:var(--cream)}
+@media (prefers-color-scheme:dark){
+  .chip.is-sel{background:#2C3126; border-color:#4C5440; color:#F3EBD9}
+  .chip.is-sel .cd{color:rgba(243,235,217,.64)}
+  .chip.is-sel .cbar{background:rgba(243,235,217,.18)}
+  .chip.is-sel .cbar i{background:var(--terra)}
+}
+
+/* tabs */
+.tabs{display:flex; gap:4px; margin:14px 0 2px; padding:3px; border-radius:12px; border:1px solid var(--line); background:var(--paper-2)}
+.tabs button{flex:1 1 0; padding:9px 4px; border-radius:9px; font-size:15px; font-weight:600; color:var(--ink-3); letter-spacing:-.01em; transition:background .18s,color .18s}
+.tabs button[aria-selected="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 0 rgba(90,70,40,.06), 0 3px 8px -6px rgba(70,50,20,.6)}
+@media (prefers-color-scheme:dark){
+  .tabs{background:#181B14; border-color:#2B3026}
+  .tabs button[aria-selected="true"]{background:#2C3126; color:#F3EBD9; box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 0 0 1px #3A4033}
+  .mark svg{stroke:#221510}
+}
+
+/* focus */
+.focus{margin-top:14px}
+.focus-day{display:flex; align-items:baseline; gap:8px; padding:0 2px}
+.focus-day b{font-family:var(--disp); font-size:19px; font-weight:700; letter-spacing:-.01em}
+.focus-day span{margin-left:auto; font-size:13.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.verse-slip{
+  position:relative; margin-top:9px; padding:14px 16px 13px 18px;
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--olive);
+  border-radius:4px 12px 12px 4px; box-shadow:var(--shadow);
+}
+.verse-slip p{font-family:var(--disp); font-size:17px; line-height:1.72; letter-spacing:-.01em; color:var(--ink)}
+.verse-slip cite{display:block; margin-top:7px; font-style:normal; font-size:13px; letter-spacing:.06em; color:var(--olive); font-weight:600}
+
+/* areas + items */
+.areas{margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:2px 14px 8px; overflow:hidden}
+.area{padding:15px 0 4px}
+.area + .area{border-top:1px solid var(--line)}
+.area-head{display:flex; align-items:baseline; gap:8px; padding:0 2px 2px}
+.anum{font-family:var(--disp); font-size:14.5px; font-weight:700; letter-spacing:.04em; color:var(--terra); flex:none}
+.area-head h2{font-family:var(--disp); font-size:18px; font-weight:700; letter-spacing:-.015em; line-height:1.35}
+.acount{margin-left:auto; flex:none; font-size:13px; color:var(--ink-3); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.area.done .acount{color:var(--olive); font-weight:600}
+.area.done .anum{color:var(--olive)}
+.items{margin-top:4px}
+.item{
+  display:grid; grid-template-columns:26px minmax(0,1fr) 16px; gap:11px; align-items:start;
+  width:100%; padding:11px 2px 11px 0; border-radius:10px;
+  transition:background .16s ease;
+}
+.item + .item{border-top:1px dashed var(--line)}
+.item:active{background:var(--card-2)}
+.mark{
+  width:25px; height:25px; margin-top:2px; border-radius:7px;
+  border:1.5px solid var(--line-2); background:var(--card);
+  display:grid; place-items:center; transition:background .18s, border-color .18s;
+}
+.mark svg{width:16px; height:16px; fill:none; stroke:#FFF9EE; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:23; stroke-dashoffset:23; transition:stroke-dashoffset .26s ease .04s}
+.item.on .mark{background:var(--terra); border-color:var(--terra)}
+.item.on .mark svg{stroke-dashoffset:0}
+.item .t{display:block; font-size:17px; font-weight:600; line-height:1.5; letter-spacing:-.015em; color:var(--ink)}
+.item.on .t{color:var(--ink-2)}
+.item .s{display:block; margin-top:4px; font-size:15px; line-height:1.55; color:var(--ink-3)}
+.item .ino{font-size:11.5px; color:var(--ink-3); text-align:right; padding-top:4px; font-variant-numeric:tabular-nums; opacity:.75}
+
+/* note */
+.note{margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 14px 13px}
+.note-head{display:flex; align-items:center; gap:8px}
+.note-head h2{font-family:var(--disp); font-size:17px; font-weight:700; letter-spacing:-.015em}
+.note-head .saved{margin-left:auto; font-size:12.5px; letter-spacing:.04em; color:var(--olive); opacity:0; transition:opacity .25s ease}
+.note-head .saved.show{opacity:1}
+.note textarea{
+  display:block; width:100%; min-height:96px; margin-top:8px; padding:0 2px;
+  border:0; border-radius:0; background:transparent; resize:vertical;
+  font-size:17px; line-height:32px; letter-spacing:-.01em; color:var(--ink);
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--line) 31px, var(--line) 32px);
+  background-position:0 2px;
+}
+.note textarea::placeholder{color:var(--ink-3); opacity:.8}
+.note-foot{margin-top:6px; font-size:13px; color:var(--ink-3); letter-spacing:.01em}
+
+/* week map */
+.side{margin-top:16px}
+.weekmap{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 14px 12px}
+.wm-head{display:flex; align-items:baseline; gap:8px}
+.wm-head h2{font-family:var(--disp); font-size:17px; font-weight:700; letter-spacing:-.015em}
+.wm-legend{margin-left:auto; display:flex; align-items:center; gap:5px; font-size:12px; color:var(--ink-3); letter-spacing:.03em}
+.wm-legend i{width:10px; height:10px; border-radius:3px; background:var(--terra)}
+.hm{display:grid; grid-template-columns:18px repeat(7,minmax(0,1fr)); gap:5px 5px; align-items:center; margin-top:10px}
+.hd{font-size:12px; color:var(--ink-3); text-align:center; letter-spacing:.02em}
+.hd.today{color:var(--terra); font-weight:700}
+.rl{font-size:11px; color:var(--ink-3); text-align:right; padding-right:2px; font-variant-numeric:tabular-nums; opacity:.8}
+.cell{height:28px; border-radius:7px; border:1px solid var(--line); background:var(--card-2); transition:background .16s, border-color .16s, transform .12s}
+.cell:active{transform:scale(.94)}
+.cell.on{background:var(--terra); border-color:var(--terra-2)}
+.cell.today{box-shadow:inset 0 0 0 1px var(--line-2)}
+.wm-foot{margin-top:9px; font-size:12.5px; color:var(--ink-3); line-height:1.5}
+.areamap{margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:13px 14px 11px}
+.areamap h2{font-family:var(--disp); font-size:15.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink-2)}
+.arows{margin-top:8px; display:grid; gap:7px}
+.arow{display:grid; grid-template-columns:18px minmax(0,1fr) auto; gap:7px; align-items:baseline}
+.arow .an{font-family:var(--disp); font-size:12.5px; font-weight:700; color:var(--terra)}
+.arow .at{font-size:14px; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.arow .av{font-size:12.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.arow.done .av{color:var(--olive); font-weight:600}
+.side-note{margin:12px 4px 0; font-size:13.5px; line-height:1.65; color:var(--ink-3)}
+.side-note b{color:var(--olive); font-weight:600}
+
+/* word view */
+.word-head{margin:18px 2px 10px}
+.word-head h2{font-family:var(--disp); font-size:20px; font-weight:700; letter-spacing:-.02em}
+.word-head .kicker{font-size:12.5px; letter-spacing:.1em; color:var(--terra); margin-bottom:4px}
+.flow{display:grid; gap:10px}
+.fstep{position:relative; padding:15px 16px 15px 52px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.fstep .fn{position:absolute; left:14px; top:15px; width:26px; height:26px; border-radius:50%; background:var(--terra-soft); color:var(--terra-2); font-family:var(--disp); font-size:13.5px; font-weight:700; display:grid; place-items:center}
+.fstep h3{font-size:16.5px; font-weight:700; line-height:1.45; letter-spacing:-.02em}
+.fstep p{margin-top:6px; font-size:15.5px; line-height:1.65; color:var(--ink-2)}
+.fstep .src{display:inline-block; margin-left:3px; font-size:12.5px; letter-spacing:.03em; color:var(--olive); white-space:nowrap}
+.verses{display:grid; gap:10px}
+.verse{padding:14px 16px; background:var(--card-2); border:1px solid var(--line); border-left:3px solid var(--olive); border-radius:4px 12px 12px 4px}
+.verse blockquote{font-family:var(--disp); font-size:16.5px; line-height:1.78; letter-spacing:-.01em; color:var(--ink)}
+.verse figcaption{margin-top:8px; font-size:12.5px; letter-spacing:.06em; color:var(--olive); font-weight:600}
+.word-foot{margin:18px 2px 6px; padding:14px 16px; border-radius:var(--r); border:1px dashed var(--line-2); font-family:var(--disp); font-size:15.5px; line-height:1.7; color:var(--ink-2); text-align:center}
+
+/* wide */
+@media (min-width:860px){
+  body{font-size:17.5px}
+  .cover{border-radius:0 0 26px 26px; padding:30px 0 26px}
+  .cover-inner{padding:0 24px}
+  .cover h1{font-size:38px; margin-top:10px}
+  .cover .cref{font-size:15.5px}
+  .stats{margin-top:20px; max-width:420px; gap:28px}
+  .hills{height:96px}
+  .page{padding:0 24px calc(20px + env(safe-area-inset-bottom))}
+  .daybar{margin-top:18px; max-width:780px}
+  .tabs{max-width:444px}
+  .chips{gap:8px}
+  .chip{padding:9px 0 8px}
+  .chip .cd{font-size:12.5px}
+  .chip .cm{font-size:15px}
+  .cols{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr); gap:24px; align-items:start; margin-top:0}
+  .side{position:sticky; top:16px; margin-top:0}
+  .weekmap{padding:15px 16px 13px}
+  .cell{height:30px}
+  .note{margin-top:16px}
+  .areas{padding:2px 18px 10px}
+  .item{padding:12px 4px 12px 0}
+  .item .t{font-size:17.5px}
+  .item .s{font-size:15.5px}
+  .verse-slip p{font-size:17.5px}
+  .fstep{padding:16px 18px 16px 56px}
+  .fstep h3{font-size:17px}
+  .fstep p{font-size:16px}
+  .verse blockquote{font-size:17px}
+  #pane-word{max-width:760px}
+}
+@media (min-width:1100px){
+  .cover h1{font-size:40px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important; animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">
+      <span>분당우리교회 · 주일설교 묵상</span>
+      <b>2026. 12. 20 – 12. 26</b>
+    </div>
+    <h1>두려움이 나를 끌고 가지 못하도록</h1>
+    <p class="cref">사무엘상 21:10–15<i>·</i>이찬수 목사</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="k" id="st1k">오늘</span>
+        <span class="v"><b id="st1v">0</b><span>/ 8</span></span>
+        <span class="pbar"><i id="st1b"></i></span>
+      </div>
+      <div class="stat">
+        <span class="k">이번 주</span>
+        <span class="v"><b id="st2v">0</b><span>/ 56</span></span>
+        <span class="pbar"><i id="st2b"></i></span>
+      </div>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 76 C34 62 58 70 88 58 C120 45 146 66 178 55 C210 44 240 62 274 48 C292 41 308 46 320 40 L320 100 L0 100Z" fill="currentColor" opacity=".10"/>
+    <path d="M0 88 C40 78 66 86 100 75 C136 63 164 82 198 72 C234 61 262 78 294 66 C306 62 314 65 320 61 L320 100 L0 100Z" fill="currentColor" opacity=".07"/>
+  </svg>
+</header>
+
+<main class="page">
+  <nav class="daybar" aria-label="요일 선택">
+    <div class="chips" id="chips"></div>
+  </nav>
+
+  <div class="tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" id="tab-check" role="tab" aria-selected="true" aria-controls="pane-check">점검</button>
+    <button type="button" id="tab-word" role="tab" aria-selected="false" aria-controls="pane-word">말씀 요약</button>
+  </div>
+
+  <section id="pane-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="focus">
+      <p class="focus-day"><b id="fday">12/20 (일)</b><span id="fsub">0/8 완료</span></p>
+      <div class="verse-slip">
+        <p id="vtext"></p>
+        <cite id="vref"></cite>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="main">
+        <div class="areas" id="areas"></div>
+
+        <div class="note">
+          <div class="note-head">
+            <h2>오늘의 한 줄 점검</h2>
+            <span class="saved" id="saved" role="status" aria-live="polite"></span>
+          </div>
+          <textarea id="noteArea" maxlength="300" rows="3" placeholder="오늘 나를 끌고 가려던 두려움과, 주님께 붙든 한 가지를 적어 둡니다." aria-label="오늘의 한 줄 점검 메모"></textarea>
+          <p class="note-foot">적는 대로 저장됩니다. 내일 다시 열어도 그대로 남아 있습니다.</p>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="weekmap" aria-labelledby="wm-h">
+          <div class="wm-head">
+            <h2 id="wm-h">이번 주 한눈에</h2>
+            <span class="wm-legend"><i></i>체크</span>
+          </div>
+          <div class="hm" id="hm" role="group" aria-label="이번 주 항목별 체크 현황"></div>
+          <p class="wm-foot">칸을 눌러 그날 항목을 바로 표시할 수 있습니다.</p>
+        </section>
+        <section class="areamap" aria-labelledby="am-h">
+          <h2 id="am-h">영역별 이번 주</h2>
+          <div class="arows" id="arows"></div>
+        </section>
+        <p class="side-note">매일 밤 <b>8가지</b>를 펴 놓고, 오늘 하루를 그 앞에 세워 봅니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="pane-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+    <div class="word-head">
+      <p class="kicker">사무엘상 21:10–15</p>
+      <h2>설교의 흐름</h2>
+    </div>
+    <ol class="flow">
+      <li class="fstep">
+        <span class="fn">1</span>
+        <h3>두려움은 우리를 올무에 걸리게 하는 덫</h3>
+        <p>성경은 사람을 두려워하면 올무에 걸린다고 경고합니다. 사울도 두려움의 덫에 걸려 망했고, 지난주 광야에서 드러난 다윗의 민낯 — 거짓말과 골리앗의 칼 — 그 뒤에 있던 동력도 두려움이었습니다. 그는 사울을 두려워하여 도망하여 블레셋 적지 가드, 골리앗의 고향으로 갔습니다. <span class="src">삼상 21:10 · 잠언 29:25</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">2</span>
+        <h3>두려움을 방치하면 두려움이 나를 끌고 간다</h3>
+        <p>인간은 누구나 두려움을 없앨 수 없지만, 방치해서는 안 됩니다. 방치된 두려움은 판단력을 흐리게 만들고(적지로 도망한 어리석은 판단), 부정적인 생각에 몰입하게 하며(아기스 신하들의 말을 마음에 두고 심히 두려워함), 받았던 은혜까지 까먹게 만듭니다. <span class="src">삼상 21:11–12</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">3</span>
+        <h3>다윗이 광야에서 배운 세 가지</h3>
+        <p>시편 56편과 34편은 이 본문을 배경으로 쓴 시입니다. ① 두려울 때 하나님을 의지하는 법 — “내가 두려워하는 날에는 내가 주를 의지하리이다”, “나의 눈물을 주의 병에 담으소서” ② 말씀을 의지하는 법 — 사람의 말 대신 하나님의 말씀을 ③ 두려울 때 하나님을 경외하는 마음으로 두려움을 바꾸는 법. <span class="src">시 56:3–4, 8, 10 · 34:11</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">4</span>
+        <h3>맛보아 알지어다 — 두려움의 대상을 바꾸기</h3>
+        <p>염려 대신 기도로 하나님께 아뢰라(빌 4:6–7). 두려움은 피할 수 없으니 사람과 상황이 아니라 하나님을 경외하는 쪽으로 두려움의 대상을 바꾸고, 하나님의 선하심을 맛보아 알며(시 34:8), “무서워하지 말라 큰 기쁨의 좋은 소식”(눅 2:10) 되신 예수님을 이번 성탄 주간에 묵상하고 자녀에게 전합니다. <span class="src">빌 4:6–7 · 시 34:8 · 눅 2:10</span></p>
+      </li>
+    </ol>
+
+    <div class="word-head">
+      <h2>붙들 성구</h2>
+    </div>
+    <div class="verses">
+      <figure class="verse">
+        <blockquote>사람을 두려워하면 올무에 걸리게 되거니와 여호와를 의지하는 자는 안전하리라</blockquote>
+        <figcaption>잠언 29:25</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>그날에 다윗이 사울을 두려워하여 일어나 도망하여 가드 왕 아기스에게로 가니</blockquote>
+        <figcaption>사무엘상 21:10</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>내가 두려워하는 날에는 내가 주를 의지하리이다 내가 하나님을 의지하고 그 말씀을 찬송하올지라 내가 하나님을 의지하였은즉 두려워하지 아니하리니 혈육을 가진 사람이 내게 어찌하리이까</blockquote>
+        <figcaption>시편 56:3–4</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>나의 유리함을 주께서 계수하셨사오니 나의 눈물을 주의 병에 담으소서 이것이 주의 책에 기록되지 아니하였나이까</blockquote>
+        <figcaption>시편 56:8</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>내가 하나님을 의지하여 그의 말씀을 찬송하며 여호와를 의지하여 그의 말씀을 찬송하리이다</blockquote>
+        <figcaption>시편 56:10</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>아무것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라</blockquote>
+        <figcaption>빌립보서 4:6–7</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>너희 자녀들아 와서 내 말을 들으라 내가 여호와를 경외하는 법을 너희에게 가르치리로다</blockquote>
+        <figcaption>시편 34:11</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>너희는 여호와의 선하심을 맛보아 알지어다 그에게로 피하는 자는 복이 있도다</blockquote>
+        <figcaption>시편 34:8</figcaption>
+      </figure>
+      <figure class="verse">
+        <blockquote>천사가 이르되 무서워하지 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라</blockquote>
+        <figcaption>누가복음 2:10</figcaption>
+      </figure>
+    </div>
+
+    <p class="word-foot">두려워해야 할 유일한 것은 두려움 그 자체 —<br>두려움을 방치하지 않고, 말씀과 하나님 경외로 두려움의 대상을 바꿉니다.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var DAYS = [
+    { d: '2026-12-20', w: '일', md: '12/20', v: { t: '사람을 두려워하면 올무에 걸리게 되거니와 여호와를 의지하는 자는 안전하리라', r: '잠언 29:25' } },
+    { d: '2026-12-21', w: '월', md: '12/21', v: { t: '그날에 다윗이 사울을 두려워하여 일어나 도망하여 가드 왕 아기스에게로 가니', r: '사무엘상 21:10' } },
+    { d: '2026-12-22', w: '화', md: '12/22', v: { t: '내가 두려워하는 날에는 내가 주를 의지하리이다', r: '시편 56:3' } },
+    { d: '2026-12-23', w: '수', md: '12/23', v: { t: '내가 하나님을 의지하였은즉 두려워하지 아니하리니 혈육을 가진 사람이 내게 어찌하리이까', r: '시편 56:4' } },
+    { d: '2026-12-24', w: '목', md: '12/24', v: { t: '나의 유리함을 주께서 계수하셨사오니 나의 눈물을 주의 병에 담으소서', r: '시편 56:8' } },
+    { d: '2026-12-25', w: '금', md: '12/25', v: { t: '무서워하지 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라', r: '누가복음 2:10' } },
+    { d: '2026-12-26', w: '토', md: '12/26', v: { t: '너희는 여호와의 선하심을 맛보아 알지어다 그에게로 피하는 자는 복이 있도다', r: '시편 34:8' } }
+  ];
+
+  var AREAS = [
+    { n: 'Ⅰ', name: '두려움을 방치하지 않기' },
+    { n: 'Ⅱ', name: '사람의 말 대신 말씀 의지하기' },
+    { n: 'Ⅲ', name: '두려울 때 주님께 나아가기' },
+    { n: 'Ⅳ', name: '두려움의 대상을 바꾸기' }
+  ];
+
+  var ITEMS = [
+    { id: 1, a: 0,
+      t: '내 마음을 끌고 다니는 두려움에 이름 붙이기',
+      s: '사람 때문인지, 상황과 미래에 대한 불안인지 — 지금 나를 끌고 가는 두려움이 무엇인지 적어 보고, 방치하지 않겠다고 하나님께 아룁니다.' },
+    { id: 2, a: 0,
+      t: '두려운 상태에서 성급히 결정하거나 숨기지 않기',
+      s: '“두려우면 아무것도 하면 안 됩니다.” 돈·사업·투자·관계의 결정을 두려움 따라 내리지 않고, 잘못은 정직하게 고백하고 기도로 멈춥니다.' },
+    { id: 3, a: 1,
+      t: '나를 두렵게 하는 사람의 말에 몰입하지 않기',
+      s: '사람의 말을 마음에 두면 더 두려워집니다(삼상 21:11–12). 대신 “여호와께서 나를 사자의 발톱과 곰의 발톱에서 건져내셨은즉 … 건져내시리이다”(삼상 17:37)를 떠올립니다.' },
+    { id: 4, a: 1,
+      t: '말씀을 마음에 두고 가까이하기',
+      s: '“내가 하나님을 의지하여 그의 말씀을 찬송하며”(시 56:10) — 오늘 하루 한 구절을 묵상하고 외우며 말씀으로 두려움을 몰아냅니다.' },
+    { id: 5, a: 2,
+      t: '“내가 두려워하는 날에는 내가 주를 의지하리이다”',
+      s: '두려움이 밀려오는 그 순간, 시편 56:3–4의 고백을 기도로 읊조립니다. 두려움을 부정하지 않고 곧바로 주님께로 돌립니다.' },
+    { id: 6, a: 2,
+      t: '염려 대신 기도로 하나님께 아뢰기',
+      s: '빌립보서 4:6–7. “나의 유리함을 계수하셨사오니 나의 눈물을 주의 병에 담으소서”(시 56:8) 하시는 주님께 억울함과 눈물까지 맡깁니다.' },
+    { id: 7, a: 3,
+      t: '사람과 상황이 아니라 하나님을 경외하기',
+      s: '시편 34:11 “내가 여호와를 경외하는 법을 너희에게 가르치리로다.” 두려움은 피할 수 없으니, 두려워하는 대상을 하나님으로 바꿉니다.' },
+    { id: 8, a: 3,
+      t: '하나님의 선하심을 맛보아 알기',
+      s: '시편 34:8. 말씀을 사랑하며 두려움이 물러가는 것을 경험하고, 이번 성탄 주간에 “무서워하지 말라 큰 기쁨의 좋은 소식”(눅 2:10) 되신 예수님을 자녀에게 전합니다.' }
+  ];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var TODAY = ymd(new Date());
+
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+  function chkKey(date, id) { return 'wsfc_chk_' + date + '_' + id; }
+  function noteKey(date) { return 'wsfc_note_' + date; }
+
+  var checks = {};
+  DAYS.forEach(function (day) {
+    var m = {};
+    ITEMS.forEach(function (it) {
+      if (store.get(chkKey(day.d, it.id)) === '1') { m[it.id] = true; }
+    });
+    checks[day.d] = m;
+  });
+
+  var sel = 0;
+  for (var i = 0; i < DAYS.length; i++) { if (DAYS[i].d === TODAY) { sel = i; break; } }
+  if (TODAY < DAYS[0].d) { sel = 0; }
+  if (TODAY > DAYS[DAYS.length - 1].d) { sel = DAYS.length - 1; }
+
+  function count(date) {
+    var m = checks[date], n = 0;
+    for (var k in m) { if (m[k]) { n++; } }
+    return n;
+  }
+  function weekCount() {
+    var n = 0;
+    DAYS.forEach(function (day) { n += count(day.d); });
+    return n;
+  }
+
+  /* ---------- build day chips ---------- */
+  var chipsEl = document.getElementById('chips');
+  var chips = [], barFills = [];
+  DAYS.forEach(function (day, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = '<span class="cd">' + day.w + '</span><span class="cm">' + day.md + '</span><span class="cbar"><i></i></span>';
+    b.setAttribute('aria-label', day.md + ' (' + day.w + ') 점검 보기');
+    b.addEventListener('click', function () { selectDay(idx); });
+    chipsEl.appendChild(b);
+    chips.push(b);
+    barFills.push(b.querySelector('.cbar i'));
+  });
+
+  /* ---------- build items ---------- */
+  var areasEl = document.getElementById('areas');
+  var itemEls = {}, areaEls = [], areaCounts = [];
+  AREAS.forEach(function (area, ai) {
+    var sec = document.createElement('section');
+    sec.className = 'area';
+    var head = document.createElement('div');
+    head.className = 'area-head';
+    head.innerHTML = '<span class="anum">' + area.n + '</span><h2>' + area.name + '</h2><span class="acount">0/2</span>';
+    sec.appendChild(head);
+
+    var list = document.createElement('div');
+    list.className = 'items';
+    ITEMS.filter(function (it) { return it.a === ai; }).forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'item';
+      b.setAttribute('role', 'checkbox');
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', it.id + '. ' + it.t);
+      b.innerHTML =
+        '<span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.8 L9.6 17.4 L19 6.6"/></svg></span>' +
+        '<span class="body"><span class="t">' + it.t + '</span><span class="s">' + it.s + '</span></span>' +
+        '<span class="ino" aria-hidden="true">' + it.id + '</span>';
+      b.addEventListener('click', function () { toggle(DAYS[sel].d, it.id); });
+      list.appendChild(b);
+      itemEls[it.id] = b;
+    });
+    sec.appendChild(list);
+    areasEl.appendChild(sec);
+    areaEls.push(sec);
+    areaCounts.push(head.querySelector('.acount'));
+  });
+
+  /* ---------- build week map ---------- */
+  var hmEl = document.getElementById('hm');
+  var hmCells = {};
+  DAYS.forEach(function (day) { hmCells[day.d] = {}; });
+
+  var corner = document.createElement('span');
+  corner.className = 'rl';
+  corner.setAttribute('aria-hidden', 'true');
+  corner.textContent = '';
+  hmEl.appendChild(corner);
+  DAYS.forEach(function (day) {
+    var h = document.createElement('span');
+    h.className = 'hd' + (day.d === TODAY ? ' today' : '');
+    h.textContent = day.w;
+    hmEl.appendChild(h);
+  });
+  ITEMS.forEach(function (it) {
+    var rl = document.createElement('span');
+    rl.className = 'rl';
+    rl.setAttribute('aria-hidden', 'true');
+    rl.textContent = it.id;
+    hmEl.appendChild(rl);
+    DAYS.forEach(function (day, di) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'cell' + (day.d === TODAY ? ' today' : '');
+      c.setAttribute('aria-label', day.md + ' (' + day.w + ') · ' + it.id + '번 ' + it.t);
+      c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', function () {
+        var was = DAYS[sel].d;
+        toggle(day.d, it.id);
+        if (was !== day.d) { selectDay(di); }
+      });
+      hmEl.appendChild(c);
+      hmCells[day.d][it.id] = c;
+    });
+  });
+
+  /* ---------- build area week summary ---------- */
+  var arowsEl = document.getElementById('arows');
+  var arowEls = [], arowVals = [];
+  AREAS.forEach(function (area) {
+    var row = document.createElement('div');
+    row.className = 'arow';
+    row.innerHTML = '<span class="an">' + area.n + '</span><span class="at">' + area.name + '</span><span class="av">0/0</span>';
+    arowsEl.appendChild(row);
+    arowEls.push(row);
+    arowVals.push(row.querySelector('.av'));
+  });
+
+  /* ---------- toggle + sync ---------- */
+  function toggle(date, id) {
+    if (checks[date][id]) {
+      delete checks[date][id];
+      store.del(chkKey(date, id));
+    } else {
+      checks[date][id] = true;
+      store.set(chkKey(date, id), '1');
+    }
+    syncAll();
+  }
+
+  var st1k = document.getElementById('st1k');
+  var st1v = document.getElementById('st1v');
+  var st1b = document.getElementById('st1b');
+  var st2v = document.getElementById('st2v');
+  var st2b = document.getElementById('st2b');
+  var fday = document.getElementById('fday');
+  var fsub = document.getElementById('fsub');
+  var vtext = document.getElementById('vtext');
+  var vref = document.getElementById('vref');
+
+  function syncAll() {
+    var day = DAYS[sel];
+    var d = day.d;
+
+    ITEMS.forEach(function (it) {
+      var el = itemEls[it.id];
+      var on = !!checks[d][it.id];
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    AREAS.forEach(function (area, ai) {
+      var ids = ITEMS.filter(function (it) { return it.a === ai; });
+      var n = ids.filter(function (it) { return !!checks[d][it.id]; }).length;
+      areaCounts[ai].textContent = n + '/' + ids.length;
+      areaEls[ai].classList.toggle('done', n === ids.length);
+    });
+
+    DAYS.forEach(function (dy, idx) {
+      var n = count(dy.d);
+      barFills[idx].style.width = (n / ITEMS.length * 100) + '%';
+      chips[idx].classList.toggle('is-sel', idx === sel);
+      chips[idx].classList.toggle('is-today', dy.d === TODAY);
+      chips[idx].setAttribute('aria-current', idx === sel ? 'true' : 'false');
+    });
+
+    AREAS.forEach(function (area, ai) {
+      var ids = ITEMS.filter(function (it) { return it.a === ai; });
+      var n = 0;
+      DAYS.forEach(function (dy) {
+        ids.forEach(function (it) { if (checks[dy.d][it.id]) { n++; } });
+      });
+      var total = ids.length * DAYS.length;
+      arowVals[ai].textContent = n + '/' + total;
+      arowEls[ai].classList.toggle('done', n === total);
+    });
+
+    var selN = count(d);
+    var selIsToday = d === TODAY;
+    st1k.textContent = selIsToday ? '오늘' : day.md + ' (' + day.w + ')';
+    st1v.textContent = selN;
+    st1b.style.width = (selN / ITEMS.length * 100) + '%';
+    st2v.textContent = weekCount();
+    st2b.style.width = (weekCount() / (ITEMS.length * DAYS.length) * 100) + '%';
+
+    DAYS.forEach(function (dy) {
+      ITEMS.forEach(function (it) {
+        var on = !!checks[dy.d][it.id];
+        var c = hmCells[dy.d][it.id];
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+
+    fday.textContent = day.md + ' (' + day.w + ')' + (selIsToday ? ' · 오늘' : '');
+    fsub.textContent = selN + '/' + ITEMS.length + ' 완료';
+    vtext.textContent = '“' + day.v.t + '”';
+    vref.textContent = day.v.r;
+  }
+
+  /* ---------- note ---------- */
+  var noteEl = document.getElementById('noteArea');
+  var savedEl = document.getElementById('saved');
+  var noteDate = DAYS[sel].d;
+  var noteTimer = null, pending = null, savedTimer = null;
+
+  function showSaved() {
+    savedEl.textContent = '저장됨';
+    savedEl.classList.add('show');
+    if (savedTimer) { clearTimeout(savedTimer); }
+    savedTimer = setTimeout(function () {
+      savedEl.classList.remove('show');
+      savedTimer = setTimeout(function () { savedEl.textContent = ''; }, 300);
+    }, 1300);
+  }
+
+  function flushNote() {
+    if (!pending) { return; }
+    var date = pending.date, value = pending.value;
+    pending = null;
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+    if (value.trim() === '') { store.del(noteKey(date)); }
+    else { store.set(noteKey(date), value); }
+    showSaved();
+  }
+
+  function loadNote() {
+    var d = DAYS[sel].d;
+    noteDate = d;
+    noteEl.value = store.get(noteKey(d)) || '';
+  }
+
+  noteEl.addEventListener('input', function () {
+    pending = { date: noteDate, value: noteEl.value };
+    if (noteTimer) { clearTimeout(noteTimer); }
+    noteTimer = setTimeout(flushNote, 500);
+  });
+  noteEl.addEventListener('blur', flushNote);
+
+  /* ---------- day switching ---------- */
+  function selectDay(idx) {
+    if (idx === sel) { return; }
+    flushNote();
+    sel = idx;
+    loadNote();
+    syncAll();
+  }
+
+  /* ---------- tabs ---------- */
+  var tabCheck = document.getElementById('tab-check');
+  var tabWord = document.getElementById('tab-word');
+  var paneCheck = document.getElementById('pane-check');
+  var paneWord = document.getElementById('pane-word');
+
+  function setTab(t) {
+    var isCheck = t !== 'word';
+    paneCheck.hidden = !isCheck;
+    paneWord.hidden = isCheck;
+    tabCheck.setAttribute('aria-selected', isCheck ? 'true' : 'false');
+    tabWord.setAttribute('aria-selected', isCheck ? 'false' : 'true');
+    try { window.sessionStorage.setItem('wsfc_tab', t); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  tabCheck.addEventListener('click', function () { setTab('check'); });
+  tabWord.addEventListener('click', function () { setTab('word'); });
+
+  /* ---------- init ---------- */
+  loadNote();
+  syncAll();
+  var startTab = 'check';
+  try { startTab = window.sessionStorage.getItem('wsfc_tab') === 'word' ? 'word' : 'check'; } catch (e) {}
+  setTab(startTab);
+  window.addEventListener('pagehide', flushNote);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushNote(); }
+  });
+})();
+</script>
+</body>
+</html>
