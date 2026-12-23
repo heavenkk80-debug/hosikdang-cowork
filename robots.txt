@@ -5,6 +5,7 @@ Disallow: /gold/
 Disallow: /church/
 Disallow: /fear/
 Disallow: /plagues/
+Disallow: /classgame/
 
 User-agent: Yeti
 Allow: /
@@ -13,5 +14,6 @@ Disallow: /gold/
 Disallow: /church/
 Disallow: /fear/
 Disallow: /plagues/
+Disallow: /classgame/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml
