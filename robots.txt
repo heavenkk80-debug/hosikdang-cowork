@@ -4,6 +4,7 @@ Disallow: /wilderness/
 Disallow: /gold/
 Disallow: /church/
 Disallow: /fear/
+Disallow: /plagues/
 
 User-agent: Yeti
 Allow: /
@@ -11,5 +12,6 @@ Disallow: /wilderness/
 Disallow: /gold/
 Disallow: /church/
 Disallow: /fear/
+Disallow: /plagues/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml
