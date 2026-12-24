@@ -572,7 +572,7 @@ body.battle-on .topbar, body.battle-on .bottomnav{display:none}
       <p class="vsub" id="journeySub"></p>
       <div class="stage-list" id="journeyList"></div>
       <button class="cta-btn cert-cta" id="journeyCert" type="button" hidden>🏆 완주 수료증 받기!</button>
-      <p class="list-note">잠긴 재앙은 하루에 하나씩 열려요.<br>이미 찾은 재앙은 몇 번이고 다시 놀 수 있어요!</p>
+      <p class="list-note">원하는 재앙부터 자유롭게 탐험해 보세요!<br>이미 찾은 재앙은 몇 번이고 다시 놀 수 있어요!</p>
     </div>
   </section>
 
@@ -707,7 +707,7 @@ body.battle-on .topbar, body.battle-on .bottomnav{display:none}
       <div class="admin-box">
         <h3 class="admin-title">교사·부모 관리</h3>
         <label class="admin-switch">
-          <span class="as-text">전체 스테이지 미리 열기<small>미리보기 · 테스트용</small></span>
+          <span class="as-text">전체 스테이지 미리 열기<small>지금은 전체가 기본으로 열려 있어요</small></span>
           <input type="checkbox" id="openAllChk">
         </label>
         <div class="admin-row">
@@ -830,8 +830,8 @@ function daysSince(){
 }
 function dayIndexNow(){ return Math.max(0, daysSince()); }
 function unlockedCount(){
-  if (store.get(K.openAll) === '1') return 10;
-  return Math.min(10, Math.max(1, daysSince() + 1));
+  /* 1~10일차 전체를 기본으로 열어 둡니다 (날짜 잠금 없음) */
+  return 10;
 }
 function isCard(i){ return store.get(K.card(i)) === '1'; }
 function isBible(i){ return store.get(K.bible(i)) === '1'; }
@@ -1148,13 +1148,7 @@ function renderHome(){
 /* ================= 10일 챌린지 목록 ================= */
 function renderJourney(){
   var un = unlockedCount();
-  var ds = dayIndexNow();
-  var openAll = store.get(K.openAll) === '1';
-  var sub;
-  if (openAll) sub = '미리보기: 모든 스테이지가 열려 있어요.';
-  else if (un >= 10) sub = '10일 챌린지가 모두 열렸어요!';
-  else sub = '오늘은 ' + (Math.min(10, ds + 1)) + '일차! 내일 ' + (un + 1) + '일차 재앙이 열려요.';
-  $('#journeySub').textContent = sub;
+  $('#journeySub').textContent = '원하는 재앙부터 자유롭게 탐험해 보세요!';
 
   $('#journeyList').innerHTML = STAGES.map(function(st, i){
     var cleared = isCard(i);
@@ -2053,7 +2047,7 @@ function bind(){
     if (this.checked) store.set(K.openAll, '1'); else store.del(K.openAll);
     sfx('tap');
     syncAdmin();
-    toast(this.checked ? '전체 스테이지를 미리 열었어요!' : '미리 열기를 껐어요. 날짜대로 열려요.');
+    toast(this.checked ? '전체 스테이지가 열려 있어요!' : '전체 스테이지는 기본으로 항상 열려 있어요.');
   });
   $('#startDateApply').addEventListener('click', function(){
     var v = $('#startDateIn').value;
