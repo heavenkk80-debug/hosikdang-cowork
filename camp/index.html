@@ -131,6 +131,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   .grid.kids{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid.ops{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid.res{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.res .res-card.wide{grid-column:1 / -1}
 }
 
 /* ===== 앱 카드 ===== */
@@ -242,12 +243,13 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
 }
 .church-name:hover{text-decoration:underline}
 .church-sub{font-size:14px; color:var(--ink-2); line-height:1.45; margin-top:1px}
-.church-actions{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+.church-actions{display:flex; align-items:center; gap:6px; flex:0 0 auto; margin-left:auto}
 .btn-small-link{
-  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:0 12px;
   border-radius:12px; text-decoration:none; font-size:15px; font-weight:800; color:var(--orange);
   border:2px solid var(--line-2); background:var(--card); white-space:nowrap;
 }
+.btn-small-link .arrow{font-size:16px; line-height:1}
 .btn-small-link:active{transform:translateY(1px); background:var(--bg-2)}
 
 .foot{margin-top:28px; padding:14px 4px 0; border-top:2px dashed var(--line-2); text-align:center; color:var(--ink-3); font-size:14px; line-height:1.6}
@@ -426,9 +428,22 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
   <section class="sec" aria-labelledby="sec-res">
     <div class="sec-head">
       <h2 id="sec-res"><span class="ico" aria-hidden="true">📂</span> 캠프 공유 자료</h2>
-      <p class="sec-note">교사용 자료 · 구글 슬라이드와 드라이브</p>
+      <p class="sec-note">교사용 자료 · 구글 시트·슬라이드·드라이브</p>
     </div>
     <div class="grid res">
+
+      <article class="res-card wide">
+        <div class="res-top">
+          <h3 class="res-name">2027년 서현 유년부 겨울캠프 시트</h3>
+          <span class="pill teacher">교사용 · 링크 있는 분 열람·편집</span>
+        </div>
+        <p class="res-file">Google Sheets · 이원희 목사님 공유 시트</p>
+        <p class="res-desc">이원희 목사님이 공유해 주신 2027 겨울캠프 준비 시트예요. 준비 일정과 교사용 자료를 한곳에서 함께 봐요. 링크를 받은 교사는 열람하고 편집할 수 있으니 교사분들께만 나눠 주세요.</p>
+        <div class="res-actions">
+          <a class="btn-open sm" href="https://docs.google.com/spreadsheets/d/1rDKEutWOaniyQD9Cohrhp8ny-6yTeqf76_4aG6Wc3sw/edit" target="_blank" rel="noopener">시트 열기 <span class="arrow" aria-hidden="true">→</span></a>
+          <button class="btn-copy" type="button" data-copy="https://docs.google.com/spreadsheets/d/1rDKEutWOaniyQD9Cohrhp8ny-6yTeqf76_4aG6Wc3sw/edit" aria-label="2027년 서현 유년부 겨울캠프 시트 링크 복사">링크 복사</button>
+        </div>
+      </article>
 
       <article class="res-card">
         <div class="res-top">
@@ -475,6 +490,7 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
           </div>
         </div>
         <div class="church-actions">
+          <a class="btn-small-link" href="https://www.hosikdang.co.kr/wilderness/" target="_blank" rel="noopener" aria-label="한 주간 광야 점검 열기">열기 <span class="arrow" aria-hidden="true">→</span></a>
           <button class="btn-copy" type="button" data-copy="https://www.hosikdang.co.kr/wilderness/" aria-label="한 주간 광야 점검 링크 복사">링크 복사</button>
         </div>
       </li>
@@ -487,6 +503,7 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
           </div>
         </div>
         <div class="church-actions">
+          <a class="btn-small-link" href="https://www.hosikdang.co.kr/fear/" target="_blank" rel="noopener" aria-label="한 주간 두려움 점검 열기">열기 <span class="arrow" aria-hidden="true">→</span></a>
           <button class="btn-copy" type="button" data-copy="https://www.hosikdang.co.kr/fear/" aria-label="한 주간 두려움 점검 링크 복사">링크 복사</button>
         </div>
       </li>
@@ -499,6 +516,7 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
           </div>
         </div>
         <div class="church-actions">
+          <a class="btn-small-link" href="https://www.hosikdang.co.kr/church/" target="_blank" rel="noopener" aria-label="건강한 교회 성장 점검 열기">열기 <span class="arrow" aria-hidden="true">→</span></a>
           <button class="btn-copy" type="button" data-copy="https://www.hosikdang.co.kr/church/" aria-label="건강한 교회 성장 점검 링크 복사">링크 복사</button>
         </div>
       </li>
