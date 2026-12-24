@@ -103,6 +103,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .hero-sub{
   font-size:18px; font-weight:700; color:var(--banner-ink); margin-top:8px; line-height:1.45;
 }
+.hero-verse{
+  margin-top:8px; padding-left:10px;
+  border-left:3px solid rgba(255,248,236,.5);
+  font-size:15.5px; font-weight:600; line-height:1.5; letter-spacing:.01em;
+  color:var(--banner-ink); word-break:keep-all;
+}
+.hero-verse-ref{white-space:nowrap; font-size:.9em; font-weight:700; color:var(--banner-mute)}
 .hero-meta{
   display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap;
   margin-top:14px; font-size:15.5px; font-weight:700; color:var(--banner-mute);
@@ -277,6 +284,7 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
   .wrap{padding:0 22px}
   .hero{padding:28px 28px 30px; border-radius:30px}
   .hero-sub{font-size:20px}
+  .hero-verse{font-size:17px}
   .sec{margin-top:32px}
   .church-row{padding:12px 18px}
 }
@@ -300,6 +308,7 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
       </div>
       <h1>2027 겨울캠프<br>앱 모음</h1>
       <p class="hero-sub">서현 유년부 · 하나님만 붙드는 어린이</p>
+      <p class="hero-verse">그는 흥하여야 하겠고 나는 쇠하여야 하리라 <span class="hero-verse-ref">(요 3:30)</span></p>
       <div class="hero-meta">
         <span class="hero-date">📅 캠프일 2027년 1월 16일(토)</span>
         <span class="hero-count" id="ddayText">캠프까지 23일</span>
@@ -373,17 +382,17 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
   <section class="sec" aria-labelledby="sec-ops">
     <div class="sec-head">
       <h2 id="sec-ops"><span class="ico" aria-hidden="true">🧑‍🏫</span> 운영 · 교사용 앱</h2>
-      <p class="sec-note">총괄·팀장·교사가 함께 쓰는 앱이에요</p>
+      <p class="sec-note">하나님을 바라보게 함께 섬기는 앱이에요</p>
     </div>
     <div class="grid ops">
 
       <article class="app tone-green op-card">
         <div class="app-top">
           <span class="app-emoji" aria-hidden="true">📋</span>
-          <span class="app-badge">총괄 · 팀장용</span>
+          <span class="app-badge">팀장 · 교사용</span>
         </div>
         <h3 class="app-name">2027 겨울캠프 분업 체크보드</h3>
-        <p class="app-desc">겨울캠프 팀별 분업 항목을 한 화면에서 점검하는 체크보드. 담당자, 완료 여부와 시각, 총괄 피드백, 최근 활동을 기록해요.</p>
+        <p class="app-desc">겨울캠프 팀별 분업 항목을 한 화면에서 점검하는 체크보드. 담당자, 완료 여부와 시각, 함께 돕기 메모, 최근 활동을 기록해요.</p>
         <div class="app-foot">
           <div class="op-open-row only-app">
             <a class="btn-open op-link" href="pickle://mini-app?id=13f02351-e311-4b75-b4e1-b1d1414d562f">피클 앱에서 열기 <span class="arrow" aria-hidden="true">→</span></a>
@@ -402,7 +411,7 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
       <article class="app tone-purple op-card">
         <div class="app-top">
           <span class="app-emoji" aria-hidden="true">📝</span>
-          <span class="app-badge">총괄 · 교사용</span>
+          <span class="app-badge">교사용</span>
         </div>
         <h3 class="app-name">유년부 사역 체크·회의록</h3>
         <p class="app-desc">유년부 사역을 사도행전 2장의 통로로 점검하고, 주간 체크·회의록·결정 사항을 한곳에 모아 두는 앱.</p>
@@ -461,10 +470,10 @@ a.btn-open.sm.ghost{background:var(--card); color:var(--ink); border:2px solid v
       <article class="res-card">
         <div class="res-top">
           <h3 class="res-name">교사 강습회 자료 폴더</h3>
-          <span class="pill private">비공개 · 한식님 계정 전용</span>
+          <span class="pill private">비공개 · 공유 준비 중</span>
         </div>
         <p class="res-file">Google Drive · 2027 겨울캠프 교사 강습회 자료</p>
-        <p class="res-desc">교사 강습회·하루 일정 브리핑, 4대 실행 기획안, 네 가지 마음 등 PPT·PDF 모음이에요. 지금은 한식님 계정에만 열려 있어서, 교사분들께 나눠 주시려면 드라이브에서 공유 권한을 먼저 열어 주세요.</p>
+        <p class="res-desc">교사 강습회·하루 일정 브리핑, 4대 실행 기획안, 네 가지 마음 등 PPT·PDF 모음이에요. 드라이브 공유 권한을 연 뒤 교사분들께 나눌 자료예요.</p>
         <div class="res-actions">
           <a class="btn-open sm ghost" href="https://drive.google.com/drive/folders/10224z7hI3Om-uZ9CZwNWoFFeoOdW4ujF" target="_blank" rel="noopener">폴더 열기 <span class="arrow" aria-hidden="true">→</span></a>
           <button class="btn-copy" type="button" data-copy="https://drive.google.com/drive/folders/10224z7hI3Om-uZ9CZwNWoFFeoOdW4ujF">링크 복사</button>
