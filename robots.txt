@@ -6,6 +6,7 @@ Disallow: /church/
 Disallow: /fear/
 Disallow: /plagues/
 Disallow: /classgame/
+Disallow: /camp/
 
 User-agent: Yeti
 Allow: /
@@ -15,5 +16,6 @@ Disallow: /church/
 Disallow: /fear/
 Disallow: /plagues/
 Disallow: /classgame/
+Disallow: /camp/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml
