@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#142138" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A111D" media="(prefers-color-scheme: dark)">
+<title>기쁨을 잃은 시대의 노래 점검</title>
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F1E8D6; --card:#FFFDF8; --card-2:#F7F0E1;
+  --ink:#1B2433; --ink-2:#454E5D; --ink-3:#626A78;
+  --line:#E6DCC8; --line-2:#D2C3A6;
+  --navy:#142138; --navy-2:#1F3150;
+  --gold:#B0842D; --gold-ink:#86600F; --gold-soft:#F5EAD1;
+  --sage:#2F6352; --sage-soft:#E1EEE7;
+  --hero-a:#0F1B31; --hero-b:#1E2D49;
+  --cream:#F8F1E2; --cream-2:#F1E3C4; --hero-gold:#E4BE74;
+  --vy-bg:#2F6352; --vy-fg:#FFFBF2;
+  --vw-bg:#86600F; --vw-fg:#FFFBF2;
+  --vl-bg:#142138; --vl-fg:#F8F1E2;
+  --danger:#8C3A2E;
+  --shadow:0 1px 0 rgba(90,70,40,.05), 0 16px 32px -26px rgba(20,33,56,.55);
+  --r:20px;
+  --sans:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --disp:Hahmlet,'Nanum Myeongjo',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --paper:#0C1320; --paper-2:#131D2F; --card:#131C2D; --card-2:#192438;
+    --ink:#F2ECDF; --ink-2:#C3C9D4; --ink-3:#96A0B2;
+    --line:#25324A; --line-2:#3A4964;
+    --navy:#0A111D; --navy-2:#16253E;
+    --gold:#D7AA52; --gold-ink:#E3BC6C; --gold-soft:#2E2716;
+    --sage:#82BBA6; --sage-soft:#15291F;
+    --hero-a:#070D18; --hero-b:#111D33;
+    --cream:#F3ECDC; --cream-2:#EBDDBF; --hero-gold:#E4BE74;
+    --vy-bg:#82BBA6; --vy-fg:#0C1620;
+    --vw-bg:#D7AA52; --vw-fg:#1A1206;
+    --vl-bg:#A7B9DA; --vl-fg:#0E1626;
+    --danger:#C2604F;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 16px 34px -24px #000;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; overflow-x:clip; background:var(--paper)}
+body{
+  margin:0; overflow-x:clip; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:18px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important}
+h1,h2,h3,p,ol,ul,figure,blockquote,label{margin:0}
+ol,ul{list-style:none; padding:0}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:inherit}
+:focus{outline:none}
+:focus-visible{outline:2.5px solid var(--gold); outline-offset:2px; border-radius:8px}
+svg{display:block}
+
+/* ---------- home cover ---------- */
+.cover{
+  position:relative; overflow:hidden; color:var(--cream);
+  background:linear-gradient(166deg,var(--hero-a) 0%,var(--navy) 46%,var(--hero-b) 100%);
+  border-radius:0 0 28px 28px;
+  padding:calc(52px + env(safe-area-inset-top)) 0 0;
+  min-height:412px; display:flex; flex-direction:column;
+}
+.cover-sky{position:absolute; inset:0; pointer-events:none; z-index:1}
+.cover-sky svg{width:100%; height:100%}
+.cover-inner{
+  position:relative; z-index:2; width:100%; max-width:760px; margin:0 auto;
+  padding:0 22px;
+}
+.cover-eyebrow{
+  display:block; font-size:14px; letter-spacing:.05em; color:rgba(248,241,226,.76);
+}
+.cover-title{
+  font-family:var(--disp); font-weight:700; letter-spacing:-.02em; line-height:1.26;
+  font-size:clamp(29px,8vw,42px); margin-top:14px; color:var(--cream);
+  word-break:keep-all; max-width:11em;
+}
+.cover-ref{margin-top:10px; font-size:15.5px; letter-spacing:.02em; color:rgba(248,241,226,.82)}
+.cover-ref i{font-style:normal; opacity:.55; margin:0 5px}
+.cover-verse{
+  margin-top:22px; padding:2px 0 2px 15px; max-width:21em;
+  border-left:2px solid rgba(228,190,116,.72);
+  font-family:var(--disp); font-size:18px; line-height:1.72; letter-spacing:-.01em;
+  color:var(--cream-2); word-break:keep-all;
+}
+.cover-verse cite{
+  display:block; margin-top:7px; font-style:normal; font-family:var(--sans);
+  font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--hero-gold);
+}
+.cover-hill{position:relative; z-index:2; width:100%; height:52px; margin-top:auto}
+
+/* ---------- page ---------- */
+.page{max-width:760px; margin:0 auto; padding:0 16px}
+.home-body{padding-top:4px}
+
+/* ---------- cards & buttons ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.btn-primary{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+  min-height:58px; padding:14px 20px; border-radius:18px;
+  background:var(--navy); color:var(--cream); font-size:18px; font-weight:700; letter-spacing:-.01em;
+  box-shadow:0 16px 30px -20px rgba(20,33,56,.85);
+  transition:transform .12s ease, filter .15s ease;
+}
+.btn-primary:active{transform:scale(.985)}
+@media (prefers-color-scheme: dark){
+  .btn-primary{background:#243A5C; color:#F6EFDF; box-shadow:inset 0 0 0 1px #3C547C}
+}
+.btn-ghost{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+  min-height:54px; padding:12px 18px; border-radius:18px;
+  border:1.5px solid var(--line-2); background:var(--card);
+  color:var(--ink); font-size:16.5px; font-weight:600; letter-spacing:-.01em;
+  transition:background .15s ease;
+}
+.btn-ghost:active{background:var(--card-2)}
+.btn-danger{
+  display:flex; align-items:center; justify-content:center; min-height:50px; padding:12px 18px;
+  border-radius:16px; background:var(--danger); color:#FFF8EE; font-size:16.5px; font-weight:700;
+}
+@media (prefers-color-scheme: dark){ .btn-danger{color:#1A0C08} }
+.link-btn{
+  min-height:48px; padding:10px 10px; font-size:15.5px; font-weight:600;
+  color:var(--sage); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;
+}
+
+/* ---------- home progress ---------- */
+.prog-card{margin-top:16px; padding:18px 18px 16px}
+.prog-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.prog-top h2{font-family:var(--disp); font-size:21px; font-weight:700; letter-spacing:-.015em}
+.prog-pct{font-size:15.5px; font-weight:700; color:var(--gold-ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+.prog-big{display:flex; align-items:baseline; gap:8px; margin-top:4px}
+.prog-big b{font-family:var(--disp); font-size:46px; line-height:1.1; font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){ .prog-big b{color:var(--cream)} }
+.prog-big span{font-size:17px; font-weight:600; color:var(--ink-2)}
+.prog-bar{height:8px; border-radius:5px; background:var(--paper-2); margin-top:10px; overflow:hidden; border:1px solid var(--line)}
+.prog-bar i{display:block; height:100%; width:0; border-radius:5px; background:linear-gradient(90deg,var(--sage),var(--gold)); transition:width .4s ease}
+.prog-sub{margin-top:8px; font-size:14.5px; color:var(--ink-3); letter-spacing:.01em}
+.prog-list{margin-top:8px; display:grid}
+.prow{
+  display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center; gap:10px;
+  width:100%; min-height:56px; padding:8px 4px; border-radius:12px;
+  border-bottom:1px dashed var(--line); transition:background .15s ease;
+}
+.prow:last-child{border-bottom:0}
+.prow:active{background:var(--card-2)}
+.pnum{
+  width:32px; height:32px; border-radius:50%; display:grid; place-items:center;
+  border:1.5px solid var(--line-2); color:var(--ink-2);
+  font-family:var(--disp); font-size:15px; font-weight:700;
+}
+.prow.is-done .pnum{background:var(--sage); border-color:var(--sage); color:#FFFBF2}
+@media (prefers-color-scheme: dark){ .prow.is-done .pnum{color:#0C1620} }
+.prow.is-next .pnum{border-color:var(--gold); color:var(--gold-ink)}
+.pname{font-size:16.5px; font-weight:600; line-height:1.4; letter-spacing:-.015em; color:var(--ink); word-break:keep-all}
+.pcount{font-size:14.5px; font-weight:600; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+.prow.is-done .pcount{color:var(--sage)}
+.prog-note{margin-top:10px; padding:0 2px; font-size:15px; line-height:1.55; color:var(--sage); font-weight:600; word-break:keep-all}
+.prog-note.empty{color:var(--ink-3); font-weight:500}
+#btnStart{margin-top:14px}
+
+.intro-card{margin-top:16px; padding:18px 18px 16px}
+.intro-quote{font-family:var(--disp); font-size:20.5px; font-weight:700; line-height:1.5; letter-spacing:-.015em; color:var(--ink); word-break:keep-all}
+.intro-body{margin:8px 0 14px; font-size:16px; line-height:1.72; color:var(--ink-2); word-break:keep-all}
+
+.foot-row{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px 6px; margin-top:14px; font-size:15.5px; color:var(--ink-3)}
+.foot-sep{opacity:.5}
+.reset-confirm{margin-top:10px; padding:16px; border:1px solid var(--line-2); border-radius:18px; background:var(--card); font-size:15.5px; line-height:1.65; color:var(--ink-2); word-break:keep-all}
+.reset-btns{display:flex; gap:8px; margin-top:12px}
+.reset-btns .btn-ghost, .reset-btns .btn-danger{width:auto; flex:1 1 0; min-height:50px}
+.home-note{min-height:22px; margin-top:8px; text-align:center; font-size:15px; font-weight:600; color:var(--sage)}
+
+/* ---------- step bar ---------- */
+.stepbar{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:10px;
+  padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+  background:var(--paper); border-bottom:1px solid var(--line);
+}
+.stepbar .back{
+  width:48px; height:48px; display:grid; place-items:center; flex:none;
+  border-radius:14px; border:1px solid var(--line); background:var(--card);
+  font-size:22px; line-height:1; color:var(--ink);
+}
+.stepbar .back:active{background:var(--card-2)}
+.sb-title{font-family:var(--disp); font-size:20px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+.sb-count{margin-left:auto; font-size:15.5px; font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sb-prog{position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--line); overflow:hidden}
+.sb-prog i{display:block; height:100%; width:0; background:var(--gold); transition:width .35s ease}
+
+/* ---------- step content ---------- */
+.step-page{padding-top:2px; padding-bottom:6px}
+.kicker{margin-top:16px; font-size:14.5px; font-weight:700; letter-spacing:.06em; color:var(--gold-ink)}
+.st-title{margin-top:4px; font-family:var(--disp); font-size:clamp(26px,7.2vw,32px); font-weight:700; line-height:1.32; letter-spacing:-.02em; word-break:keep-all}
+.lead{margin-top:10px; font-size:17px; line-height:1.72; color:var(--ink-2); word-break:keep-all}
+.verses{display:grid; gap:10px; margin-top:16px}
+.verse{
+  padding:16px 18px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold);
+  border-radius:6px 18px 18px 6px; box-shadow:var(--shadow);
+}
+.verse blockquote{font-family:var(--disp); font-size:18px; line-height:1.78; letter-spacing:-.01em; color:var(--ink); word-break:keep-all}
+.verse cite{display:block; margin-top:8px; font-style:normal; font-size:14.5px; font-weight:700; letter-spacing:.05em; color:var(--sage)}
+
+.qlegend{margin-top:18px; padding:0 4px; font-size:15px; color:var(--ink-3); letter-spacing:.01em}
+.qcard{margin-top:8px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:2px 16px 6px}
+.q{padding:16px 0 15px}
+.q + .q{border-top:1px dashed var(--line)}
+.qt{font-size:18px; font-weight:700; line-height:1.52; letter-spacing:-.015em; color:var(--ink); word-break:keep-all}
+.qn{
+  display:inline-grid; place-items:center; width:24px; height:24px; margin-right:7px;
+  border-radius:50%; background:var(--gold-soft); color:var(--gold-ink);
+  font-family:var(--disp); font-size:13.5px; font-weight:700; vertical-align:2px;
+}
+.qd{margin-top:6px; font-size:15.5px; line-height:1.62; color:var(--ink-3); word-break:keep-all}
+.opts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px}
+.opt{
+  position:relative; min-height:52px; padding:8px 4px; border-radius:14px;
+  border:1.5px solid var(--line-2); background:var(--card); color:var(--ink-2);
+  font-size:16.5px; font-weight:600; letter-spacing:-.01em; text-align:center;
+  transition:background .16s ease, border-color .16s ease, color .16s ease, transform .1s ease;
+}
+.opt:active{transform:scale(.96)}
+.opt .ol{display:inline-block; white-space:nowrap}
+.opt[aria-checked="true"] .ol::before{content:"✓"; margin-right:4px; font-weight:800}
+.opt[aria-checked="true"][data-v="yes"]{background:var(--vy-bg); border-color:var(--vy-bg); color:var(--vy-fg); box-shadow:0 8px 16px -12px rgba(47,99,82,.8)}
+.opt[aria-checked="true"][data-v="worry"]{background:var(--vw-bg); border-color:var(--vw-bg); color:var(--vw-fg); box-shadow:0 8px 16px -12px rgba(134,96,15,.8)}
+.opt[aria-checked="true"][data-v="look"]{background:var(--vl-bg); border-color:var(--vl-bg); color:var(--vl-fg); box-shadow:0 8px 16px -12px rgba(20,33,56,.8)}
+
+/* note / textarea */
+.note{margin-top:18px; padding:15px 16px 10px}
+.note-head{display:flex; align-items:baseline; gap:8px}
+.note-label{display:block; font-family:var(--disp); font-size:18px; font-weight:700; letter-spacing:-.015em; color:var(--ink)}
+.note .saved{margin-left:auto; font-size:14px; font-weight:600; letter-spacing:.02em; color:var(--sage); opacity:0; transition:opacity .25s ease}
+.note .saved.show{opacity:1}
+textarea{
+  display:block; width:100%; min-height:112px; margin-top:6px; padding:4px 2px 0;
+  border:0; border-radius:0; background-color:transparent; resize:vertical;
+  font-family:var(--sans); font-size:17.5px; line-height:34px; letter-spacing:-.01em; color:var(--ink);
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--line) 33px, var(--line) 34px);
+  background-position:0 4px;
+}
+textarea::placeholder{color:var(--ink-3); opacity:.9}
+.note-foot{margin-top:4px; font-size:14px; color:var(--ink-3)}
+
+.stepnav{display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:10px; margin-top:20px}
+
+/* ---------- final step ---------- */
+.confess-wrap{position:relative; margin-top:18px}
+.confess{
+  position:relative; display:block; width:100%; min-height:150px; padding:22px 18px 24px;
+  border-radius:24px; border:2px solid var(--gold);
+  background:linear-gradient(160deg,#101B31 0%,var(--navy) 45%,var(--navy-2) 100%);
+  color:var(--cream); text-align:center; overflow:hidden;
+  box-shadow:0 22px 40px -24px rgba(20,33,56,.9);
+  transition:transform .12s ease, box-shadow .3s ease;
+}
+.confess:active{transform:scale(.985)}
+.confess-kicker{display:block; padding:0 34px; font-size:14.5px; font-weight:600; letter-spacing:.05em; color:var(--hero-gold)}
+.confess-line{
+  display:block; margin-top:6px; font-family:var(--disp); font-weight:700;
+  font-size:clamp(22px,6.4vw,28px); line-height:1.44; letter-spacing:-.01em; color:var(--cream);
+  word-break:keep-all;
+}
+.confess-kicker + .confess-line{margin-top:10px}
+.confess-check{
+  position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; background:var(--gold); color:#1B1305;
+  font-size:18px; font-weight:800; opacity:0; transform:scale(.4);
+  transition:opacity .3s ease, transform .35s cubic-bezier(.2,1.6,.4,1);
+}
+.confess.is-done .confess-check{opacity:1; transform:scale(1)}
+.confess.is-done{box-shadow:0 0 0 5px rgba(176,132,45,.2), 0 22px 40px -24px rgba(20,33,56,.9)}
+.confess.pop{animation:confessPop .7s ease}
+@keyframes confessPop{0%{transform:scale(1)} 35%{transform:scale(1.035)} 100%{transform:scale(1)}}
+.confess-done{min-height:24px; margin-top:10px; text-align:center; font-size:15.5px; font-weight:600; line-height:1.55; color:var(--sage); word-break:keep-all}
+.spark{
+  position:absolute; left:50%; top:50%; width:var(--sz); height:var(--sz); border-radius:50%;
+  background:var(--gold); pointer-events:none; opacity:0;
+  animation:spark .95s ease-out var(--dl) forwards;
+}
+@keyframes spark{
+  0%{opacity:0; transform:translate(-50%,-50%) scale(.4)}
+  15%{opacity:1}
+  100%{opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2)}
+}
+
+.action-card{margin-top:18px; padding:15px 16px 10px}
+.action-card .hint{margin-top:4px; font-size:15.5px; line-height:1.6; color:var(--ink-3); word-break:keep-all}
+.action-card textarea{min-height:104px}
+
+.prayer{
+  margin-top:18px; padding:20px 18px 18px; background:var(--card); border:1px solid var(--line);
+  border-left:4px solid var(--sage); border-radius:6px 20px 20px 6px; box-shadow:var(--shadow);
+}
+.prayer h3{font-family:var(--disp); font-size:19px; font-weight:700; letter-spacing:-.015em; margin-bottom:10px}
+.prayer p{font-family:var(--disp); font-size:17px; line-height:1.85; color:var(--ink); word-break:keep-all}
+.prayer p + p{margin-top:12px}
+.prayer .amen{font-weight:700; color:var(--sage)}
+
+.final-actions{display:grid; gap:10px; margin-top:20px}
+.rec-note{min-height:24px; margin-top:10px; text-align:center; font-size:15.5px; font-weight:600; color:var(--sage)}
+
+/* ---------- word view ---------- */
+.word-page{padding-top:2px; padding-bottom:6px}
+.flow{display:grid; gap:12px; margin-top:14px}
+.fstep{position:relative; padding:16px 16px 16px 58px; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow)}
+.fstep .fn{
+  position:absolute; left:14px; top:16px; width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center; background:var(--gold-soft); color:var(--gold-ink);
+  font-family:var(--disp); font-size:15px; font-weight:700;
+}
+.fstep h3{font-family:var(--disp); font-size:19px; font-weight:700; line-height:1.42; letter-spacing:-.015em; word-break:keep-all}
+.fstep p{margin-top:6px; font-size:16.5px; line-height:1.72; color:var(--ink-2); word-break:keep-all}
+.fstep .src{display:inline-block; margin-left:4px; font-size:14.5px; font-weight:600; color:var(--sage); white-space:nowrap}
+.sec-h{margin:28px 2px 2px; font-family:var(--disp); font-size:22px; font-weight:700; letter-spacing:-.015em}
+.sec-sub{margin:2px 4px 10px; font-size:14px; color:var(--ink-3)}
+.word-foot{
+  margin:20px 0 8px; padding:16px; border-radius:18px; border:1px dashed var(--line-2);
+  font-family:var(--disp); font-size:17px; line-height:1.7; color:var(--ink-2); text-align:center; word-break:keep-all;
+}
+
+/* ---------- history view ---------- */
+.hcard{padding:16px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); margin-top:12px}
+.hhead{display:flex; align-items:baseline; gap:8px}
+.hhead b{font-family:var(--disp); font-size:18px; font-weight:700; letter-spacing:-.01em}
+.hbadge{margin-left:auto; padding:2px 11px; border-radius:999px; font-size:13.5px; font-weight:700; background:var(--sage-soft); color:var(--sage); white-space:nowrap}
+.hsum{margin-top:6px; font-size:15px; color:var(--ink-2); line-height:1.55}
+.hconf{margin-top:6px; font-size:15.5px; font-weight:700; color:var(--sage)}
+.hact{margin-top:6px; font-size:16px; line-height:1.6; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere}
+.hist-empty{margin-top:28px; text-align:center; font-size:16.5px; line-height:1.75; color:var(--ink-3); word-break:keep-all}
+.hist-top{margin-top:16px; font-size:15px; color:var(--ink-3)}
+
+/* ---------- wide ---------- */
+@media (min-width:860px){
+  body{font-size:18.5px}
+  .cover{min-height:480px; border-radius:0 0 32px 32px; padding-top:calc(28px + env(safe-area-inset-top))}
+  .cover-inner{padding:0 24px}
+  .cover-title{font-size:48px}
+  .cover-verse{font-size:19.5px}
+  .cover-hill{height:66px}
+  .page{padding:0 24px}
+  .opt{min-height:54px; font-size:17.5px}
+  .qt{font-size:18.5px}
+  .qcard{padding:2px 22px 8px}
+  .st-title{font-size:33px}
+  .lead{font-size:17.5px}
+  .verse blockquote{font-size:19px}
+  .progress,.prog-card,.intro-card{margin-top:20px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important; animation-duration:.01ms !important}
+  .spark{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section class="screen" id="view-home">
+  <header class="cover">
+    <div class="cover-sky" aria-hidden="true">
+      <svg viewBox="0 0 390 430" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <radialGradient id="sg" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#F6DFA6" stop-opacity=".85"/>
+            <stop offset=".3" stop-color="#E9C272" stop-opacity=".26"/>
+            <stop offset="1" stop-color="#E9C272" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="340" cy="34" r="95" fill="url(#sg)"/>
+        <path d="M340 14 L345 29 L360 34 L345 39 L340 54 L335 39 L320 34 L335 29 Z" fill="#F2D58F" opacity=".92"/>
+        <circle cx="42" cy="54" r="1.7" fill="#F6E6BD" opacity=".75"/>
+        <circle cx="76" cy="98" r="1.2" fill="#F6E6BD" opacity=".55"/>
+        <circle cx="24" cy="128" r="1.2" fill="#F6E6BD" opacity=".45"/>
+        <circle cx="120" cy="42" r="1.3" fill="#F6E6BD" opacity=".6"/>
+        <circle cx="168" cy="76" r="1" fill="#F6E6BD" opacity=".5"/>
+        <circle cx="236" cy="34" r="1.3" fill="#F6E6BD" opacity=".65"/>
+        <circle cx="264" cy="126" r="1.1" fill="#F6E6BD" opacity=".5"/>
+        <circle cx="352" cy="156" r="1.3" fill="#F6E6BD" opacity=".55"/>
+        <circle cx="206" cy="112" r="1" fill="#F6E6BD" opacity=".45"/>
+        <circle cx="92" cy="156" r="1.1" fill="#F6E6BD" opacity=".4"/>
+        <circle cx="330" cy="208" r="1" fill="#F6E6BD" opacity=".4"/>
+        <circle cx="44" cy="216" r="1.2" fill="#F6E6BD" opacity=".42"/>
+        <circle cx="358" cy="286" r="1.2" fill="#F6E6BD" opacity=".35"/>
+        <circle cx="18" cy="312" r="1" fill="#F6E6BD" opacity=".35"/>
+      </svg>
+    </div>
+    <div class="cover-inner">
+      <p class="cover-eyebrow">분당우리교회 · 성탄감사예배 · 2026. 12. 25</p>
+      <h1 class="cover-title">기쁨을 잃은 시대에<br>부르는 노래</h1>
+      <p class="cover-ref">누가복음 1:46–56<i>·</i>이찬수 목사</p>
+      <blockquote class="cover-verse">
+        내 영혼이 주를 찬양하며<br>내 마음이 하나님 내 구주를 기뻐하였음은
+        <cite>누가복음 1:46–47</cite>
+      </blockquote>
+    </div>
+    <svg class="cover-hill" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 46 C46 24 92 26 140 38 C190 50 232 18 286 26 C330 32 362 42 390 30 L390 60 L0 60 Z" fill="var(--paper)"/>
+    </svg>
+  </header>
+
+  <main class="page home-body">
+    <section class="card prog-card" aria-labelledby="prog-h">
+      <div class="prog-top">
+        <h2 id="prog-h">점검 진행률</h2>
+        <span class="prog-pct" id="progPct">0%</span>
+      </div>
+      <div class="prog-big"><b id="progN">0</b><span>/ 5 단계</span></div>
+      <div class="prog-bar"><i id="progBar"></i></div>
+      <p class="prog-sub" id="progSub">16문항 · 응답 0개 · 고백 아직</p>
+      <ol class="prog-list" id="progList"></ol>
+      <p class="prog-note empty" id="confessNote">5단계에서 오늘의 고백을 남길 수 있습니다.</p>
+      <button type="button" class="btn-primary" id="btnStart">점검 시작하기</button>
+    </section>
+
+    <section class="card intro-card">
+      <p class="intro-quote">성탄의 기쁨은 주님을 향한 신뢰에서 비롯됩니다.</p>
+      <p class="intro-body">자극은 넘치는데 참 기쁨은 사라진 시대입니다. 마리아는 상황이 해결되기 전에 먼저 노래했습니다. 다섯 단계로 이번 주 나의 마음을 세워 봅니다.</p>
+      <button type="button" class="btn-ghost" data-go="view-word">설교 흐름 · 핵심 성구 보기</button>
+    </section>
+
+    <p class="foot-row">
+      <button type="button" class="link-btn" id="btnHistory">지난 점검 기록 보기</button>
+      <span class="foot-sep" aria-hidden="true">·</span>
+      <button type="button" class="link-btn" id="btnReset">처음부터 다시 점검</button>
+    </p>
+    <div class="reset-confirm" id="resetConfirm" hidden>
+      <p>적어 둔 답과 메모, 고백 날짜를 비우고 처음부터 점검할까요? 지난 점검 기록은 그대로 남습니다.</p>
+      <div class="reset-btns">
+        <button type="button" class="btn-ghost" id="btnResetNo">취소</button>
+        <button type="button" class="btn-danger" id="btnResetYes">비우기</button>
+      </div>
+    </div>
+    <p class="home-note" id="homeNote" role="status" aria-live="polite"></p>
+  </main>
+</section>
+
+<!-- ================= STEPS 1-5 (built by script) ================= -->
+<div id="stepHost"></div>
+
+<!-- ================= WORD ================= -->
+<section class="screen" id="view-word" hidden>
+  <header class="stepbar">
+    <button type="button" class="back" data-go="view-home" aria-label="첫 화면으로">←</button>
+    <span class="sb-title">설교 흐름</span>
+    <span class="sb-count">말씀 요약</span>
+    <span class="sb-prog" aria-hidden="true"><i style="width:100%"></i></span>
+  </header>
+  <main class="page word-page">
+    <p class="kicker">누가복음 1:46–56 · 이찬수 목사</p>
+    <h2 class="st-title">기쁨을 잃은 시대에 부르는 노래</h2>
+    <p class="lead">2026. 12. 25 성탄감사예배 설교의 흐름을 다섯 갈래로 정리했습니다.</p>
+
+    <ol class="flow">
+      <li class="fstep">
+        <span class="fn">1</span>
+        <h3>바쁜 권태와 미래의 불안</h3>
+        <p>쇼폼을 넘기고, 신호를 기다리며 스마트폰을 들고, 엘리베이터에서도 손이 바쁩니다. 자극은 넘치는데 참 기쁨은 사라지고, AI와 불확실한 미래가 두려움을 키웁니다. 이 시대의 특징은 ‘바쁜 권태’입니다.</p>
+      </li>
+      <li class="fstep">
+        <span class="fn">2</span>
+        <h3>하나님께 드리는 가장 큰 선물 — 무한 신뢰</h3>
+        <p>정혼 중 임신이라는 극단적 불확실성 앞에서 마리아는 “주의 여종이오니 말씀대로 내게 이루어지이다”라고 응답했습니다. 상황을 다 알지 못해도 “주님은 나를 망하는 길로 인도하지 않으신다”고 신뢰하는 것, 하나님이 물을 거스르지 않고 인도하시도록 맡기는 것. 이것이 하나님께 드릴 수 있는 가장 큰 선물입니다. <span class="src">눅 1:38</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">3</span>
+        <h3>신뢰의 첫 번째 선물 — 나를 보는 시선의 변화</h3>
+        <p>신뢰가 자라면 “네 가치를 스스로 증명하라”는 피곤한 압박에서 벗어납니다. 비천한 나를 돌보시고 “보배롭고 존귀하게” 보시는 은혜 안에서 비로소 자유해집니다. <span class="src">눅 1:47–48 · 사 43:4</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">4</span>
+        <h3>신뢰의 두 번째 선물 — 세상을 보는 가치관의 변화</h3>
+        <p>높아지려는 세상을 거슬러 스스로 낮아지고 겸손히 섬깁니다. 자극적인 소비나 말초적 쾌락이 아니라 십자가와 섬김의 자리에서 기쁨을 길어 올리고, 아픈 사람과 어려운 이웃 곁에 작은 사랑으로 다가갑니다. <span class="src">눅 1:51–53 · 막 10:45</span></p>
+      </li>
+      <li class="fstep">
+        <span class="fn">5</span>
+        <h3>마리아의 노래</h3>
+        <p>마리아는 하나님이 상황을 해결하시기 전에 이미 찬양했습니다. “내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은.” 오늘 우리의 노래도 이 고백으로 시작합니다 — “나는 예수님을 믿습니다 · 나는 예수님을 신뢰합니다.” <span class="src">눅 1:46–47</span></p>
+      </li>
+    </ol>
+
+    <h2 class="sec-h">핵심 성구</h2>
+    <p class="sec-sub">개역개정 · 대한성서공회</p>
+    <div class="verses">
+      <figure class="verse">
+        <blockquote>마리아가 이르되 내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은</blockquote>
+        <cite>누가복음 1:46–47</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>마리아가 이르되 주의 여종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라</blockquote>
+        <cite>누가복음 1:38</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>그의 여종의 비천함을 돌보셨음이라 보라 이제 후로는 만세에 나를 복이 있다 일컬으리로다</blockquote>
+        <cite>누가복음 1:48</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>네가 내 눈에 보배롭고 존귀하며 내가 너를 사랑하였은즉 내가 네 대신 사람들을 내어 주며 백성들이 네 생명을 대신하리니</blockquote>
+        <cite>이사야 43:4</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>능하신 이가 큰 일을 내게 행하셨으니 그 이름이 거룩하시며 긍휼하심이 두려워하는 자에게 대대로 이르는도다</blockquote>
+        <cite>누가복음 1:49–50</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>그의 팔로 힘을 보이사 마음의 생각이 교만한 자들을 흩으셨고 권세 있는 자를 그 위에서 내리치셨으며 비천한 자를 높이셨고 주리는 자를 좋은 것으로 배불리셨으며 부자는 빈 손으로 보내셨도다</blockquote>
+        <cite>누가복음 1:51–53</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라</blockquote>
+        <cite>마가복음 10:45</cite>
+      </figure>
+      <figure class="verse">
+        <blockquote>그 종 이스라엘을 도우사 긍휼히 여기시고 기억하시되 우리 조상에게 말씀하신 것과 같이 아브라함과 그 자손에게 영원히 하시리로다 하니라</blockquote>
+        <cite>누가복음 1:54–55</cite>
+      </figure>
+    </div>
+
+    <p class="word-foot">기쁨은 상황이 해결된 뒤에 오는 것이 아니라 —<br>주님을 신뢰하는 자리에서 먼저 부르는 노래입니다.</p>
+  </main>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section class="screen" id="view-history" hidden>
+  <header class="stepbar">
+    <button type="button" class="back" data-go="view-home" aria-label="첫 화면으로">←</button>
+    <span class="sb-title">지난 점검 기록</span>
+    <span class="sb-count" id="histCountTop"></span>
+    <span class="sb-prog" aria-hidden="true"><i style="width:100%"></i></span>
+  </header>
+  <main class="page word-page">
+    <p class="hist-top">회차별로 남긴 점검 기록입니다. 최근 기록이 위에 옵니다.</p>
+    <div id="histList"></div>
+    <p class="hist-empty" id="histEmpty" hidden>아직 남긴 점검 기록이 없습니다.<br>5단계에서 ‘이번 점검 기록 남기기’를 누르면 여기에 쌓입니다.</p>
+  </main>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= storage ================= */
+  var KEYS = {
+    checks: 'song_checks_v1',
+    action: 'song_action_v1',
+    confess: 'song_confess_date',
+    history: 'song_history_v1'
+  };
+  function memoKey(step) { return 'song_memo_s' + step; }
+
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+  function readJSON(key, fallback) {
+    try {
+      var raw = store.get(key);
+      if (!raw) { return fallback; }
+      var v = JSON.parse(raw);
+      return v;
+    } catch (e) { return fallback; }
+  }
+
+  var answers = readJSON(KEYS.checks, {});
+  if (!answers || typeof answers !== 'object' || Array.isArray(answers)) { answers = {}; }
+  var confessDate = store.get(KEYS.confess) || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(confessDate)) { confessDate = ''; }
+  var history = readJSON(KEYS.history, []);
+  if (!Array.isArray(history)) { history = []; }
+
+  /* ================= content ================= */
+  var CHOICES = [
+    { v: 'yes', label: '예' },
+    { v: 'worry', label: '고민 중' },
+    { v: 'look', label: '돌아봄' }
+  ];
+
+  var STEPS = [
+    {
+      n: 1,
+      title: '바쁜 권태와 미래의 불안',
+      lead: '자극은 넘치는데 참 기쁨은 사라진 시대입니다. 쇼폼을 넘기고, 신호를 기다리며 스마트폰을 들고, 엘리베이터에서도 손이 바쁩니다. AI와 불확실한 미래가 두려움을 키웁니다. 이 ‘바쁜 권태’를 먼저 알아차립니다.',
+      verses: [
+        { t: '마리아가 이르되 내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은', r: '누가복음 1:46–47' }
+      ],
+      qs: [
+        { id: 'q1', t: '쉬는 순간에도 손이 스마트폰으로 가고, 자극이 없으면 마음이 허전합니다.', d: '쇼폼, 신호 대기, 엘리베이터 — 빈틈마다 화면을 채우고 있지는 않나요?' },
+        { id: 'q2', t: '바쁘게 살아도 참기쁨이 사라진 ‘바쁜 권태’를 내 모습으로 알아차렸습니다.' },
+        { id: 'q3', t: 'AI와 불확실한 미래를 생각하면 두려움이 커지는 마음을 하나님 앞에 솔직히 내어 놓습니다.' },
+        { id: 'q4', t: '자극과 불안으로 채우기 전에, 이번 성탄에 ‘참 기쁨’을 다시 찾기로 마음먹었습니다.' }
+      ],
+      memoLabel: '오늘의 한 줄 묵상',
+      memoPh: '요즘 나를 지치게 하는 바쁜 권태와 불안을 적어 둡니다.'
+    },
+    {
+      n: 2,
+      title: '하나님께 드리는 가장 큰 선물, 무한 신뢰',
+      lead: '마리아는 정혼 중 임신이라는 극단적 불확실성 앞에서 이렇게 응답했습니다. “주의 여종이오니 말씀대로 내게 이루어지이다.” 상황을 다 알지 못해도 하나님이 나를 망하는 길로 인도하지 않으신다고 신뢰하는 것 — 이것이 하나님께 드릴 수 있는 가장 큰 선물입니다.',
+      verses: [
+        { t: '마리아가 이르되 주의 여종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라', r: '누가복음 1:38' }
+      ],
+      qs: [
+        { id: 'q5', t: '상황을 다 알지 못해도 “주님은 나를 망하는 길로 인도하지 않으신다”고 신뢰합니다.' },
+        { id: 'q6', t: '이해되지 않는 일 앞에서도 “말씀대로 내게 이루어지이다” 하고 맡겨 드립니다.', d: '마리아의 대답은 담담했습니다. 아는 만큼만 맡기는 것이 아니라, 모르는 것까지 맡기는 신뢰입니다.' },
+        { id: 'q7', t: '하나님이 인도하시는 ‘물을 거스르지 않고’ 따라가고 있습니다.', d: '내 계획대로 되지 않는다고 물을 거스르지 않고, 주님이 데려가시는 자리로 따라갑니다.' },
+        { id: 'q8', t: '하나님께 드릴 가장 큰 선물이 조건이나 헌금이 아니라 ‘무한 신뢰’임을 압니다.' }
+      ],
+      memoLabel: '오늘의 한 줄 묵상',
+      memoPh: '알 수 없어서 두려운 그 일을 적어 두고, “말씀대로 내게 이루어지이다” 하고 다시 맡겨 봅니다.'
+    },
+    {
+      n: 3,
+      title: '신뢰의 첫 번째 선물, 나를 보는 시선의 변화',
+      lead: '신뢰가 자라면 나를 보는 시선이 바뀝니다. ‘네 가치를 스스로 증명하라’는 피곤한 압박에서 벗어나, 비천한 나를 돌보시고 “보배롭고 존귀하게” 보시는 하나님의 시선 안에서 자유해집니다.',
+      verses: [
+        { t: '그의 여종의 비천함을 돌보셨음이라 보라 이제 후로는 만세에 나를 복이 있다 일컬으리로다', r: '누가복음 1:48' },
+        { t: '네가 내 눈에 보배롭고 존귀하며 내가 너를 사랑하였은즉 내가 네 대신 사람들을 내어 주며 백성들이 네 생명을 대신하리니', r: '이사야 43:4' }
+      ],
+      qs: [
+        { id: 'q9', t: '‘내 가치를 스스로 증명해야 한다’는 압박 속에서 지쳐 있다는 것을 하나님 앞에 인정합니다.' },
+        { id: 'q10', t: '하나님이 나의 비천함을 돌보셨음을 믿습니다.', d: '마리아는 자신의 낮은 처지를 보신 하나님을 찬양했습니다. 나를 바라보시는 하나님의 눈을 먼저 봅니다.' },
+        { id: 'q11', t: '하나님 눈에 나는 ‘보배롭고 존귀하며 사랑받는 자’임을 믿고 받아들입니다.' },
+        { id: 'q12', t: '사람의 평가와 비교에서 한 걸음 물러나, 하나님이 나를 보시는 시선으로 오늘을 살아갑니다.' }
+      ],
+      memoLabel: '오늘의 한 줄 묵상',
+      memoPh: '스스로 증명하려 애쓰던 마음을 내려놓고, 하나님의 눈에 비친 나를 한 줄로 적어 봅니다.'
+    },
+    {
+      n: 4,
+      title: '신뢰의 두 번째 선물, 세상을 보는 가치관의 변화',
+      lead: '신뢰는 세상을 보는 눈도 바꿉니다. 높아지려는 세상의 흐름을 거슬러, 예수님처럼 스스로 낮아지고 겸손히 섬깁니다. 자극적인 소비나 말초적 쾌락이 아니라 십자가와 섬김의 자리에서 기쁨을 길어 올립니다.',
+      verses: [
+        { t: '그의 팔로 힘을 보이사 마음의 생각이 교만한 자들을 흩으셨고 권세 있는 자를 그 위에서 내리치셨으며 비천한 자를 높이셨고 주리는 자를 좋은 것으로 배불리셨으며 부자는 빈 손으로 보내셨도다', r: '누가복음 1:51–53' },
+        { t: '인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라', r: '마가복음 10:45' }
+      ],
+      qs: [
+        { id: 'q13', t: '높아지려는 세상의 방식이 아니라, 낮아지시는 예수님의 길을 따르려 합니다.', d: '“권세 있는 자를 그 위에서 내리치셨으며 비천한 자를 높이셨고”(눅 1:52) — 하나님은 높은 자리를 뒤집으시는 분입니다.' },
+        { id: 'q14', t: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고” — 이 말씀을 오늘 나에게 새깁니다.' },
+        { id: 'q15', t: '자극적인 소비와 말초적 쾌락이 아니라, 십자가와 섬김의 자리에서 기쁨을 구합니다.' },
+        { id: 'q16', t: '아픈 사람, 어려운 이웃 곁에 작은 사랑으로 다가갈 마음이 있습니다.' }
+      ],
+      memoLabel: '오늘의 한 줄 묵상',
+      memoPh: '이번 주 내가 내려놓고 낮아질 자리, 작은 사랑을 건넬 사람을 적어 둡니다.'
+    }
+  ];
+
+  var PRAYER = [
+    '주님, 상황이 다 해결되지 않았어도 내 영혼이 주를 찬양합니다. 정혼 중 임신이라는 알 수 없는 길 앞에서도 “말씀대로 내게 이루어지이다”라며 신뢰했던 마리아처럼, 저도 주님이 나를 망하는 길로 인도하지 않으심을 믿습니다.',
+    '스스로 가치를 증명하려 애쓰던 마음을 내려놓고, 비천한 저를 돌보시며 보배롭고 존귀하게 보시는 사랑 안에 머물게 하소서. 높아지려는 세상의 길을 거슬러 낮아지고 겸손히 섬기는 예수님을 따르게 하소서. 이번 주 저에게 맡기신 낮은 자리에서 작은 사랑을 건네게 하소서.',
+    '나를 증명하지 않아도 이미 사랑받는 자로, 이 성탄의 기쁨을 누리게 하소서.',
+    '나는 예수님을 믿습니다. 나는 예수님을 신뢰합니다. 아멘.'
+  ];
+
+  var ALL_Q = [];
+  STEPS.forEach(function (s) { s.qs.forEach(function (q) { ALL_Q.push(q); }); });
+
+  /* ================= dates ================= */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function fmtKo(iso) {
+    var p = String(iso).split('-');
+    if (p.length !== 3) { return iso; }
+    return p[0] + '년 ' + parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+  }
+  function fmtShortKo(iso) {
+    var p = String(iso).split('-');
+    if (p.length !== 3) { return iso; }
+    return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+  }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtWhen(at) {
+    var d = new Date(at);
+    if (isNaN(d.getTime())) { return at || ''; }
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + ' (' + WD[d.getDay()] + ') ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ================= progress math ================= */
+  function answeredCount() {
+    var n = 0;
+    ALL_Q.forEach(function (q) { if (answers[q.id]) { n++; } });
+    return n;
+  }
+  function stepAnswered(step) {
+    var n = 0;
+    step.qs.forEach(function (q) { if (answers[q.id]) { n++; } });
+    return n;
+  }
+  function stepDone(i) {
+    if (i < 5) { return stepAnswered(STEPS[i - 1]) === STEPS[i - 1].qs.length; }
+    return !!confessDate;
+  }
+  function doneSteps() {
+    var n = 0;
+    for (var i = 1; i <= 5; i++) { if (stepDone(i)) { n++; } }
+    return n;
+  }
+  function anyProgress() { return answeredCount() > 0 || !!confessDate; }
+  function nextIncomplete() {
+    for (var i = 1; i <= 4; i++) { if (stepAnswered(STEPS[i - 1]) < STEPS[i - 1].qs.length) { return i; } }
+    if (!confessDate) { return 5; }
+    return 1;
+  }
+  function computeCounts() {
+    var c = { yes: 0, worry: 0, look: 0 };
+    ALL_Q.forEach(function (q) { var v = answers[q.id]; if (c[v] !== undefined) { c[v]++; } });
+    return c;
+  }
+
+  /* ================= build step screens ================= */
+  var stepHost = document.getElementById('stepHost');
+  var stepNames = STEPS.map(function (s) { return s.title; }).concat(['고백과 실천']);
+
+  function buildStep(s) {
+    var i = s.n;
+    var sec = document.createElement('section');
+    sec.className = 'screen';
+    sec.id = 'view-step-' + i;
+    sec.hidden = true;
+    var backTarget = 'view-home';
+    var nextTarget = (i === 4) ? 'view-step-5' : ('view-step-' + (i + 1));
+    var versesHtml = s.verses.map(function (v) {
+      return '<figure class="verse"><blockquote>' + v.t + '</blockquote><cite>' + v.r + '</cite></figure>';
+    }).join('');
+    var qsHtml = s.qs.map(function (q, qi) {
+      var optsHtml = CHOICES.map(function (c) {
+        return '<button type="button" class="opt" role="radio" aria-checked="false" data-v="' + c.v + '"><span class="ol">' + c.label + '</span></button>';
+      }).join('');
+      return '<li class="q" data-q="' + q.id + '">' +
+        '<p class="qt"><span class="qn">' + (qi + 1) + '</span>' + q.t + '</p>' +
+        (q.d ? '<p class="qd">' + q.d + '</p>' : '') +
+        '<div class="opts" role="radiogroup" aria-label="' + esc(q.t) + '">' + optsHtml + '</div>' +
+        '</li>';
+    }).join('');
+    sec.innerHTML =
+      '<header class="stepbar">' +
+        '<button type="button" class="back" data-go="' + backTarget + '" aria-label="첫 화면으로">←</button>' +
+        '<span class="sb-title">' + i + '단계</span>' +
+        '<span class="sb-count">' + i + ' / 5</span>' +
+        '<span class="sb-prog" aria-hidden="true"><i data-stepbar="' + i + '"></i></span>' +
+      '</header>' +
+      '<main class="page step-page">' +
+        '<p class="kicker">' + i + '단계 · 점검</p>' +
+        '<h2 class="st-title">' + s.title + '</h2>' +
+        '<p class="lead">' + s.lead + '</p>' +
+        '<div class="verses">' + versesHtml + '</div>' +
+        '<p class="qlegend">지금 내 모습에 가장 가까운 것 하나를 고릅니다. (예 · 고민 중 · 돌아봄)</p>' +
+        '<ol class="qcard">' + qsHtml + '</ol>' +
+        '<div class="card note">' +
+          '<div class="note-head"><label class="note-label" for="memo-' + i + '">' + s.memoLabel + '</label><span class="saved" role="status" aria-live="polite"></span></div>' +
+          '<textarea id="memo-' + i + '" class="memo" data-key="' + memoKey(i) + '" rows="3" maxlength="400" placeholder="' + esc(s.memoPh) + '"></textarea>' +
+          '<p class="note-foot">적는 대로 이 기기에 저장됩니다.</p>' +
+        '</div>' +
+        '<nav class="stepnav" aria-label="단계 이동">' +
+          '<button type="button" class="btn-ghost" data-go="' + backTarget + '">← ' + (i === 1 ? '첫 화면' : (i - 1) + '단계') + '</button>' +
+          '<button type="button" class="btn-primary" data-go="' + nextTarget + '">' + (i === 4 ? '고백과 실천 →' : '다음 단계 →') + '</button>' +
+        '</nav>' +
+      '</main>';
+    return sec;
+  }
+
+  function buildFinal() {
+    var sec = document.createElement('section');
+    sec.className = 'screen';
+    sec.id = 'view-step-5';
+    sec.hidden = true;
+    var prayerHtml = PRAYER.map(function (line, i) {
+      return '<p' + (i === PRAYER.length - 1 ? ' class="amen"' : '') + '>' + line + '</p>';
+    }).join('');
+    sec.innerHTML =
+      '<header class="stepbar">' +
+        '<button type="button" class="back" data-go="view-step-4" aria-label="4단계로">←</button>' +
+        '<span class="sb-title">5단계</span>' +
+        '<span class="sb-count">5 / 5</span>' +
+        '<span class="sb-prog" aria-hidden="true"><i data-stepbar="5"></i></span>' +
+      '</header>' +
+      '<main class="page step-page">' +
+        '<p class="kicker">5단계 · 고백과 한 가지 실천</p>' +
+        '<h2 class="st-title">마리아의 노래</h2>' +
+        '<p class="lead">하나님이 상황을 해결하시기 전에, 마리아는 먼저 노래했습니다. 오늘 나도 그 노래를 부릅니다.</p>' +
+        '<div class="verses"><figure class="verse"><blockquote>마리아가 이르되 내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은</blockquote><cite>누가복음 1:46–47</cite></figure></div>' +
+
+        '<div class="confess-wrap" id="confessWrap">' +
+          '<button type="button" class="confess" id="btnConfess" aria-pressed="false">' +
+            '<span class="confess-kicker" id="confessKicker">오늘의 고백 · 눌러서 고백하기</span>' +
+            '<span class="confess-line">나는 예수님을 믿습니다</span>' +
+            '<span class="confess-line">나는 예수님을 신뢰합니다</span>' +
+            '<span class="confess-check" aria-hidden="true">✓</span>' +
+          '</button>' +
+          '<p class="confess-done" id="confessDone" role="status" aria-live="polite"></p>' +
+        '</div>' +
+
+        '<div class="card note action-card">' +
+          '<div class="note-head"><label class="note-label" for="actionArea">이번 주, 낮은 자리의 섬김 한 가지</label><span class="saved" role="status" aria-live="polite"></span></div>' +
+          '<p class="hint">아픈 지체, 가족, 동료 곁에 작은 안부나 선물로 다가갑니다.</p>' +
+          '<textarea id="actionArea" data-key="' + KEYS.action + '" rows="3" maxlength="300" placeholder="예) 아픈 지체에게 안부 문자 보내기 · 가족에게 작은 선물 건네기 · 바쁜 동료의 일 하나 들어주기"></textarea>' +
+          '<p class="note-foot">적는 대로 이 기기에 저장됩니다.</p>' +
+        '</div>' +
+
+        '<section class="prayer" aria-labelledby="prayer-h">' +
+          '<h3 id="prayer-h">마리아의 노래로 드리는 마침 기도</h3>' + prayerHtml +
+        '</section>' +
+
+        '<div class="final-actions">' +
+          '<button type="button" class="btn-primary" id="btnSaveRec">이번 점검 기록 남기기</button>' +
+          '<button type="button" class="btn-ghost" id="btnHistory2">지난 점검 기록 보기</button>' +
+          '<button type="button" class="btn-ghost" data-go="view-home">첫 화면으로</button>' +
+        '</div>' +
+        '<p class="rec-note" id="recNote" role="status" aria-live="polite"></p>' +
+      '</main>';
+    return sec;
+  }
+
+  STEPS.forEach(function (s) { stepHost.appendChild(buildStep(s)); });
+  stepHost.appendChild(buildFinal());
+
+  /* ================= home progress rows ================= */
+  var progList = document.getElementById('progList');
+  var prowEls = [];
+  function buildProgList() {
+    for (var i = 1; i <= 5; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'prow';
+      b.setAttribute('data-go', 'view-step-' + i);
+      b.innerHTML = '<span class="pnum" aria-hidden="true">' + i + '</span>' +
+        '<span class="pname">' + stepNames[i - 1] + '</span>' +
+        '<span class="pcount"></span>';
+      progList.appendChild(b);
+      prowEls.push(b);
+    }
+  }
+  buildProgList();
+
+  /* ================= restore saved text ================= */
+  function loadTexts() {
+    var tas = document.querySelectorAll('textarea.memo');
+    for (var i = 0; i < tas.length; i++) {
+      var k = tas[i].getAttribute('data-key');
+      var v = store.get(k);
+      if (v !== null) { tas[i].value = v; }
+    }
+    var act = document.getElementById('actionArea');
+    if (act) { var av = store.get(KEYS.action); if (av !== null) { act.value = av; } }
+  }
+  loadTexts();
+
+  /* ================= text autosave ================= */
+  var pend = {};
+  var timers = {};
+  var savedTimers = [];
+  function indicatorFor(el) {
+    var note = el && el.closest ? el.closest('.note') : null;
+    return note ? note.querySelector('.saved') : null;
+  }
+  function showSaved(ind) {
+    if (!ind) { return; }
+    ind.textContent = '저장됨';
+    ind.classList.add('show');
+    if (ind._timer) { clearTimeout(ind._timer); }
+    ind._timer = setTimeout(function () { ind.classList.remove('show'); }, 1400);
+  }
+  function flushText(key) {
+    if (!(key in pend)) { return; }
+    var obj = pend[key];
+    delete pend[key];
+    if (timers[key]) { clearTimeout(timers[key]); delete timers[key]; }
+    if (obj.value.trim() === '') { store.del(key); } else { store.set(key, obj.value); }
+    showSaved(indicatorFor(obj.el));
+  }
+  function flushAllText() {
+    for (var k in pend) { flushText(k); }
+  }
+  function scheduleSave(key, value, el) {
+    pend[key] = { value: value, el: el };
+    if (timers[key]) { clearTimeout(timers[key]); }
+    timers[key] = setTimeout(function () { flushText(key); }, 450);
+  }
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'TEXTAREA') { return; }
+    var key = t.id === 'actionArea' ? KEYS.action : t.getAttribute('data-key');
+    if (!key) { return; }
+    scheduleSave(key, t.value, t);
+  });
+  document.addEventListener('focusout', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'TEXTAREA') { return; }
+    var key = t.id === 'actionArea' ? KEYS.action : t.getAttribute('data-key');
+    if (key && pend[key]) { flushText(key); }
+  });
+  window.addEventListener('pagehide', flushAllText);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushAllText(); }
+  });
+
+  /* ================= answer taps ================= */
+  document.addEventListener('click', function (e) {
+    var goEl = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (goEl) {
+      flushAllText();
+      setView(goEl.getAttribute('data-go'));
+      return;
+    }
+    var opt = e.target.closest ? e.target.closest('.opt') : null;
+    if (opt) {
+      var qEl = opt.closest('.q');
+      var qid = qEl ? qEl.getAttribute('data-q') : '';
+      var v = opt.getAttribute('data-v');
+      if (!qid || !v) { return; }
+      answers[qid] = v;
+      store.set(KEYS.checks, JSON.stringify(answers));
+      sync();
+    }
+  });
+
+  /* ================= views ================= */
+  var currentView = 'view-home';
+  var screens = document.querySelectorAll('.screen');
+  function setView(id) {
+    var found = false;
+    for (var i = 0; i < screens.length; i++) {
+      var on = screens[i].id === id;
+      screens[i].hidden = !on;
+      if (on) { found = true; }
+    }
+    if (!found) { id = 'view-home'; screens[0].hidden = false; }
+    currentView = id;
+    sync();
+    try { window.scrollTo(0, 0); } catch (err) {}
+  }
+
+  /* ================= confession ================= */
+  function renderConfess() {
+    var btn = document.getElementById('btnConfess');
+    var kick = document.getElementById('confessKicker');
+    var done = document.getElementById('confessDone');
+    if (!btn) { return; }
+    if (confessDate) {
+      btn.classList.add('is-done');
+      btn.setAttribute('aria-pressed', 'true');
+      kick.textContent = fmtShortKo(confessDate) + ' 고백함';
+      done.textContent = '이 고백은 ' + fmtKo(confessDate) + '에 기록되었습니다. 다시 누르면 오늘 날짜로 새로 기록됩니다.';
+    } else {
+      btn.classList.remove('is-done');
+      btn.setAttribute('aria-pressed', 'false');
+      kick.textContent = '오늘의 고백 · 눌러서 고백하기';
+      done.textContent = '';
+    }
+  }
+  function burst() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    var wrap = document.getElementById('confessWrap');
+    if (!wrap) { return; }
+    var n = 18;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark';
+      var ang = (i / n) * Math.PI * 2;
+      var dist = 96 + (i % 3) * 30;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.setProperty('--dl', ((i % 4) * 0.04).toFixed(2) + 's');
+      s.style.setProperty('--sz', (6 + (i % 3) * 3) + 'px');
+      wrap.appendChild(s);
+    }
+    setTimeout(function () {
+      var sp = wrap.querySelectorAll('.spark');
+      for (var k = 0; k < sp.length; k++) { sp[k].parentNode.removeChild(sp[k]); }
+    }, 1400);
+    var btn = document.getElementById('btnConfess');
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+  }
+  function doConfess() {
+    confessDate = todayISO();
+    store.set(KEYS.confess, confessDate);
+    renderConfess();
+    document.getElementById('confessDone').textContent = fmtKo(confessDate) + ', 이 노래를 불렀습니다. “나는 예수님을 믿습니다. 나는 예수님을 신뢰합니다.”';
+    burst();
+    sync();
+  }
+
+  /* ================= history ================= */
+  function buildEntry() {
+    var now = new Date();
+    var actEl = document.getElementById('actionArea');
+    return {
+      at: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + 'T' + pad(now.getHours()) + ':' + pad(now.getMinutes()),
+      done: answeredCount(),
+      total: ALL_Q.length,
+      counts: computeCounts(),
+      confessed: confessDate || '',
+      action: actEl ? (actEl.value || '').trim() : ''
+    };
+  }
+  function sameEntry(a, b) {
+    return a.done === b.done && JSON.stringify(a.counts) === JSON.stringify(b.counts) &&
+      a.confessed === b.confessed && a.action === b.action;
+  }
+  function renderHistory() {
+    var host = document.getElementById('histList');
+    var empty = document.getElementById('histEmpty');
+    host.innerHTML = '';
+    if (!history.length) { empty.hidden = false; return; }
+    empty.hidden = true;
+    for (var i = history.length - 1; i >= 0; i--) {
+      var h = history[i] || {};
+      var c = h.counts || {};
+      var el = document.createElement('article');
+      el.className = 'hcard';
+      var extra = '';
+      if (h.confessed) { extra += '<p class="hconf">✓ ' + fmtKo(h.confessed) + ' 고백</p>'; }
+      if (h.action) { extra += '<p class="hact">실천 · ' + esc(h.action) + '</p>'; }
+      el.innerHTML =
+        '<header class="hhead"><b>' + esc(fmtWhen(h.at)) + '</b><span class="hbadge">' + (h.confessed ? '고백함' : '점검') + '</span></header>' +
+        '<p class="hsum">' + (h.done || 0) + ' / ' + (h.total || 16) + ' 문항 응답 · 예 ' + (c.yes || 0) + ' · 고민 중 ' + (c.worry || 0) + ' · 돌아봄 ' + (c.look || 0) + '</p>' + extra;
+      host.appendChild(el);
+    }
+  }
+  function setNote(el, text) {
+    if (!el) { return; }
+    el.textContent = text;
+    if (el._timer) { clearTimeout(el._timer); }
+    el._timer = setTimeout(function () { if (el.textContent === text) { el.textContent = ''; } }, 3200);
+  }
+  function saveRecord() {
+    var noteEl = document.getElementById('recNote');
+    var actEl = document.getElementById('actionArea');
+    var actVal = actEl ? (actEl.value || '').trim() : '';
+    if (answeredCount() === 0 && !confessDate && !actVal) {
+      setNote(noteEl, '아직 적은 내용이 없습니다. 체크하거나 고백을 누른 뒤 기록해 주세요.');
+      return;
+    }
+    var entry = buildEntry();
+    if (history.length && sameEntry(history[history.length - 1], entry)) {
+      setNote(noteEl, '이미 같은 내용이 기록되어 있습니다.');
+      return;
+    }
+    history.push(entry);
+    if (history.length > 30) { history = history.slice(history.length - 30); }
+    store.set(KEYS.history, JSON.stringify(history));
+    renderHistory();
+    sync();
+    setNote(noteEl, '이번 점검을 기록했습니다 ✓');
+  }
+
+  /* ================= reset ================= */
+  function resetProgress() {
+    store.del(KEYS.checks);
+    store.del(KEYS.confess);
+    store.del(KEYS.action);
+    for (var i = 1; i <= 4; i++) { store.del(memoKey(i)); }
+    answers = {};
+    confessDate = '';
+    var tas = document.querySelectorAll('textarea.memo');
+    for (var j = 0; j < tas.length; j++) { tas[j].value = ''; }
+    var act = document.getElementById('actionArea');
+    if (act) { act.value = ''; }
+    pend = {};
+    document.getElementById('resetConfirm').hidden = true;
+    renderConfess();
+    sync();
+    setNote(document.getElementById('homeNote'), '적어 둔 내용을 비웠습니다. 처음부터 다시 점검할 수 있습니다.');
+  }
+
+  /* ================= sync everything ================= */
+  var progN = document.getElementById('progN');
+  var progPct = document.getElementById('progPct');
+  var progBar = document.getElementById('progBar');
+  var progSub = document.getElementById('progSub');
+  var confessNote = document.getElementById('confessNote');
+  var btnStart = document.getElementById('btnStart');
+  var btnHistory = document.getElementById('btnHistory');
+  var histCountTop = document.getElementById('histCountTop');
+
+  function sync() {
+    /* options */
+    var qEls = document.querySelectorAll('.q');
+    for (var i = 0; i < qEls.length; i++) {
+      var qid = qEls[i].getAttribute('data-q');
+      var val = answers[qid] || '';
+      var bs = qEls[i].querySelectorAll('.opt');
+      for (var j = 0; j < bs.length; j++) {
+        var on = bs[j].getAttribute('data-v') === val;
+        bs[j].setAttribute('aria-checked', on ? 'true' : 'false');
+        bs[j].tabIndex = on || (!val && j === 0) ? 0 : -1;
+      }
+    }
+    /* step bars */
+    for (var s = 1; s <= 4; s++) {
+      var bar = document.querySelector('[data-stepbar="' + s + '"]');
+      if (bar) { bar.style.width = (stepAnswered(STEPS[s - 1]) / STEPS[s - 1].qs.length * 100) + '%'; }
+    }
+    var bar5 = document.querySelector('[data-stepbar="5"]');
+    if (bar5) { bar5.style.width = (confessDate ? 100 : 0) + '%'; }
+
+    /* home */
+    var answered = answeredCount();
+    var ds = doneSteps();
+    var pct = Math.round((answered + (confessDate ? 1 : 0)) / (ALL_Q.length + 1) * 100);
+    progN.textContent = ds;
+    progPct.textContent = pct + '%';
+    progBar.style.width = pct + '%';
+    progSub.textContent = ALL_Q.length + '문항 · 응답 ' + answered + '개 · 고백 ' + (confessDate ? '완료' : '아직');
+
+    var next = anyProgress() && ds < 5 ? nextIncomplete() : 0;
+    for (var r = 1; r <= 5; r++) {
+      var row = prowEls[r - 1];
+      row.classList.toggle('is-done', stepDone(r));
+      row.classList.toggle('is-next', r === next);
+      var cnt = row.querySelector('.pcount');
+      var num = row.querySelector('.pnum');
+      if (r < 5) {
+        cnt.textContent = stepAnswered(STEPS[r - 1]) + '/' + STEPS[r - 1].qs.length;
+        num.textContent = stepDone(r) ? '✓' : String(r);
+      } else {
+        cnt.textContent = confessDate ? '고백함' : '아직';
+        num.textContent = confessDate ? '✓' : '5';
+      }
+    }
+
+    if (confessDate) {
+      confessNote.textContent = '✓ ' + fmtKo(confessDate) + ' · 예수님을 신뢰하는 고백을 남겼습니다.';
+      confessNote.classList.remove('empty');
+    } else {
+      confessNote.textContent = '5단계에서 오늘의 고백을 남길 수 있습니다.';
+      confessNote.classList.add('empty');
+    }
+
+    if (!anyProgress()) {
+      btnStart.textContent = '점검 시작하기';
+    } else if (ds === 5) {
+      btnStart.textContent = '처음부터 다시 보기 · 1단계';
+    } else {
+      var nt = nextIncomplete();
+      btnStart.textContent = '이어서 보기 · ' + nt + '단계' + (nt === 5 ? ' 고백과 실천' : '');
+    }
+
+    btnHistory.textContent = history.length ? '지난 점검 기록 보기 (' + history.length + ')' : '지난 점검 기록 보기';
+    histCountTop.textContent = history.length ? history.length + '회' : '';
+  }
+  btnStart.addEventListener('click', function () {
+    var target;
+    if (!anyProgress() || doneSteps() === 5) { target = 1; } else { target = nextIncomplete(); }
+    flushAllText();
+    setView('view-step-' + target);
+  });
+  btnHistory.addEventListener('click', function () { setView('view-history'); });
+  document.getElementById('btnHistory2').addEventListener('click', function () { flushAllText(); setView('view-history'); });
+  document.getElementById('btnConfess').addEventListener('click', doConfess);
+  document.getElementById('btnSaveRec').addEventListener('click', saveRecord);
+  document.getElementById('btnReset').addEventListener('click', function () {
+    document.getElementById('resetConfirm').hidden = false;
+    var el = document.getElementById('resetConfirm');
+    if (el.scrollIntoView) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(false); } }
+  });
+  document.getElementById('btnResetNo').addEventListener('click', function () {
+    document.getElementById('resetConfirm').hidden = true;
+  });
+  document.getElementById('btnResetYes').addEventListener('click', resetProgress);
+
+  /* keyboard support on radiogroups (optional nicety) */
+  document.addEventListener('keydown', function (e) {
+    var opt = e.target && e.target.closest ? e.target.closest('.opt') : null;
+    if (!opt) { return; }
+    var key = e.key;
+    if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'ArrowDown' && key !== 'ArrowUp') { return; }
+    var group = opt.closest('.opts');
+    if (!group) { return; }
+    var bs = group.querySelectorAll('.opt');
+    var idx = 0;
+    for (var i = 0; i < bs.length; i++) { if (bs[i] === opt) { idx = i; } }
+    var nidx = (key === 'ArrowRight' || key === 'ArrowDown') ? (idx + 1) % bs.length : (idx + bs.length - 1) % bs.length;
+    e.preventDefault();
+    bs[nidx].focus();
+    bs[nidx].click();
+  });
+
+  /* ================= init ================= */
+  renderConfess();
+  renderHistory();
+  sync();
+  setView('view-home');
+})();
+</script>
+</body>
+</html>
