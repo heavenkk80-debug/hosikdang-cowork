@@ -8,6 +8,7 @@ Disallow: /song/
 Disallow: /plagues/
 Disallow: /classgame/
 Disallow: /camp/
+Disallow: /christmas/
 
 User-agent: Yeti
 Allow: /
@@ -19,5 +20,6 @@ Disallow: /song/
 Disallow: /plagues/
 Disallow: /classgame/
 Disallow: /camp/
+Disallow: /christmas/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml
