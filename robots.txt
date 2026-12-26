@@ -10,6 +10,7 @@ Disallow: /classgame/
 Disallow: /camp/
 Disallow: /christmas/
 Disallow: /app/
+Disallow: /schedule/
 
 User-agent: Yeti
 Allow: /
@@ -23,5 +24,6 @@ Disallow: /classgame/
 Disallow: /camp/
 Disallow: /christmas/
 Disallow: /app/
+Disallow: /schedule/
 
 Sitemap: https://www.hosikdang.co.kr/sitemap.xml

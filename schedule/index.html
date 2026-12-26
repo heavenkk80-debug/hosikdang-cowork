@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="호식당 아주대점 근무표">
+<title>호식당 아주대점 근무표</title>
+<style>
+:root{
+  --bg:#F7F4EE; --card:#FFFFFF; --card2:#FCFAF6;
+  --line:#E5DFD3; --line2:#EFEADF;
+  --ink:#1E1B18; --ink2:#57504A; --ink3:#7A7065;
+  --amber:#B45309; --amberw:#F8EBDC; --amberl:#E7C7A2;
+  --red:#A33A2A; --redw:#F8E4DF;
+  --grayw:#EFEBE2; --grayl:#DCD5C8;
+  --c0:#8F4308; --c1:#245A40; --c2:#24597A; --c3:#7A5405; --c4:#8E2F22;
+  --b0:#F8EBDC; --b1:#E5F0E8; --b2:#E4EFF5; --b3:#FBF0D2; --b4:#F8E4DF;
+  --shadow:0 1px 2px rgba(46,36,20,.04), 0 14px 30px -22px rgba(46,36,20,.5);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#17140F; --card:#211D18; --card2:#252119;
+    --line:#352F28; --line2:#2D2822;
+    --ink:#F3EEE5; --ink2:#C6BCAD; --ink3:#A79D8E;
+    --amber:#EBA35C; --amberw:#33261A; --amberl:#533D23;
+    --red:#E99A8A; --redw:#33211C;
+    --grayw:#2A251E; --grayl:#3B352C;
+    --c0:#F0B47C; --c1:#8FD0AD; --c2:#9BCBE1; --c3:#E6C06C; --c4:#EDA697;
+    --b0:#33261A; --b1:#1E2E24; --b2:#1B2A32; --b3:#332B17; --b4:#33211C;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -22px #000;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.45;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(rgba(125,103,72,.07) 1px, transparent 1px); background-size:19px 19px;
+}
+@media (prefers-color-scheme: dark){ body{background-image:radial-gradient(rgba(255,240,210,.05) 1px, transparent 1px)} }
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+h1,h2,h3,p{margin:0}
+.top{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));
+  background:var(--bg); border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:var(--ink);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--ink2);margin-left:3px}
+.brand em{display:block;font-style:normal;font-size:11px;color:var(--ink3);letter-spacing:.04em;margin-top:-1px}
+.asof{font-size:11.5px;color:var(--ink3);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:var(--card)}
+main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-inset-bottom));min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;min-width:0}
+.note{font-size:12px;color:var(--ink3);line-height:1.55;margin:12px 2px 0}
+.empty{padding:20px 10px;text-align:center;color:var(--ink3);font-size:14px;line-height:1.6}
+.sect{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:18px 2px 9px}
+.sect h2{font-size:18px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.sect h2::before{content:'';width:5px;height:17px;border-radius:2px;background:var(--amber);display:inline-block}
+.sect .hint{font-size:11.5px;color:var(--ink3)}
+
+/* 오늘 근무 */
+.today{background:linear-gradient(160deg, var(--amberw), var(--card) 78%);border:1px solid var(--amberl);border-radius:18px;box-shadow:var(--shadow);padding:14px 15px;margin-top:2px}
+.today__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.today__t{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.today__t em{font-style:normal;font-weight:600;color:var(--ink2);font-size:13px;margin-left:4px}
+.today__badge{font-size:11.5px;font-weight:700;color:var(--amber);background:var(--card);border:1px solid var(--amberl);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.today__list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.trow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line2);min-width:0}
+.trow__nm{font-weight:800;font-size:15px;white-space:nowrap}
+.trow__tm{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums;font-size:14px;margin-left:auto;white-space:nowrap}
+.trow__memo{font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.today__none{font-size:13.5px;color:var(--ink2);padding:6px 2px 0}
+
+/* 이름 필터 칩 */
+.fchips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:10px -14px 2px;padding:2px 14px}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.fchip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fchip .dotc{width:9px;height:9px;border-radius:50%;background:var(--dc,var(--amber));display:inline-block}
+
+/* 달력 */
+.mnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mnav b{font-size:20px;font-weight:800;min-width:116px;text-align:center;letter-spacing:-.01em}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);line-height:1}
+.iconbtn:disabled{opacity:.28}
+.mnav .cur{margin-left:auto;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center}
+.calcard{padding:12px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:10px}
+.cal__wd{text-align:center;font-size:12px;font-weight:700;color:var(--ink3);padding:4px 0}
+.cal__wd.sun{color:var(--red)}
+.day{position:relative;min-height:70px;border-radius:9px;border:1px solid var(--line2);background:var(--card);padding:4px 2px 3px;display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+.day:active{background:var(--amberw)}
+.day.blank{background:transparent;border-color:transparent;pointer-events:none}
+.day.sun .day__n{color:var(--red)}
+.day.today{border-color:var(--amber);box-shadow:inset 0 0 0 1.5px var(--amber)}
+.day.today .day__n{color:var(--amber);font-weight:800}
+.day.gap{border-color:var(--redw);background:color-mix(in srgb, var(--redw) 45%, var(--card))}
+.day__n{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:12px;line-height:1.1;color:var(--ink2)}
+.day__chips{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chip{display:block;font-size:8.5px;font-weight:700;line-height:1.3;padding:1px 0;border-radius:3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
+.chip.hasmemo{position:relative}
+.chip.hasmemo::after{content:'';position:absolute;top:1px;right:2px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.85}
+.chip.c0{background:var(--b0);color:var(--c0)} .chip.c1{background:var(--b1);color:var(--c1)}
+.chip.c2{background:var(--b2);color:var(--c2)} .chip.c3{background:var(--b3);color:var(--c3)}
+.chip.c4{background:var(--b4);color:var(--c4)}
+.chip.off{background:var(--grayw);color:var(--ink3);font-weight:600}
+.day__off{display:block;font-size:8.5px;line-height:1.2;color:var(--ink3);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
+.wide-only{display:none}
+.day__none{display:block;font-size:9px;line-height:1.25;color:var(--ink3);margin-top:auto;text-align:center;font-weight:600}
+.day.gap .day__none{color:var(--red)}
+.tmn{display:block;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:9.5px;line-height:1.12;color:var(--ink2);text-align:center;white-space:nowrap;letter-spacing:-.03em}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+
+/* 이 달 요약 */
+.srow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line2);min-width:0}
+.srow:last-child{border-bottom:0}
+.avatar{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:0 0 38px}
+.avatar.c0{background:var(--b0);color:var(--c0)} .avatar.c1{background:var(--b1);color:var(--c1)}
+.avatar.c2{background:var(--b2);color:var(--c2)} .avatar.c3{background:var(--b3);color:var(--c3)}
+.avatar.c4{background:var(--b4);color:var(--c4)}
+.srow__b{flex:1;min-width:0}
+.srow__b b{font-size:15.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow__b span{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow__n{text-align:right;white-space:nowrap}
+.srow__n b{display:block;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:-.02em}
+.srow__n span{display:block;font-size:11.5px;color:var(--ink3)}
+.dl{margin-top:10px;border-top:1px solid var(--line2);padding-top:4px}
+.dlrow{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--line2);font-size:13.5px;min-width:0}
+.dlrow:last-child{border-bottom:0}
+.dlrow b{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums;min-width:62px;font-size:13px}
+.dlrow .t{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:12.5px;margin-left:auto;white-space:nowrap}
+.dlrow .h{font-size:12px;color:var(--ink3);white-space:nowrap}
+.dlrow.offrow{color:var(--ink3)}
+.dlrow .memo{font-size:11.5px;font-weight:700;color:var(--ink3);background:var(--grayw);border-radius:5px;padding:1px 6px;white-space:nowrap}
+
+/* 날짜 상세 시트 */
+.layer{position:fixed;inset:0;z-index:80;display:none}
+.layer.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(24,20,14,.42);backdrop-filter:blur(2px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(24,20,14,.5)}
+.sheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sheet h3{font-size:20px;font-weight:800;line-height:1.2}
+.sheet .sub{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.xbtn{width:44px;height:44px;border-radius:50%;background:var(--grayw);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 44px}
+.sitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line2);min-width:0}
+.sitem:last-child{border-bottom:0}
+.sitem__b{flex:1;min-width:0}
+.sitem__b b{font-size:15.5px;display:block}
+.sitem__b .memo{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--grayw);border-radius:6px;padding:1px 7px;margin-top:3px}
+.sitem__t{text-align:right;white-space:nowrap}
+.sitem__t b{display:block;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums;font-size:14px}
+.sitem__t span{display:block;font-size:11.5px;color:var(--ink3)}
+.offwrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
+.offwrap__t{font-size:11.5px;color:var(--ink3);font-weight:700;margin-right:2px}
+.offwrap .chip{display:inline-block;font-size:12px;padding:3px 8px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin-top:14px}
+@media (min-width:760px){
+  main{max-width:960px}
+  .narrow-only{display:none}
+  .wide-only{display:inline}
+  .day{min-height:96px;padding:6px 5px}
+  .day__n{font-size:13px}
+  .chip{font-size:12px;padding:2px 3px;border-radius:5px}
+  .tmn{font-size:11px}
+  .day__off{font-size:11.5px}
+  .day__none{font-size:11px}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);border-radius:18px;border-bottom:1px solid var(--line)}
+}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">호</span>
+    <div><b>호식당</b><span>아주대점</span><em>근무표</em></div>
+  </div>
+  <span class="asof" id="asof">기준일</span>
+</header>
+
+<main>
+  <section class="today" id="today" aria-label="오늘 근무"></section>
+  <div class="fchips" id="chips" role="tablist" aria-label="이름으로 보기"></div>
+  <section class="card calcard" style="margin-top:4px">
+    <div class="mnav">
+      <button class="iconbtn" id="prevM" data-act="prev" aria-label="이전 달">‹</button>
+      <b id="mLabel">—</b>
+      <button class="iconbtn" id="nextM" data-act="next" aria-label="다음 달">›</button>
+      <button class="cur" data-act="cur">이번 달</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="legend" id="legend">이름 옆 숫자는 하루 근무시간(h) · 점 = 메모 있음 · 날짜를 누르면 시간이 보여요 · 이름 칩을 누르면 한 사람 일정만 모아 보여요</div>
+  </section>
+  <div class="sect"><h2 id="sumTitle">이 달 근무 요약</h2><span class="hint" id="sumHint">근무일수 · 총 근무시간</span></div>
+  <div class="card" id="summary"></div>
+  <p class="note">근무 일정은 사장님이 정합니다. 바뀐 일정은 이 페이지를 새로고침하면 바로 보여요. 일정이 다르면 사장님께 말씀해 주세요. · 호식당 아주대점</p>
+</main>
+
+<div class="layer" id="layer"></div>
+<script id="schedule-data" type="application/json">{"v":1,"shop":"호식당 아주대점","updatedAt":"2026-12-26","months":["2026-11","2026-12","2027-01"],"break4":0,"break8":60,"staff":[{"id":"st_hj","name":"함우주"},{"id":"st_kj","name":"김경"},{"id":"st_sm","name":"한소미"},{"id":"st_te","name":"김태은"},{"id":"st_ms","name":"김명서"}],"days":{"2026-11-01":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-02":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-03":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-04":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-05":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-06":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-11-07":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-08":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-09":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-10":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-11":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-12":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-13":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-11-14":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-15":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-16":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-17":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-18":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-19":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-20":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-11-21":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-22":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-23":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-24":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-25":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-11-26":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-11-27":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-11-28":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-29":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-11-30":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-01":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-12-02":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-03":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-12-04":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-12-05":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-06":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-07":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-08":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-12-09":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-10":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2026-12-11":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-12-12":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-13":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-14":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-15":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2026-12-16":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-17":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2026-12-18":[{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-12-19":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-20":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-21":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-22":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2026-12-23":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-24":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2026-12-25":[{"id":"st_hj","off":true,"memo":"휴무"},{"id":"st_sm","off":true,"memo":"휴무"},{"id":"st_te","start":"10:00","end":"14:00"}],"2026-12-26":[{"id":"st_kj","off":true,"memo":"휴무"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-27":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2026-12-28":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-29":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2026-12-30":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2026-12-31":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2027-01-01":[{"id":"st_hj","off":true,"memo":"휴무"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"11:00","end":"15:00","memo":"신정 · 12시 오픈"}],"2027-01-02":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴무"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-03":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-04":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-05":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2027-01-06":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴무"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-07":[{"id":"st_hj","off":true,"memo":"휴가"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"15:00"}],"2027-01-08":[{"id":"st_hj","off":true,"memo":"휴가"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"15:00"}],"2027-01-09":[{"id":"st_hj","off":true,"memo":"휴가"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-10":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-11":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-12":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2027-01-13":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴무"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-14":[{"id":"st_hj","off":true,"memo":"휴무"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2027-01-15":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"15:00"}],"2027-01-16":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-17":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-18":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-19":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"}],"2027-01-20":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-21":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴무"},{"id":"st_te","start":"10:00","end":"15:00"}],"2027-01-22":[{"id":"st_hj","off":true,"memo":"휴무"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"},{"id":"st_te","start":"10:00","end":"15:00"}],"2027-01-23":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-24":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}],"2027-01-25":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴가"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-26":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴가"},{"id":"st_te","start":"10:00","end":"16:00"}],"2027-01-27":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴가"},{"id":"st_te","start":"10:00","end":"21:00"}],"2027-01-28":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","off":true,"memo":"휴가"},{"id":"st_te","start":"10:00","end":"15:00"}],"2027-01-29":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_sm","start":"17:30","end":"21:00"}],"2027-01-30":[{"id":"st_hj","off":true,"memo":"휴무"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","off":true,"memo":"휴무"}],"2027-01-31":[{"id":"st_hj","start":"09:30","end":"21:30"},{"id":"st_kj","start":"09:30","end":"21:30"},{"id":"st_ms","start":"10:00","end":"21:00"}]}}</script>
+<script>
+'use strict';
+(function () {
+  var DATA = JSON.parse(document.getElementById('schedule-data').textContent);
+  var STAFF = DATA.staff || [];
+  var MONTHS = DATA.months || [];
+  var DAYS = DATA.days || {};
+  var BYID = {};
+  STAFF.forEach(function (s, i) { BYID[s.id] = { name: s.name, idx: i }; });
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var pad2 = function (n) { return String(n).padStart(2, '0'); };
+  var isoOf = function (d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+  var parseISO = function (s) { var p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  var NOW = new Date();
+  var TODAY = isoOf(NOW);
+  var CURYM = TODAY.slice(0, 7);
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); });
+  }
+  function toMin(t) { if (!t) return null; var p = String(t).split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function shortT(t) { if (!t) return ''; var p = String(t).split(':'); return (+p[0]) + ':' + (p[1] || '00'); }
+  function hmLabel(min) {
+    min = Math.round(min || 0);
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h <= 0) return m + '분';
+    return h + '시간' + (m ? ' ' + m + '분' : '');
+  }
+  function netMin(e) {
+    if (!e || e.off || !e.start || !e.end) return 0;
+    var dur = toMin(e.end) - toMin(e.start);
+    if (dur < 0) dur += 1440;
+    var brk = 0;
+    if (dur >= 480) brk = Number(DATA.break8) || 0;
+    else if (dur >= 240) brk = Number(DATA.break4) || 0;
+    return Math.max(0, dur - brk);
+  }
+  function ymLabel(ym) { var p = String(ym).split('-'); return p[0] + '년 ' + Number(p[1]) + '월'; }
+  function daysInYm(ym) {
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+    var last = new Date(y, m, 0).getDate();
+    var out = [];
+    for (var d = 1; d <= last; d++) out.push(ym + '-' + pad2(d));
+    return out;
+  }
+  function dateLabelFull(ds) {
+    var d = parseISO(ds);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+  }
+  function shortNm(name) { name = String(name || ''); return name.length > 2 ? name.slice(-2) : name; }
+  function entriesOf(ds) { return DAYS[ds] || []; }
+  function workingOf(ds) { return entriesOf(ds).filter(function (e) { return !e.off; }); }
+  function offOf(ds) { return entriesOf(ds).filter(function (e) { return e.off && e.memo; }); }
+  function hmShortCell(min) {
+    var h = (min || 0) / 60;
+    return (h % 1 === 0 ? h : h.toFixed(1)) + 'h';
+  }
+  function nameOf(id) { return BYID[id] ? BYID[id].name : id; }
+  function colOf(id) { return BYID[id] ? (BYID[id].idx % 5) : 0; }
+
+  var state = {
+    ym: MONTHS.indexOf(CURYM) >= 0 ? CURYM : (MONTHS[MONTHS.length - 1] || CURYM),
+    filter: 'all'
+  };
+  try {
+    var saved = localStorage.getItem('hosikdang_schedule_filter_v1');
+    if (saved && (saved === 'all' || BYID[saved])) state.filter = saved;
+  } catch (e) { /* 저장 안 돼도 동작 */ }
+
+  function setFilter(f) {
+    state.filter = f;
+    try { localStorage.setItem('hosikdang_schedule_filter_v1', f); } catch (e) { /* 무시 */ }
+    render();
+  }
+  function moveMonth(dir) {
+    var i = MONTHS.indexOf(state.ym);
+    var n = MONTHS[i + dir];
+    if (n) { state.ym = n; render(); }
+  }
+
+  function renderToday() {
+    var box = document.getElementById('today');
+    var d = parseISO(TODAY);
+    var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 <em>' + WD[d.getDay()] + '요일</em>';
+    var list = entriesOf(TODAY);
+    var mine = state.filter !== 'all' ? list.filter(function (e) { return e.id === state.filter; }) : list;
+    var html = '<div class="today__top"><span class="today__t">오늘 근무 <span style="display:inline">' + label + '</span></span>' +
+      '<span class="today__badge">' + (state.filter === 'all' ? '전체' : esc(nameOf(state.filter))) + '</span></div>';
+    var work = mine.filter(function (e) { return !e.off; });
+    var offs = mine.filter(function (e) { return e.off && e.memo; });
+    if (work.length) {
+      html += '<div class="today__list">' + work.map(function (e) {
+        return '<div class="trow"><span class="avatar c' + colOf(e.id) + '" style="width:30px;height:30px;flex:0 0 30px;font-size:14px;border-radius:9px">' + esc(nameOf(e.id).slice(0, 1)) + '</span>' +
+          '<span class="trow__nm">' + esc(nameOf(e.id)) + '</span>' + (e.memo ? '<span class="trow__memo">' + esc(e.memo) + '</span>' : '') +
+          '<span class="trow__tm">' + shortT(e.start) + ' – ' + shortT(e.end) + '</span></div>';
+      }).join('') + '</div>';
+      if (offs.length) {
+        html += '<div class="today__none" style="font-size:12px;color:var(--ink3)">' + offs.map(function (e) { return esc(nameOf(e.id)) + ' ' + esc(e.memo); }).join(' · ') + '</div>';
+      }
+    } else if (offs.length) {
+      html += '<div class="today__none">' + offs.map(function (e) { return esc(nameOf(e.id)) + ' ' + esc(e.memo); }).join(' · ') + '</div>';
+    } else {
+      html += '<div class="today__none">' + (state.filter === 'all' ? '오늘은 근무자가 없습니다.' : '오늘은 근무 일정이 없어요.') + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderChips() {
+    var box = document.getElementById('chips');
+    var html = '<button class="fchip' + (state.filter === 'all' ? ' on' : '') + '" role="tab" aria-selected="' + (state.filter === 'all') + '" data-act="filter" data-id="all">전체</button>';
+    STAFF.forEach(function (s) {
+      var on = state.filter === s.id;
+      html += '<button class="fchip' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-act="filter" data-id="' + esc(s.id) + '">' +
+        '<i class="dotc" style="--dc:var(--c' + (BYID[s.id].idx % 5) + ')"></i>' + esc(s.name) + '</button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderCal() {
+    var d = parseISO(state.ym + '-01');
+    var firstDow = d.getDay();
+    var days = daysInYm(state.ym);
+    var html = WD.map(function (w, i) { return '<div class="cal__wd' + (i === 0 ? ' sun' : '') + '">' + w + '</div>'; }).join('');
+    for (var i = 0; i < firstDow; i++) html += '<div class="day blank"></div>';
+    days.forEach(function (ds) {
+      var dow = parseISO(ds).getDay();
+      var cls = ['day'];
+      if (dow === 0) cls.push('sun');
+      if (ds === TODAY) cls.push('today');
+      var list = entriesOf(ds);
+      var work = list.filter(function (e) { return !e.off; });
+      var offs = list.filter(function (e) { return e.off && e.memo; });
+      var inner = '<span class="day__n">' + parseISO(ds).getDate() + '</span>';
+      var aria = dateLabelFull(ds);
+      if (state.filter === 'all') {
+        if (!work.length) cls.push('gap');
+        if (work.length) {
+          inner += '<span class="day__chips">' + work.map(function (e) {
+            return '<span class="chip c' + colOf(e.id) + (e.memo ? ' hasmemo' : '') + '">' +
+              '<span class="narrow-only">' + esc(shortNm(nameOf(e.id))) + ' ' + hmShortCell(netMin(e)) + '</span>' +
+              '<span class="wide-only">' + esc(nameOf(e.id)) + ' ' + shortT(e.start) + '~' + shortT(e.end) + '</span></span>';
+          }).join('') + '</span>';
+          aria += ' · ' + work.map(function (e) { return nameOf(e.id) + ' ' + shortT(e.start) + '~' + shortT(e.end); }).join(', ');
+        } else {
+          inner += '<span class="day__none">근무자 없음</span>';
+          aria += ' · 근무자 없음';
+        }
+        offs.forEach(function (e) {
+          inner += '<span class="day__off"><span class="narrow-only">' + esc(shortNm(nameOf(e.id))) + esc(e.memo) + '</span><span class="wide-only">' + esc(nameOf(e.id)) + ' ' + esc(e.memo) + '</span></span>';
+          aria += ' · ' + nameOf(e.id) + ' ' + e.memo;
+        });
+      } else {
+        var mine = list.filter(function (e) { return e.id === state.filter; });
+        var me = mine.filter(function (e) { return !e.off; })[0];
+        var meOff = mine.filter(function (e) { return e.off && e.memo; })[0];
+        if (me) {
+          inner += '<span class="day__chips"><span class="chip c' + colOf(me.id) + '">' + esc(shortNm(nameOf(me.id))) + '</span></span>' +
+            '<span class="tmn">' + shortT(me.start) + '</span><span class="tmn">' + shortT(me.end) + '</span>';
+          if (me.memo) inner += '<span class="day__off">' + esc(me.memo) + '</span>';
+          aria += ' · ' + nameOf(me.id) + ' ' + shortT(me.start) + '~' + shortT(me.end);
+        } else if (meOff) {
+          inner += '<span class="day__none" style="color:var(--ink3);font-weight:700">' + esc(meOff.memo) + '</span>';
+          aria += ' · ' + meOff.memo;
+        }
+      }
+      html += '<button class="' + cls.join(' ') + '" data-act="day" data-date="' + ds + '" aria-label="' + esc(aria) + '">' + inner + '</button>';
+    });
+    document.getElementById('cal').innerHTML = html;
+    document.getElementById('mLabel').textContent = ymLabel(state.ym);
+    var idx = MONTHS.indexOf(state.ym);
+    document.getElementById('prevM').disabled = idx <= 0;
+    document.getElementById('nextM').disabled = idx < 0 || idx >= MONTHS.length - 1;
+  }
+
+  function statsFor(sid) {
+    var out = { work: 0, net: 0, off: 0, vac: 0, list: [] };
+    daysInYm(state.ym).forEach(function (ds) {
+      var e = entriesOf(ds).filter(function (x) { return x.id === sid; })[0];
+      if (e && !e.off) {
+        out.work++; out.net += netMin(e); out.list.push({ ds: ds, e: e });
+      } else if (e && e.off) {
+        out.off++; if ((e.memo || '').indexOf('휴가') >= 0) out.vac++;
+        out.list.push({ ds: ds, e: e, off: true });
+      } else {
+        out.off++;
+      }
+    });
+    return out;
+  }
+
+  function renderSummary() {
+    var box = document.getElementById('summary');
+    var list = state.filter === 'all' ? STAFF : STAFF.filter(function (s) { return s.id === state.filter; });
+    var html = '';
+    list.forEach(function (s) {
+      var st = statsFor(s.id);
+      var c = BYID[s.id].idx % 5;
+      var plainOff = st.off - st.vac;
+      html += '<div class="srow"><span class="avatar c' + c + '">' + esc(s.name.slice(0, 1)) + '</span>' +
+        '<div class="srow__b"><b>' + esc(s.name) + '</b><span>휴무 ' + plainOff + '일' + (st.vac ? ' · 휴가 ' + st.vac + '일' : '') + '</span></div>' +
+        '<div class="srow__n"><b>근무 ' + st.work + '일</b><span>총 ' + hmLabel(st.net) + '</span></div></div>';
+      if (state.filter !== 'all') {
+        html += '<div class="dl">';
+        if (!st.list.length) html += '<div class="dlrow">이 달에는 기록된 근무 일정이 없어요.</div>';
+        st.list.forEach(function (it) {
+          var d = parseISO(it.ds);
+          var dl = (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WD[d.getDay()] + ')';
+          if (it.off) {
+            html += '<div class="dlrow offrow"><b>' + dl + '</b><span class="memo">' + esc(it.e.memo) + '</span></div>';
+          } else {
+            html += '<div class="dlrow"><b>' + dl + '</b><span class="t">' + shortT(it.e.start) + ' – ' + shortT(it.e.end) + '</span><span class="h">' + hmLabel(netMin(it.e)) + '</span>' +
+              (it.e.memo ? '<span class="memo">' + esc(it.e.memo) + '</span>' : '') + '</div>';
+          }
+        });
+        html += '</div>';
+      }
+    });
+    box.innerHTML = html || '<div class="empty">표시할 근무 일정이 없습니다.</div>';
+    document.getElementById('sumTitle').textContent = state.filter === 'all' ? '이 달 근무 요약' : nameOf(state.filter) + '님 이 달 근무';
+    document.getElementById('sumHint').textContent = ymLabel(state.ym) + ' · 근무일수 · 총 근무시간';
+  }
+
+  function openDay(ds) {
+    var layer = document.getElementById('layer');
+    var list = entriesOf(ds);
+    var work = list.filter(function (e) { return !e.off; });
+    var offs = list.filter(function (e) { return e.off && e.memo; });
+    var h = '<div class="sheet__head"><div><h3>' + dateLabelFull(ds) + '</h3><div class="sub">근무 ' + work.length + '명' + (work.length ? '' : ' · 근무자 없음') + '</div></div>' +
+      '<button class="xbtn" data-act="close" aria-label="닫기">✕</button></div>';
+    if (work.length) {
+      h += work.map(function (e) {
+        return '<div class="sitem"><span class="avatar c' + colOf(e.id) + '">' + esc(nameOf(e.id).slice(0, 1)) + '</span>' +
+          '<div class="sitem__b"><b>' + esc(nameOf(e.id)) + '</b>' + (e.memo ? '<span class="memo">' + esc(e.memo) + '</span>' : '') + '</div>' +
+          '<div class="sitem__t"><b>' + shortT(e.start) + ' – ' + shortT(e.end) + '</b><span>' + hmLabel(netMin(e)) + '</span></div></div>';
+      }).join('');
+    } else {
+      h += '<div class="empty">이 날은 근무자가 없습니다.</div>';
+    }
+    if (offs.length) {
+      h += '<div class="offwrap"><span class="offwrap__t">휴무·휴가</span>' + offs.map(function (e) {
+        return '<span class="chip c' + colOf(e.id) + ' off" style="display:inline-block">' + esc(nameOf(e.id)) + ' ' + esc(e.memo) + '</span>';
+      }).join('') + '</div>';
+    }
+    h += '<button class="btn" data-act="close">닫기</button>';
+    layer.innerHTML = '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true">' + h + '</div>';
+    layer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var sh = layer.querySelector('.sheet'); if (sh) sh.scrollTop = 0;
+  }
+  function closeDay() {
+    var layer = document.getElementById('layer');
+    layer.classList.remove('open');
+    layer.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  function render() {
+    document.getElementById('asof').textContent = DATA.updatedAt ? (DATA.updatedAt.replace(/-/g, '.') + ' 기준') : '기준일';
+    renderToday();
+    renderChips();
+    renderCal();
+    renderSummary();
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'filter') setFilter(el.getAttribute('data-id'));
+    else if (act === 'prev') moveMonth(-1);
+    else if (act === 'next') moveMonth(1);
+    else if (act === 'cur') {
+      state.ym = MONTHS.indexOf(CURYM) >= 0 ? CURYM : MONTHS[MONTHS.length - 1];
+      render();
+    }
+    else if (act === 'day') openDay(el.getAttribute('data-date'));
+    else if (act === 'close') closeDay();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDay(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
