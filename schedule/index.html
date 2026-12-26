@@ -112,8 +112,8 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
 .day__n{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:12px;line-height:1.1;color:var(--ink2)}
 .day__chips{display:flex;flex-direction:column;gap:2px;min-width:0}
 .chip{display:flex;flex-direction:column;align-items:center;gap:0;font-weight:700;line-height:1.15;padding:2px 0 1px;border-radius:4px;text-align:center;min-width:0;letter-spacing:-.03em}
-.chip__n{font-size:9px;line-height:1.15;white-space:nowrap}
-.chip__t{font-size:8px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.05em}
+.chip__n{font-size:9.5px;line-height:1.15;white-space:nowrap}
+.chip__t{font-size:10px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.05em}
 .chip.c0{background:var(--b0);color:var(--c0)} .chip.c1{background:var(--b1);color:var(--c1)}
 .chip.c2{background:var(--b2);color:var(--c2)} .chip.c3{background:var(--b3);color:var(--c3)}
 .chip.c4{background:var(--b4);color:var(--c4)}
@@ -203,7 +203,7 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
       <button class="cur" data-act="cur">이번 달</button>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="legend" id="legend">칸 안은 이름 · 근무 시각(출근–퇴근) · 날짜를 누르면 더 자세히 보여요 · 이름 칩을 누르면 한 사람 일정만 모아 보여요</div>
+    <div class="legend" id="legend">칸 안은 이름 · 근무 시각(출근–퇴근) · .5는 30분 · 날짜를 누르면 더 자세히 보여요 · 이름 칩을 누르면 한 사람 일정만 모아 보여요</div>
   </section>
   <div class="sect"><h2 id="sumTitle">이 달 근무 요약</h2><span class="hint" id="sumHint">근무일수 · 휴무 · 휴가</span></div>
   <div class="card" id="summary"></div>
@@ -234,7 +234,8 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
   }
   function toMin(t) { if (!t) return null; var p = String(t).split(':'); return (+p[0]) * 60 + (+p[1]); }
   function shortT(t) { if (!t) return ''; var p = String(t).split(':'); return (+p[0]) + ':' + (p[1] || '00'); }
-  function shortT2(t) { if (!t) return ''; var p = String(t).split(':'); var m = p[1] || '00'; return m === '00' ? String(+p[0]) : (+p[0]) + ':' + m; }
+  /* 달력 배지용 시각 표기: :00 → 정수(10), :30 → .5(9.5), 그 외(:15·:45 등)만 H:MM 그대로 */
+  function shortT2(t) { if (!t) return ''; var p = String(t).split(':'); var h = +p[0], m = p[1] || '00'; if (m === '00') return String(h); if (m === '30') return h + '.5'; return h + ':' + m; }
   function rangeTxt(e) { return shortT2(e.start) + '-' + shortT2(e.end); }
   function hmLabel(min) {
     min = Math.round(min || 0);
