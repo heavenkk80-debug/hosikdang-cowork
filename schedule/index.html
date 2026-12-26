@@ -362,7 +362,7 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
       if (state.filter === 'all') {
         if (!work.length) cls.push('gap');
         if (work.length) {
-          /* 우주·김경처럼 offOnly 직원은 달력 칸에 휴무·휴가만 표시 — 근무 배지는 생략(상세 시트·데이터엔 그대로) */
+          /* 우주·김경처럼 offOnly 분은 달력 칸에 휴무·휴가만 표시 — 근무 배지는 생략(상세 시트·데이터엔 그대로) */
           var vis = work.filter(function (e) { return !isOffOnly(e.id); });
           if (vis.length) inner += '<span class="day__chips">' + vis.map(function (e) {
             return chipHtml(e);
