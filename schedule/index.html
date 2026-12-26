@@ -278,6 +278,16 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
   }
   function nameOf(id) { return BYID[id] ? BYID[id].name : id; }
   function colOf(id) { return BYID[id] ? (BYID[id].idx % 5) : 0; }
+  /* 근무 순서: 출근 시각(start) 오름차순 → 같으면 퇴근(end) 오름차순 → 그래도 같으면 기존(등록) 순서 */
+  function byStartAsc(list) {
+    return list.slice().sort(function (a, b) {
+      var d = (toMin(a.start) || 0) - (toMin(b.start) || 0);
+      if (d) return d;
+      d = (toMin(a.end) || 0) - (toMin(b.end) || 0);
+      if (d) return d;
+      return (BYID[a.id] ? BYID[a.id].idx : 0) - (BYID[b.id] ? BYID[b.id].idx : 0);
+    });
+  }
 
   var state = {
     ym: MONTHS.indexOf(CURYM) >= 0 ? CURYM : (MONTHS[MONTHS.length - 1] || CURYM),
@@ -307,7 +317,7 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
     var mine = state.filter !== 'all' ? list.filter(function (e) { return e.id === state.filter; }) : list;
     var html = '<div class="today__top"><span class="today__t">오늘 근무 <span style="display:inline">' + label + '</span></span>' +
       '<span class="today__badge">' + (state.filter === 'all' ? '전체' : esc(nameOf(state.filter))) + '</span></div>';
-    var work = mine.filter(function (e) { return !e.off; });
+    var work = byStartAsc(mine.filter(function (e) { return !e.off; }));
     var offs = mine.filter(function (e) { return e.off && e.memo; });
     if (work.length) {
       html += '<div class="today__list">' + work.map(function (e) {
@@ -355,7 +365,7 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
       if (dow === 0) cls.push('sun');
       if (ds === TODAY) cls.push('today');
       var list = entriesOf(ds);
-      var work = list.filter(function (e) { return !e.off; });
+      var work = byStartAsc(list.filter(function (e) { return !e.off; }));
       var offs = list.filter(function (e) { return e.off && e.memo; });
       var inner = '<span class="day__n">' + parseISO(ds).getDate() + '</span>';
       var aria = dateLabelFull(ds);
@@ -456,7 +466,7 @@ main{max-width:660px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-i
   function openDay(ds) {
     var layer = document.getElementById('layer');
     var list = entriesOf(ds);
-    var work = list.filter(function (e) { return !e.off; });
+    var work = byStartAsc(list.filter(function (e) { return !e.off; }));
     var offs = list.filter(function (e) { return e.off && e.memo; });
     var h = '<div class="sheet__head"><div><h3>' + dateLabelFull(ds) + '</h3><div class="sub">근무 ' + work.length + '명' + (work.length ? '' : ' · 근무자 없음') + '</div></div>' +
       '<button class="xbtn" data-act="close" aria-label="닫기">✕</button></div>';
