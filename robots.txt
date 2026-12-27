@@ -9,6 +9,7 @@ Disallow: /plagues/
 Disallow: /classgame/
 Disallow: /camp/
 Disallow: /christmas/
+Disallow: /wisdom/
 Disallow: /app/
 Disallow: /schedule/
 
@@ -23,6 +24,7 @@ Disallow: /plagues/
 Disallow: /classgame/
 Disallow: /camp/
 Disallow: /christmas/
+Disallow: /wisdom/
 Disallow: /app/
 Disallow: /schedule/
 
