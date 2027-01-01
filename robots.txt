@@ -10,6 +10,7 @@ Disallow: /classgame/
 Disallow: /camp/
 Disallow: /christmas/
 Disallow: /wisdom/
+Disallow: /gaze/
 Disallow: /app/
 Disallow: /schedule/
 
@@ -25,6 +26,7 @@ Disallow: /classgame/
 Disallow: /camp/
 Disallow: /christmas/
 Disallow: /wisdom/
+Disallow: /gaze/
 Disallow: /app/
 Disallow: /schedule/
 
